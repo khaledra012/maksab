@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDFbyRKI0Mw6J-_eaQf43-cqAc3PGQqNRA',
-    appId: '1:133062204906:android:6cbc16ce44b26d48a22693',
+    appId: '1:133062204906:android:d2ac0fb80a506056a22693',
     messagingSenderId: '133062204906',
     projectId: 'tadween-f9a83',
     storageBucket: 'tadween-f9a83.firebasestorage.app',
@@ -59,11 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyA6W2KpnsrpgNNwhiMVpc7SMMJIPaZpIh4',
-    appId: '1:133062204906:ios:c06b1f9e352e74e8a22693',
+    appId: '1:133062204906:ios:fe39b70dc9b122d8a22693',
     messagingSenderId: '133062204906',
     projectId: 'tadween-f9a83',
     storageBucket: 'tadween-f9a83.firebasestorage.app',
-    iosBundleId: 'com.nova.tadween',
+    iosBundleId: 'com.nova.maksab',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
@@ -83,4 +83,5 @@ class DefaultFirebaseOptions {
     authDomain: 'tadween-f9a83.firebaseapp.com',
     storageBucket: 'tadween-f9a83.firebasestorage.app',
   );
+
 }

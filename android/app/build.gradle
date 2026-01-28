@@ -63,12 +63,6 @@ android {
         jniLibs {
             useLegacyPackaging = false
         }
-        
-        resources {
-            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 
-                         'META-INF/LICENSE.txt', 'META-INF/NOTICE',
-                         'META-INF/*.kotlin_module']
-        }
     }
 }
 

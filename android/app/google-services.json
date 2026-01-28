@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:133062204906:android:d2ac0fb80a506056a22693",
+        "android_client_info": {
+          "package_name": "com.nova.maksab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFbyRKI0Mw6J-_eaQf43-cqAc3PGQqNRA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:133062204906:android:6cbc16ce44b26d48a22693",
         "android_client_info": {
           "package_name": "com.nova.tadween"
