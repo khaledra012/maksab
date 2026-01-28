@@ -34,13 +34,44 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return Scaffold(
       body: ThemedBackground(
         child: Stack(
           children: [
+            // Animated Background Blobs
             Positioned(
-              top: -100,
-              right: -100,
+              top: -120,
+              right: -120,
+              child: Container(
+                    width: 350,
+                    height: 350,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          theme.primaryColor.withValues(alpha: 0.15),
+                          theme.primaryColor.withValues(alpha: 0.05),
+                          theme.primaryColor.withValues(alpha: 0.0),
+                        ],
+                        stops: const [0.0, 0.6, 1.0],
+                      ),
+                    ),
+                  )
+                  .animate(onPlay: (controller) => controller.repeat())
+                  .scale(
+                    begin: const Offset(0.8, 0.8),
+                    end: const Offset(1.0, 1.0),
+                    duration: 4.seconds,
+                    curve: Curves.easeInOut,
+                  ),
+            ),
+
+            Positioned(
+              bottom: -100,
+              left: -100,
               child: Container(
                     width: 300,
                     height: 300,
@@ -48,195 +79,252 @@ class _SplashScreenState extends State<SplashScreen> {
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          Theme.of(
-                            context,
-                          ).primaryColor.withValues(alpha: 0.08),
-                          Theme.of(
-                            context,
-                          ).primaryColor.withValues(alpha: 0.02),
+                          theme.primaryColor.withValues(alpha: 0.12),
+                          theme.primaryColor.withValues(alpha: 0.04),
+                          theme.primaryColor.withValues(alpha: 0.0),
                         ],
-                      ),
-                    ),
-                  )
-                  .animate(onPlay: (controller) => controller.repeat())
-                  .scale(
-                    begin: const Offset(0.9, 0.9),
-                    end: const Offset(1.1, 1.1),
-                    duration: 4.seconds,
-                    curve: Curves.easeInOut,
-                  ),
-            ),
-            Positioned(
-              bottom: -80,
-              left: -80,
-              child: Container(
-                    width: 250,
-                    height: 250,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          Theme.of(
-                            context,
-                          ).primaryColor.withValues(alpha: 0.06),
-                          Theme.of(
-                            context,
-                          ).primaryColor.withValues(alpha: 0.01),
-                        ],
+                        stops: const [0.0, 0.5, 1.0],
                       ),
                     ),
                   )
                   .animate(onPlay: (controller) => controller.repeat())
                   .scale(
                     begin: const Offset(1.0, 1.0),
-                    end: const Offset(1.2, 1.2),
+                    end: const Offset(1.15, 1.15),
                     duration: 5.seconds,
                     curve: Curves.easeInOut,
                   ),
             ),
-            Positioned(
-              top: 120,
-              left: 30,
-              child: Container(
-                    width: 60,
-                    height: 60,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Theme.of(
-                        context,
-                      ).primaryColor.withValues(alpha: 0.04),
-                    ),
-                  )
-                  .animate(onPlay: (controller) => controller.repeat())
-                  .fadeIn(duration: 3.seconds)
-                  .then()
-                  .fadeOut(duration: 3.seconds),
-            ),
-            Positioned(
-              bottom: 180,
-              right: 40,
-              child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Theme.of(
-                        context,
-                      ).primaryColor.withValues(alpha: 0.05),
-                    ),
-                  )
-                  .animate(onPlay: (controller) => controller.repeat())
-                  .fadeIn(duration: 2.5.seconds)
-                  .then()
-                  .fadeOut(duration: 2.5.seconds),
-            ),
+
+            // Floating Particles
+            ...List.generate(6, (index) {
+              final positions = [
+                {'top': 100.0, 'left': 40.0, 'size': 8.0},
+                {'top': 160.0, 'right': 60.0, 'size': 12.0},
+                {'top': 280.0, 'left': 80.0, 'size': 6.0},
+                {'bottom': 220.0, 'right': 50.0, 'size': 10.0},
+                {'bottom': 320.0, 'left': 100.0, 'size': 8.0},
+                {'top': 380.0, 'right': 120.0, 'size': 7.0},
+              ];
+
+              final pos = positions[index];
+              final size = pos['size'] as double;
+
+              return Positioned(
+                top: pos['top'],
+                bottom: pos['bottom'],
+                left: pos['left'],
+                right: pos['right'],
+                child: Container(
+                      width: size,
+                      height: size,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            theme.primaryColor.withValues(alpha: 0.4),
+                            theme.primaryColor.withValues(alpha: 0.0),
+                          ],
+                        ),
+                      ),
+                    )
+                    .animate(onPlay: (controller) => controller.repeat())
+                    .fadeIn(duration: (2 + index * 0.3).seconds)
+                    .then()
+                    .fadeOut(duration: (2 + index * 0.3).seconds)
+                    .then(delay: (0.5 + index * 0.2).seconds),
+              );
+            }),
+
+            // Main Content
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                        padding: EdgeInsets.all(24.r),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white30,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Theme.of(
-                                context,
-                              ).primaryColor.withValues(alpha: 0.12),
-                              blurRadius: 30,
-                              spreadRadius: 5,
-                              offset: const Offset(0, 4),
+                  // Premium Logo Container
+                  Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // Outer Glow Ring
+                      Container(
+                            width: 200.w,
+                            height: 200.w,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: RadialGradient(
+                                colors: [
+                                  theme.primaryColor.withValues(alpha: 0.0),
+                                  theme.primaryColor.withValues(alpha: 0.1),
+                                  theme.primaryColor.withValues(alpha: 0.0),
+                                ],
+                                stops: const [0.0, 0.5, 1.0],
+                              ),
                             ),
-                            BoxShadow(
-                              color: const Color(0xFFE0E7EF),
-                              blurRadius: 15,
-                              spreadRadius: 0,
-                              offset: const Offset(0, 2),
+                          )
+                          .animate(onPlay: (controller) => controller.repeat())
+                          .scale(
+                            begin: const Offset(0.95, 0.95),
+                            end: const Offset(1.05, 1.05),
+                            duration: 3.seconds,
+                            curve: Curves.easeInOut,
+                          ),
+
+                      // Logo Card Container
+                      Container(
+                            padding: EdgeInsets.all(32.r),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(32.r),
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors:
+                                    isDark
+                                        ? [
+                                          theme.cardColor.withValues(alpha: 0.4),
+                                          theme.cardColor.withValues(alpha: 0.2),
+                                        ]
+                                        : [
+                                          Colors.white.withValues(alpha: 0.9),
+                                          Colors.white.withValues(alpha: 0.7),
+                                        ],
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: theme.primaryColor.withValues(alpha: 0.2),
+                                  blurRadius: 40,
+                                  spreadRadius: 0,
+                                  offset: const Offset(0, 10),
+                                ),
+                                BoxShadow(
+                                  color:
+                                      isDark
+                                          ? Colors.black.withValues(alpha: 0.3)
+                                          : Colors.black.withValues(alpha: 0.08),
+                                  blurRadius: 30,
+                                  spreadRadius: -5,
+                                  offset: const Offset(0, 15),
+                                ),
+                              ],
+                              border: Border.all(
+                                color: theme.primaryColor.withValues(alpha: 0.2),
+                                width: 1.5,
+                              ),
                             ),
-                          ],
-                        ),
-                        child: Image.asset(
-                          AppAssets.imagesLogo,
-                          height: 160.sp,
-                        ),
-                      )
-                      .animate()
-                      .fadeIn(
-                        duration: 1200.ms,
-                        delay: 300.ms,
-                        curve: Curves.easeInOut,
-                      )
-                      .scale(
-                        begin: const Offset(0.7, 0.7),
-                        end: const Offset(1.0, 1.0),
-                        duration: 1400.ms,
-                        delay: 300.ms,
-                        curve: Curves.easeOutCubic,
-                      )
-                      .then(delay: 500.ms)
-                      .shimmer(
-                        duration: 2000.ms,
-                        color: Theme.of(
-                          context,
-                        ).primaryColor.withValues(alpha: 0.15),
-                      ),
-                  SizedBox(height: 48.h),
+                            child: Image.asset(
+                              AppAssets.imagesSlogan,
+                              width: 120.w,
+                              height: 120.w,
+                              fit: BoxFit.contain,
+                            ),
+                          )
+                          .animate()
+                          .fadeIn(
+                            duration: 1000.ms,
+                            delay: 200.ms,
+                            curve: Curves.easeOut,
+                          )
+                          .scale(
+                            begin: const Offset(0.5, 0.5),
+                            end: const Offset(1.0, 1.0),
+                            duration: 1200.ms,
+                            delay: 200.ms,
+                            curve: Curves.easeOutBack,
+                          )
+                          .then(delay: 400.ms)
+                          .shimmer(
+                            duration: 2000.ms,
+                            color: theme.primaryColor.withValues(alpha: 0.3),
+                          ),
+                    ],
+                  ),
+
+                  SizedBox(height: 56.h),
+
+                  // App Name with Premium Gradient
                   ShaderMask(
                         shaderCallback:
                             (bounds) => LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                               colors: [
-                                Theme.of(context).primaryColor,
-                                Theme.of(
-                                  context,
-                                ).primaryColor.withValues(alpha: 0.85),
+                                theme.primaryColor,
+                                theme.primaryColor.withValues(alpha: 0.7),
                               ],
                             ).createShader(bounds),
                         child: Text(
                           LocaleKeys.app_name.tr(),
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 34.sp,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 1.5,
+                            fontSize: 38.sp,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.2,
                             height: 1.2,
                           ),
                         ),
                       )
                       .animate()
-                      .fadeIn(duration: 1000.ms, delay: 1500.ms)
+                      .fadeIn(duration: 900.ms, delay: 1400.ms)
                       .slideY(
                         begin: 0.3,
                         end: 0,
                         duration: 1000.ms,
-                        delay: 1500.ms,
+                        delay: 1400.ms,
                         curve: Curves.easeOutCubic,
                       ),
 
-                  SizedBox(height: 16.h),
-                  Text(
-                        LocaleKeys.app_slogan.tr(),
-                        style: TextStyle(
-                          color: Theme.of(
-                            context,
-                          ).primaryColor.withValues(alpha: 0.65),
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w500,
-                          letterSpacing: 0.3,
-                          height: 1.4,
-                        ),
-                      )
-                      .animate()
-                      .fadeIn(duration: 1000.ms, delay: 2000.ms)
-                      .slideY(
-                        begin: 0.2,
-                        end: 0,
-                        duration: 1000.ms,
-                        delay: 2000.ms,
-                        curve: Curves.easeOutCubic,
-                      ),
+                  SizedBox(height: 12.h),
+
+                  // Slogan with Decorative Line
+                  Column(
+                    children: [
+                      Container(
+                            width: 40.w,
+                            height: 3.h,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  theme.primaryColor.withValues(alpha: 0.0),
+                                  theme.primaryColor.withValues(alpha: 0.6),
+                                  theme.primaryColor.withValues(alpha: 0.0),
+                                ],
+                              ),
+                              borderRadius: BorderRadius.circular(2.r),
+                            ),
+                          )
+                          .animate()
+                          .fadeIn(duration: 800.ms, delay: 1800.ms)
+                          .scaleX(
+                            begin: 0.0,
+                            end: 1.0,
+                            duration: 800.ms,
+                            delay: 1800.ms,
+                          ),
+
+                      SizedBox(height: 16.h),
+
+                      Text(
+                            LocaleKeys.app_slogan.tr(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: theme.textTheme.bodyMedium?.color
+                                  ?.withValues(alpha: 0.6),
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: 0.5,
+                              height: 1.5,
+                            ),
+                          )
+                          .animate()
+                          .fadeIn(duration: 900.ms, delay: 2000.ms)
+                          .slideY(
+                            begin: 0.2,
+                            end: 0,
+                            duration: 900.ms,
+                            delay: 2000.ms,
+                            curve: Curves.easeOutCubic,
+                          ),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -277,15 +365,25 @@ class ThemedBackground extends StatelessWidget {
 
     final gradient =
         isDark
-            ? const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFF1E1E1E), Color(0xFF181818), Color(0xFF121212)],
+            ? LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                const Color(0xFF1A1A1A),
+                const Color(0xFF141414),
+                const Color(0xFF0F0F0F),
+              ],
+              stops: const [0.0, 0.5, 1.0],
             )
-            : const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFFF8F9FD), Color(0xFFEEF2F7), Color(0xFFE8EDF5)],
+            : LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                const Color(0xFFFAFBFD),
+                const Color(0xFFF5F7FA),
+                const Color(0xFFEFF2F7),
+              ],
+              stops: const [0.0, 0.5, 1.0],
             );
 
     return Container(

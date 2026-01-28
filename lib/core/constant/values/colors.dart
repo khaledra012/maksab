@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../../flavors/flavors_config.dart';
 
 class AppColors {
-  static const Color primary = Color(0xff214484);
+  static const Color primary = Color(0xff6DA8C1);
   static const Color text = Color(0xff677381);
-  static const Color skyBlue = Color(0xff4FC3F7);
+  static const Color skyBlue = Color(0xff6DA8C1);
   static const Color orange = Color(0xffF9A825);
   static const Color white = Colors.white;
   static const Color textFieldBackground = Color(0xffeeeeee);

@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadween/core/constant/values/size_config.dart';
 import 'package:tadween/core/constant/values/text_styles.dart';
 import 'package:tadween/core/util/validator.dart';
@@ -10,6 +11,7 @@ import 'package:tadween/core/widgets/cubit_loading_button.dart';
 import 'package:tadween/core/widgets/password_text_form_field.dart';
 import 'package:tadween/features/auth/presentation/cubit/login/login_cubit.dart';
 import 'package:tadween/features/auth/presentation/widgets/auth_header.dart';
+import 'package:tadween/features/auth/presentation/widgets/role_item.dart';
 import 'package:tadween/generated/LocaleKeys.g.dart';
 import 'package:tadween/injection_container.dart';
 
@@ -64,81 +66,36 @@ class _LoginScreenState extends State<LoginScreen> {
                         .fadeIn(duration: 600.ms, curve: Curves.easeOut)
                         .slideY(begin: -0.2, end: 0, duration: 700.ms),
                     const AppSpacer(heightRatio: 2),
-                    // Role Selector
                     Container(
+                          padding: const EdgeInsets.all(6),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(25),
+                            borderRadius: BorderRadius.circular(16.r),
+                            border: Border.all(
+                              color: Theme.of(
+                                context,
+                              ).primaryColor.withValues(alpha: 0.3),
+                              width: 1.2,
+                            ),
                           ),
                           child: Row(
+                            spacing: 8.sp,
                             children: [
-                              Expanded(
-                                child: GestureDetector(
-                                  onTap:
-                                      () => setState(() => isEmployee = false),
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 12,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color:
-                                          !isEmployee
-                                              ? Theme.of(context).cardColor
-                                              : Colors.transparent,
-                                      borderRadius: BorderRadius.circular(25),
-                                    ),
-                                    child: Text(
-                                      LocaleKeys.auth_customer.tr(),
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        color:
-                                            !isEmployee
-                                                ? Theme.of(context).primaryColor
-                                                : Colors.grey,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                              RoleItem(
+                                title: LocaleKeys.auth_customer.tr(),
+                                selected: !isEmployee,
+                                onTap: () => setState(() => isEmployee = false),
                               ),
-                              Expanded(
-                                child: GestureDetector(
-                                  onTap:
-                                      () => setState(() => isEmployee = true),
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 12,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color:
-                                          isEmployee
-                                              ? Theme.of(context).primaryColor
-                                              : Colors.transparent,
-                                      borderRadius: BorderRadius.circular(25),
-                                    ),
-                                    child: Text(
-                                      LocaleKeys.auth_employee.tr(),
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        color:
-                                            isEmployee
-                                                ? Colors.white
-                                                : Colors.grey,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                              RoleItem(
+                                title: LocaleKeys.auth_employee.tr(),
+                                selected: isEmployee,
+                                onTap: () => setState(() => isEmployee = true),
                               ),
                             ],
                           ),
                         )
                         .animate()
-                        .fadeIn(duration: 600.ms)
-                        .slideX(
-                          begin: -0.1,
-                          end: 0,
-                          curve: Curves.easeOutCubic,
-                        ),
+                        .fadeIn(duration: 500.ms)
+                        .slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic),
                     const AppSpacer(heightRatio: 2),
                     TextFormField(
                           style: TextStyles.medium16,
