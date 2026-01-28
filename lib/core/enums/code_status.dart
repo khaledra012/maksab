@@ -1,0 +1,1 @@
+enum CodeStatus { defaultCode, activation }

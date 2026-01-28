@@ -1,0 +1,101 @@
+name: tadween
+description: "Tadween App"
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.7.2
+dependencies:
+  cached_network_image: ^3.4.1
+  crypto: ^3.0.5
+  dartz: ^0.10.1
+  dio: ^5.8.0+1
+  dio_smart_retry: ^7.0.1
+  easy_localization: ^3.0.7+1
+  emoji_picker_flutter: ^4.4.0
+  equatable: ^2.0.7
+  file_picker: ^8.1.4
+  flutter:
+    sdk: flutter
+  flutter_animate: ^4.5.2
+  flutter_bloc: ^9.1.1
+  flutter_pdfview: ^1.4.3
+  flutter_screenutil: ^5.9.3
+  flutter_secure_storage: ^9.2.4
+  flutter_svg: ^2.1.0
+  fluttertoast: ^9.0.0
+  font_awesome_flutter: ^10.12.0
+  get_it: ^8.0.3
+  injectable: ^2.5.2
+  intl: ^0.20.2
+  path_provider: ^2.1.5
+  permission_handler: ^12.0.1
+  pretty_dio_logger: ^1.4.0
+  rename: ^3.1.0
+  shared_preferences: ^2.5.3
+  shimmer: ^3.0.0
+  smooth_page_indicator: ^1.2.1
+  socket_io_client: ^3.1.2
+  url_launcher: ^6.3.1
+  video_player: ^2.9.2
+  just_audio: ^0.9.42
+  image_picker: ^1.2.1
+  record: ^6.1.2
+  flutter_markdown: ^0.7.7+1
+  excel: ^4.0.6
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  firebase_notifications_handler: ^2.0.2+1
+  firebase_core: ^3.15.2
+  device_info_plus: ^12.3.0
+  package_info_plus: ^9.0.0
+
+dev_dependencies:
+  build_runner: any
+  easy_localization_generator: ^0.3.3
+  flutter_launcher_icons: "^0.14.4"
+
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  injectable_generator: 2.6.2
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/images/logo.jpg"
+  min_sdk_android: 21
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/lang/
+    - assets/fonts/
+    - assets/sounds/
+
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Almarai-Regular.ttf
+          weight: 500
+        - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Almarai-ExtraBold.ttf
+          weight: 800
+
+flutter_assets:
+  assets_path:
+    - assets/images/
+    - assets/animations/
+  output_path: lib/core/constant/values/
+  filename: app_assets.dart
+  field_prefix: ""
+  classname: AppAssets
+  ignore_comments: true
+
+dependency_overrides:
+  intl: 0.20.2
