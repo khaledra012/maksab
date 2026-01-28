@@ -15,8 +15,8 @@ class CodegenLoader extends AssetLoader{
   }
 
   static const Map<String,dynamic> _ar = {
-  "app_name": "تدوين",
-  "app_slogan": "رفيقك المالي",
+  "app_name": "مكسب",
+  "app_slogan": "إدارة ذكية للأعمال والبيانات",
   "message_not_found": "الرسالة غير موجودة",
   "manual_reports_title": "التقارير اليدوية",
   "folder_status_info": "{} مجلدات، {} ملفات",
@@ -525,8 +525,8 @@ class CodegenLoader extends AssetLoader{
   }
 };
 static const Map<String,dynamic> _en = {
-  "app_name": "Tadween",
-  "app_slogan": "Your financial companion",
+  "app_name": "Maksab",
+  "app_slogan": "Smart Business & Data Management",
   "message_not_found": "Message not found",
   "errorsMessage": {
     "no_internet": "No internet connection",

@@ -11,7 +11,7 @@ dart run easy_localization:generate --source-dir assets/lang
 dart run easy_localization:generate -S assets/lang -f keys -o LocaleKeys.g.dart
 //=============================================================================================
 rename getBundleId --targets android,ios
-rename setBundleId --targets android,ios --value "com.nova.tadween"
+rename setBundleId --targets android,ios --value "com.nova.maksab"
 //
 flutter pub run build_runner build --delete-conflicting-outputs
 //=============================================================================================
