@@ -6,11 +6,12 @@ import 'package:tadween/core/widgets/app_error_widget.dart';
 import 'package:tadween/core/widgets/app_spacer.dart';
 import 'package:tadween/features/home/presentation/cubit/home_data/home_cubit.dart';
 import 'package:tadween/features/home/presentation/widgets/app_drawer.dart';
-import 'package:tadween/features/home/presentation/widgets/joined_chats_card.dart';
 import 'package:tadween/generated/LocaleKeys.g.dart';
 import 'package:tadween/injection_container.dart';
-import '../widgets/subscription_status_card.dart';
-import '../widgets/welcome_card.dart';
+import '../widgets/modern_hero_section.dart';
+import '../widgets/modern_stats_grid.dart';
+import '../widgets/modern_subscription_card.dart';
+import '../widgets/modern_user_profile_card.dart';
 import '../widgets/user_info_section.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -56,21 +57,24 @@ class HomeScreen extends StatelessWidget {
               return SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
                   horizontal: 16.sp,
-                  vertical: 8.sp,
+                  vertical: 12.sp,
                 ),
                 child: Column(
                   children: [
-                    SubscriptionStatusCard(
+                    ModernHeroSection(customerName: client.name),
+                    AppSpacer(heightRatio: 1.2),
+                    ModernStatsGrid(
+                      joinedChats: homeData.joinedChats,
+                      isSubscriptionActive: subscription.isActive,
+                    ),
+                    AppSpacer(heightRatio: 1),
+                    ModernSubscriptionCard(
                       startedOn: subscription.startedAt,
                       expiresOn: subscription.expiresAt,
                       isActive: subscription.isActive,
                     ),
                     AppSpacer(heightRatio: 1),
-                    WelcomeCard(customerName: client.name),
-                    AppSpacer(heightRatio: 1),
-                    JoinedChatsCard(joinedChats: homeData.joinedChats),
-                    AppSpacer(heightRatio: 1),
-                    UserInfoSection(
+                    ModernUserProfileCard(
                       user: UserInfoModel(
                         name: client.name,
                         email: client.email,
@@ -80,6 +84,7 @@ class HomeScreen extends StatelessWidget {
                         companyType: client.type,
                       ),
                     ),
+                    AppSpacer(heightRatio: 1),
                   ],
                 ),
               );
@@ -98,24 +103,21 @@ class HomeScreenLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 8.sp),
+      padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 12.sp),
       child: Column(
         children: [
-          SubscriptionStatusCard(
+          const ModernHeroSection(customerName: '...'),
+          AppSpacer(heightRatio: 1.5),
+          ModernStatsGrid(joinedChats: 0, isSubscriptionActive: false),
+          AppSpacer(heightRatio: 1.5),
+          ModernSubscriptionCard(
             startedOn: '...',
             expiresOn: '...',
             isActive: false,
             isLoading: true,
           ),
-          AppSpacer(heightRatio: 1),
-
-          const WelcomeCard(customerName: '...'),
-          AppSpacer(heightRatio: 1),
-
-          JoinedChatsCard(joinedChats: 0),
-          AppSpacer(heightRatio: 1),
-
-          UserInfoSection(
+          AppSpacer(heightRatio: 1.5),
+          ModernUserProfileCard(
             user: UserInfoModel(
               name: '...',
               email: '...',
@@ -125,6 +127,7 @@ class HomeScreenLoading extends StatelessWidget {
               companyType: '...',
             ),
           ),
+          AppSpacer(heightRatio: 1),
         ],
       ),
     );
