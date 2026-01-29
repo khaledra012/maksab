@@ -527,6 +527,7 @@ class CodegenLoader extends AssetLoader{
 static const Map<String,dynamic> _en = {
   "app_name": "Maksab",
   "app_slogan": "Smart Business & Data Management",
+  "manual_reports_title": "Manual Reports",
   "message_not_found": "Message not found",
   "errorsMessage": {
     "no_internet": "No internet connection",

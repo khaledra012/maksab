@@ -1,12 +1,12 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/widgets/toast.dart';
-import 'package:tadween/features/auth/data/repositories/auth_repo_impl.dart';
-import 'package:tadween/features/auth/presentation/pages/login_screen.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/features/chat/presentation/cubit/chat_cubit.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/widgets/toast.dart';
+import 'package:maksab/features/auth/data/repositories/auth_repo_impl.dart';
+import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/features/chat/presentation/cubit/chat_cubit.dart';
+import 'package:maksab/injection_container.dart';
 
 part 'logout_state.dart';
 

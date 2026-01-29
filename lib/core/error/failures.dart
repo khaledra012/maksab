@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:tadween/core/enums/code_status.dart';
+import 'package:maksab/core/enums/code_status.dart';
 import 'exceptions.dart';
 
 abstract class Failure extends Equatable {

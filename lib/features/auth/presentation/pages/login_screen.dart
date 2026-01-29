@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/core/constant/values/size_config.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
-import 'package:tadween/core/util/validator.dart';
-import 'package:tadween/core/widgets/app_spacer.dart';
-import 'package:tadween/core/widgets/cubit_loading_button.dart';
-import 'package:tadween/core/widgets/password_text_form_field.dart';
-import 'package:tadween/features/auth/presentation/cubit/login/login_cubit.dart';
-import 'package:tadween/features/auth/presentation/widgets/auth_header.dart';
-import 'package:tadween/features/auth/presentation/widgets/role_item.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/values/size_config.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
+import 'package:maksab/core/util/validator.dart';
+import 'package:maksab/core/widgets/app_spacer.dart';
+import 'package:maksab/core/widgets/cubit_loading_button.dart';
+import 'package:maksab/core/widgets/password_text_form_field.dart';
+import 'package:maksab/features/auth/presentation/cubit/login/login_cubit.dart';
+import 'package:maksab/features/auth/presentation/widgets/auth_header.dart';
+import 'package:maksab/features/auth/presentation/widgets/role_item.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

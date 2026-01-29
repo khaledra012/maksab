@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_types_as_parameter_names
 
-import 'package:tadween/core/error/failures.dart';
+import 'package:maksab/core/error/failures.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 

@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/features/home/data/models/home_response.dart';
-import 'package:tadween/features/home/data/repositories/home_repository.dart';
+import 'package:maksab/features/home/data/models/home_response.dart';
+import 'package:maksab/features/home/data/repositories/home_repository.dart';
 part 'home_state.dart';
 
 @Injectable()

@@ -1,9 +1,9 @@
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/util/network/api_base_helper.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/auth/data/models/device_token_response.dart';
-import 'package:tadween/features/auth/domain/params/change_password_params.dart';
-import 'package:tadween/features/auth/domain/params/login_params.dart';
+import 'package:maksab/core/util/network/api_base_helper.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/auth/data/models/device_token_response.dart';
+import 'package:maksab/features/auth/domain/params/change_password_params.dart';
+import 'package:maksab/features/auth/domain/params/login_params.dart';
 
 abstract class AuthRemoteDataSource {
   DatasourceResult clientLogin({required LoginParams params});

@@ -4,27 +4,27 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:tadween/core/enums/file_type.dart';
-import 'package:tadween/core/error/exceptions.dart';
-import 'package:tadween/core/error/failures.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/billing/data/models/read_file_response.dart';
-import 'package:tadween/features/document/data/datasources/document_remote_data_source.dart';
-import 'package:tadween/features/document/data/models/all_folders_response.dart';
-import 'package:tadween/features/document/data/models/create_folder_response.dart';
-import 'package:tadween/features/document/data/models/show_folder_response.dart';
-import 'package:tadween/features/document/data/params/all_folder_params.dart';
-import 'package:tadween/features/document/data/params/create_folder_params.dart';
-import 'package:tadween/features/document/data/params/merge_chunks_params.dart';
-import 'package:tadween/features/document/data/params/read_document_file_params.dart';
-import 'package:tadween/features/document/data/params/show_folder_params.dart';
-import 'package:tadween/features/document/data/params/upload_file_chunk_params.dart';
+import 'package:maksab/core/enums/file_type.dart';
+import 'package:maksab/core/error/exceptions.dart';
+import 'package:maksab/core/error/failures.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/billing/data/models/read_file_response.dart';
+import 'package:maksab/features/document/data/datasources/document_remote_data_source.dart';
+import 'package:maksab/features/document/data/models/all_folders_response.dart';
+import 'package:maksab/features/document/data/models/create_folder_response.dart';
+import 'package:maksab/features/document/data/models/show_folder_response.dart';
+import 'package:maksab/features/document/data/params/all_folder_params.dart';
+import 'package:maksab/features/document/data/params/create_folder_params.dart';
+import 'package:maksab/features/document/data/params/merge_chunks_params.dart';
+import 'package:maksab/features/document/data/params/read_document_file_params.dart';
+import 'package:maksab/features/document/data/params/show_folder_params.dart';
+import 'package:maksab/features/document/data/params/upload_file_chunk_params.dart';
 
-import 'package:tadween/features/document/data/params/move_file_params.dart';
-import 'package:tadween/features/document/data/params/move_folder_params.dart';
-import 'package:tadween/features/document/data/params/show_folder_files.dart';
-import 'package:tadween/features/document/data/params/update_file_params.dart';
-import 'package:tadween/features/document/data/params/update_folder_params.dart';
+import 'package:maksab/features/document/data/params/move_file_params.dart';
+import 'package:maksab/features/document/data/params/move_folder_params.dart';
+import 'package:maksab/features/document/data/params/show_folder_files.dart';
+import 'package:maksab/features/document/data/params/update_file_params.dart';
+import 'package:maksab/features/document/data/params/update_folder_params.dart';
 
 abstract class DocumentRepository {
   Future<Either<Failure, AllFoldersResponse>> getAllFolders(

@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class ModernStatsGrid extends StatelessWidget {
   final int joinedChats;

@@ -4,13 +4,13 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:tadween/core/constant/styles/theme/theme_cubit.dart';
-import 'package:tadween/core/constant/values/app_assets.dart';
-import 'package:tadween/features/auth/domain/entities/onboarding_entity.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/features/auth/presentation/pages/login_screen.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/styles/theme/theme_cubit.dart';
+import 'package:maksab/core/constant/values/app_assets.dart';
+import 'package:maksab/features/auth/domain/entities/onboarding_entity.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

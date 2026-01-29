@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:tadween/features/chat/data/models/room_messages_response.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/chat/data/models/room_messages_response.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 bool isAudioFile(MessageFile file) {
   final type = file.fileType?.toLowerCase() ?? '';

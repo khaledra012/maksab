@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:tadween/features/reports/data/models/balance_sheet_response.dart'
+import 'package:maksab/features/reports/data/models/balance_sheet_response.dart'
     as bs;
 
 class BalanceSheetView extends StatelessWidget {

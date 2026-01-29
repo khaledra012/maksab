@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/error/failures.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/home/data/datasources/home_remote_data_source.dart';
-import 'package:tadween/features/home/data/models/home_response.dart';
+import 'package:maksab/core/error/failures.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/home/data/datasources/home_remote_data_source.dart';
+import 'package:maksab/features/home/data/models/home_response.dart';
 
 abstract class HomeRepository {
   Future<Either<Failure, HomeResponse>> getHomeData();

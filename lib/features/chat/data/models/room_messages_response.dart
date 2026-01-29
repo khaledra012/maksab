@@ -1,4 +1,4 @@
-import 'package:tadween/core/entities/pagination_meta.dart';
+import 'package:maksab/core/entities/pagination_meta.dart';
 
 class RoomMessagesResponse {
   RoomMessagesResponse({

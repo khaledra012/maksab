@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/features/document/data/models/all_folders_response.dart';
-import 'package:tadween/features/document/presentation/widgets/document_folder_item.dart';
+import 'package:maksab/features/document/data/models/all_folders_response.dart';
+import 'package:maksab/features/document/presentation/widgets/document_folder_item.dart';
 
 class FolderTreeItem extends StatefulWidget {
   final FolderData folder;

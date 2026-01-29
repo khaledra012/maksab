@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:tadween/core/error/exceptions.dart';
-import 'package:tadween/core/error/failures.dart';
+import 'package:maksab/core/error/exceptions.dart';
+import 'package:maksab/core/error/failures.dart';
 
 typedef DatasourceResult = Future<Response>;
 

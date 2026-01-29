@@ -2,11 +2,11 @@ import 'dart:developer';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/features/billing/data/models/read_file_response.dart';
-import 'package:tadween/features/billing/data/repositories/billing_repository.dart';
-import 'package:tadween/features/document/data/params/read_document_file_params.dart';
-import 'package:tadween/features/document/data/repositories/document_repository.dart';
-import 'package:tadween/core/enums/file_action.dart';
+import 'package:maksab/features/billing/data/models/read_file_response.dart';
+import 'package:maksab/features/billing/data/repositories/billing_repository.dart';
+import 'package:maksab/features/document/data/params/read_document_file_params.dart';
+import 'package:maksab/features/document/data/repositories/document_repository.dart';
+import 'package:maksab/core/enums/file_action.dart';
 part 'read_file_state.dart';
 
 @injectable

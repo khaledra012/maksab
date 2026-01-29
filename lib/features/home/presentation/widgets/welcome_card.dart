@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class WelcomeCard extends StatelessWidget {
   final String customerName;

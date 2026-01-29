@@ -1,6 +1,6 @@
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/constant/values/fonts.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/constant/values/fonts.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

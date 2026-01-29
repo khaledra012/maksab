@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/util/network/api_base_helper.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/included_service/data/repositories/included_service_repository.dart';
+import 'package:maksab/core/util/network/api_base_helper.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/included_service/data/repositories/included_service_repository.dart';
 
 abstract class IncludedServiceDataSource {
   DatasourceResult getContracts(ContractParams params);

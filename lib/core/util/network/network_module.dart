@@ -2,11 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/flavors/flavors_config.dart';
-import 'package:tadween/core/util/network/api_base_helper.dart';
+import 'package:maksab/core/flavors/flavors_config.dart';
+import 'package:maksab/core/util/network/api_base_helper.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/injection_container.dart';
 
 String baseUrl = FlavorConfig.instance.variables['baseUrl'];
 

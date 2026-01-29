@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tadween/core/widgets/spinner_loading.dart';
+import 'package:maksab/core/widgets/spinner_loading.dart';
 
 class CubitLoadingButton<C extends Cubit<S>, S, L> extends StatelessWidget {
   const CubitLoadingButton({

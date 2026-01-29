@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:tadween/core/widgets/spinner_loading.dart';
-import 'package:tadween/features/reports/presentation/cubit/reports_cubit.dart';
-import 'package:tadween/features/reports/presentation/widgets/analysis_result_view.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/core/widgets/spinner_loading.dart';
+import 'package:maksab/features/reports/presentation/cubit/reports_cubit.dart';
+import 'package:maksab/features/reports/presentation/widgets/analysis_result_view.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class SmartAnalysisLoading extends StatelessWidget {
   const SmartAnalysisLoading({super.key});

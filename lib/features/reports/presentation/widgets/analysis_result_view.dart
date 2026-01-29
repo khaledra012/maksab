@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/features/reports/data/models/analysis_result_model.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/reports/data/models/analysis_result_model.dart';
 
 class AnalysisResultView extends StatelessWidget {
   final AnalysisResult analysis;

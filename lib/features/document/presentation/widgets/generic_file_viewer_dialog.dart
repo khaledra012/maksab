@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:file_picker/file_picker.dart' as file_picker;
 import 'package:easy_localization/easy_localization.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
-import 'package:tadween/core/enums/file_type.dart';
-import 'package:tadween/core/widgets/toast.dart';
-import 'package:tadween/features/document/presentation/widgets/image_preview_dialog.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/features/document/presentation/widgets/video_player_widget.dart';
-import 'package:tadween/features/chat/presentation/widgets/voice_message_player.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
+import 'package:maksab/core/enums/file_type.dart';
+import 'package:maksab/core/widgets/toast.dart';
+import 'package:maksab/features/document/presentation/widgets/image_preview_dialog.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/document/presentation/widgets/video_player_widget.dart';
+import 'package:maksab/features/chat/presentation/widgets/voice_message_player.dart';
+import 'package:maksab/injection_container.dart';
 
 class GenericFileViewerDialog extends StatelessWidget {
   final String filePath;

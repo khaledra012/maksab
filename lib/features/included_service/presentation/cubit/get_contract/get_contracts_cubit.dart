@@ -3,11 +3,11 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/error/failures.dart';
-import 'package:tadween/core/util/request_status.dart';
-import 'package:tadween/features/included_service/data/models/contract_response.dart';
-import 'package:tadween/features/included_service/data/repositories/included_service_repository.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/core/error/failures.dart';
+import 'package:maksab/core/util/request_status.dart';
+import 'package:maksab/features/included_service/data/models/contract_response.dart';
+import 'package:maksab/features/included_service/data/repositories/included_service_repository.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 
 part 'get_contracts_state.dart';
 

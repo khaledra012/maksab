@@ -1,9 +1,9 @@
-import 'package:tadween/core/constant/styles/theme/theme_cubit.dart';
-import 'package:tadween/core/constant/values/size_config.dart';
-import 'package:tadween/core/util/navigator.dart';
-import 'package:tadween/features/auth/presentation/pages/splash_screen.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/styles/theme/theme_cubit.dart';
+import 'package:maksab/core/constant/values/size_config.dart';
+import 'package:maksab/core/util/navigator.dart';
+import 'package:maksab/features/auth/presentation/pages/splash_screen.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

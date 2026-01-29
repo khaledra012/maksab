@@ -1,8 +1,8 @@
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/util/network/api_base_helper.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/chat/data/params/employees_params.dart';
-import 'package:tadween/features/chat/data/params/customers_params.dart';
+import 'package:maksab/core/util/network/api_base_helper.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/chat/data/params/employees_params.dart';
+import 'package:maksab/features/chat/data/params/customers_params.dart';
 
 abstract class ChatMembersRemoteDataSource {
   DatasourceResult getEmployees(EmployeesParams params);

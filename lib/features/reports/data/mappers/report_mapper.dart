@@ -1,9 +1,9 @@
-import 'package:tadween/core/enums/reports/advanced_report_type.dart';
-import 'package:tadween/core/enums/reports/basic_report_type.dart';
-import 'package:tadween/core/enums/reports/diagnostic_reports_type.dart';
-import 'package:tadween/core/enums/reports/wafeq_report_key.dart';
-import 'package:tadween/features/reports/domain/entities/report_capability.dart';
-import 'package:tadween/core/enums/report_type.dart';
+import 'package:maksab/core/enums/reports/advanced_report_type.dart';
+import 'package:maksab/core/enums/reports/basic_report_type.dart';
+import 'package:maksab/core/enums/reports/diagnostic_reports_type.dart';
+import 'package:maksab/core/enums/reports/wafeq_report_key.dart';
+import 'package:maksab/features/reports/domain/entities/report_capability.dart';
+import 'package:maksab/core/enums/report_type.dart';
 
 class ReportMapper {
   static ReportCapability? mapFinancialStatementToCapability(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tadween/core/widgets/shimmer_box.dart';
+import 'package:maksab/core/widgets/shimmer_box.dart';
 
 class RoomItemSkeleton extends StatelessWidget {
   const RoomItemSkeleton({super.key});

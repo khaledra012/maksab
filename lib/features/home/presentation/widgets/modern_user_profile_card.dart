@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:tadween/features/home/presentation/widgets/user_info_section.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/home/presentation/widgets/user_info_section.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class ModernUserProfileCard extends StatelessWidget {
   final UserInfoModel user;

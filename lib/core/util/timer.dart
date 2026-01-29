@@ -1,4 +1,4 @@
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 class Time {

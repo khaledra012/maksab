@@ -1,4 +1,4 @@
-import 'package:tadween/core/enums/code_status.dart';
+import 'package:maksab/core/enums/code_status.dart';
 
 class ServerException implements Exception {
   final String message;

@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:tadween/core/constant/values/colors.dart';
+import 'package:maksab/core/constant/values/colors.dart';
 
 /// Widget that displays selected file attachments with preview and remove option
 class AttachmentPreviewList extends StatelessWidget {

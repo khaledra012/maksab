@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tadween/features/home/presentation/cubit/bottom_nav_cubit.dart';
-import 'package:tadween/features/home/presentation/widgets/bottom_nav_bar.dart';
+import 'package:maksab/features/home/presentation/cubit/bottom_nav_cubit.dart';
+import 'package:maksab/features/home/presentation/widgets/bottom_nav_bar.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

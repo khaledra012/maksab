@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/core/constant/values/app_assets.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/features/auth/presentation/pages/login_screen.dart';
-import 'package:tadween/features/auth/presentation/pages/on_boarding_screen.dart';
+import 'package:maksab/core/constant/values/app_assets.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
+import 'package:maksab/features/auth/presentation/pages/on_boarding_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/features/chat/presentation/pages/all_rooms_screen.dart';
-import 'package:tadween/features/home/presentation/pages/main_screen.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/chat/presentation/pages/all_rooms_screen.dart';
+import 'package:maksab/features/home/presentation/pages/main_screen.dart';
+import 'package:maksab/injection_container.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -180,8 +180,12 @@ class _SplashScreenState extends State<SplashScreen> {
                                 colors:
                                     isDark
                                         ? [
-                                          theme.cardColor.withValues(alpha: 0.4),
-                                          theme.cardColor.withValues(alpha: 0.2),
+                                          theme.cardColor.withValues(
+                                            alpha: 0.4,
+                                          ),
+                                          theme.cardColor.withValues(
+                                            alpha: 0.2,
+                                          ),
                                         ]
                                         : [
                                           Colors.white.withValues(alpha: 0.9),
@@ -190,7 +194,9 @@ class _SplashScreenState extends State<SplashScreen> {
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: theme.primaryColor.withValues(alpha: 0.2),
+                                  color: theme.primaryColor.withValues(
+                                    alpha: 0.2,
+                                  ),
                                   blurRadius: 40,
                                   spreadRadius: 0,
                                   offset: const Offset(0, 10),
@@ -199,14 +205,18 @@ class _SplashScreenState extends State<SplashScreen> {
                                   color:
                                       isDark
                                           ? Colors.black.withValues(alpha: 0.3)
-                                          : Colors.black.withValues(alpha: 0.08),
+                                          : Colors.black.withValues(
+                                            alpha: 0.08,
+                                          ),
                                   blurRadius: 30,
                                   spreadRadius: -5,
                                   offset: const Offset(0, 15),
                                 ),
                               ],
                               border: Border.all(
-                                color: theme.primaryColor.withValues(alpha: 0.2),
+                                color: theme.primaryColor.withValues(
+                                  alpha: 0.2,
+                                ),
                                 width: 1.5,
                               ),
                             ),

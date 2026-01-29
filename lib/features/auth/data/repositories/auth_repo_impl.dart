@@ -1,15 +1,15 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_notifications_handler/firebase_notifications_handler.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/error/failures.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:tadween/features/auth/data/models/cahnge_password_response.dart';
-import 'package:tadween/features/auth/data/models/device_token_response.dart';
-// import 'package:tadween/features/auth/data/models/device_token_response.dart'; // Removed as class is now in this file as DeviceTokenParams or Unit used
-import 'package:tadween/features/auth/data/models/login_response.dart';
-import 'package:tadween/features/auth/domain/params/change_password_params.dart';
-import 'package:tadween/features/auth/domain/params/login_params.dart';
+import 'package:maksab/core/error/failures.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:maksab/features/auth/data/models/cahnge_password_response.dart';
+import 'package:maksab/features/auth/data/models/device_token_response.dart';
+// import 'package:maksab/features/auth/data/models/device_token_response.dart'; // Removed as class is now in this file as DeviceTokenParams or Unit used
+import 'package:maksab/features/auth/data/models/login_response.dart';
+import 'package:maksab/features/auth/domain/params/change_password_params.dart';
+import 'package:maksab/features/auth/domain/params/login_params.dart';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';

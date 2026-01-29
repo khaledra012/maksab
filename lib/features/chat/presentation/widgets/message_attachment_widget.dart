@@ -2,16 +2,16 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/enums/file_type.dart';
-import 'package:tadween/features/billing/presentation/pages/pdf_screen.dart';
-import 'package:tadween/features/billing/presentation/cubit/read_file/read_file_cubit.dart';
-import 'package:tadween/features/chat/data/models/room_messages_response.dart';
-import 'package:tadween/features/document/presentation/widgets/generic_file_viewer_dialog.dart';
-import 'package:tadween/features/document/presentation/widgets/image_preview_dialog.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/features/chat/presentation/widgets/smart_file_receiver_dialog.dart';
-import 'package:tadween/features/chat/presentation/widgets/conversation_helpers.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/enums/file_type.dart';
+import 'package:maksab/features/billing/presentation/pages/pdf_screen.dart';
+import 'package:maksab/features/billing/presentation/cubit/read_file/read_file_cubit.dart';
+import 'package:maksab/features/chat/data/models/room_messages_response.dart';
+import 'package:maksab/features/document/presentation/widgets/generic_file_viewer_dialog.dart';
+import 'package:maksab/features/document/presentation/widgets/image_preview_dialog.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/chat/presentation/widgets/smart_file_receiver_dialog.dart';
+import 'package:maksab/features/chat/presentation/widgets/conversation_helpers.dart';
 
 /// Widget for displaying message attachments with improved styling
 class MessageAttachmentWidget extends StatelessWidget {

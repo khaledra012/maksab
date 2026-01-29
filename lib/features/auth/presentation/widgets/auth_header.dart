@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/core/constant/values/app_assets.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
-import 'package:tadween/core/widgets/app_spacer.dart';
+import 'package:maksab/core/constant/values/app_assets.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
+import 'package:maksab/core/widgets/app_spacer.dart';
 
 class AuthHeader extends StatelessWidget {
   final String title;

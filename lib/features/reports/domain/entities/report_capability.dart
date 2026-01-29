@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:tadween/core/enums/reports/wafeq_report_key.dart';
+import 'package:maksab/core/enums/reports/wafeq_report_key.dart';
 
 class ReportCapability extends Equatable {
   final WafeqReportKey key;

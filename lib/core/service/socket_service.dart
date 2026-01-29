@@ -4,15 +4,15 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:injectable/injectable.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
-import 'package:tadween/core/usecases/usecases.dart';
-import 'package:tadween/features/auth/domain/usecases/getters/get_user_token_usecase.dart';
+import 'package:maksab/core/usecases/usecases.dart';
+import 'package:maksab/features/auth/domain/usecases/getters/get_user_token_usecase.dart';
 
 import 'package:dio/dio.dart';
-import 'package:tadween/features/auth/domain/usecases/getters/get_user_refresh_token_usecase.dart';
-import 'package:tadween/features/auth/domain/usecases/setters/set_user_token_usecase.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/features/auth/presentation/pages/login_screen.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/features/auth/domain/usecases/getters/get_user_refresh_token_usecase.dart';
+import 'package:maksab/features/auth/domain/usecases/setters/set_user_token_usecase.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
+import 'package:maksab/injection_container.dart';
 
 @LazySingleton()
 class SocketService {

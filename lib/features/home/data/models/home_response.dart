@@ -1,4 +1,4 @@
-import 'package:tadween/features/home/data/models/subscription_model.dart';
+import 'package:maksab/features/home/data/models/subscription_model.dart';
 
 class HomeResponse {
   HomeResponse({

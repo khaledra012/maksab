@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/service/cache_service.dart';
-import 'package:tadween/features/auth/data/models/login_response.dart';
+import 'package:maksab/core/service/cache_service.dart';
+import 'package:maksab/features/auth/data/models/login_response.dart';
 
 abstract class AuthLocalDataSource {
   Future<void> setUserAccessToken(String? token);

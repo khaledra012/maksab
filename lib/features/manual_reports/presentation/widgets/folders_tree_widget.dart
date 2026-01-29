@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:tadween/features/document/data/models/all_folders_response.dart';
-import 'package:tadween/features/document/presentation/cubit/document_cubit.dart';
-import 'package:tadween/features/document/presentation/widgets/folder_tree_item.dart';
+import 'package:maksab/features/document/data/models/all_folders_response.dart';
+import 'package:maksab/features/document/presentation/cubit/document_cubit.dart';
+import 'package:maksab/features/document/presentation/widgets/folder_tree_item.dart';
 
 class FoldersTreeWidget extends StatelessWidget {
   final List<FolderData> folders;

@@ -1,4 +1,4 @@
-import 'package:tadween/core/entities/pagination_params.dart';
+import 'package:maksab/core/entities/pagination_params.dart';
 
 class AllFolderParams extends PaginationParams {
   final int contractId;

@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tadween/core/widgets/spinner_loading.dart';
-import 'package:tadween/features/reports/presentation/cubit/reports_cubit.dart';
-import 'package:tadween/features/reports/presentation/helpers/currency.dart';
-import 'package:tadween/features/reports/presentation/widgets/balance_sheet_view.dart';
-import 'package:tadween/features/reports/presentation/widgets/cash_flow_view.dart';
-import 'package:tadween/features/reports/presentation/widgets/profit_and_loss_view.dart';
-import 'package:tadween/features/reports/presentation/widgets/trial_balance_view.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/core/widgets/spinner_loading.dart';
+import 'package:maksab/features/reports/presentation/cubit/reports_cubit.dart';
+import 'package:maksab/features/reports/presentation/helpers/currency.dart';
+import 'package:maksab/features/reports/presentation/widgets/balance_sheet_view.dart';
+import 'package:maksab/features/reports/presentation/widgets/cash_flow_view.dart';
+import 'package:maksab/features/reports/presentation/widgets/profit_and_loss_view.dart';
+import 'package:maksab/features/reports/presentation/widgets/trial_balance_view.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class ReportContentBuilder extends StatelessWidget {
   final Currency selectedCurrency;

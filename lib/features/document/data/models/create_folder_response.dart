@@ -1,4 +1,4 @@
-import 'package:tadween/features/document/data/models/all_folders_response.dart';
+import 'package:maksab/features/document/data/models/all_folders_response.dart';
 
 class CreateFolderResponse {
   CreateFolderResponse({

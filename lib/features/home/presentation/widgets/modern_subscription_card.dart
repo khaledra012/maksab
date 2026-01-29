@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/features/home/presentation/widgets/renew_or_upgrade_dialog.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/features/home/presentation/widgets/renew_or_upgrade_dialog.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 
 class ModernSubscriptionCard extends StatelessWidget {
   final String startedOn;

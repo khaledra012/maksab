@@ -66,7 +66,7 @@
     <true/>
     
     <key>NSUserNotificationUsageDescription</key>
-    <string>Tadween would like to send you notifications to keep you updated.</string>
+    <string>Maksab would like to send you notifications to keep you updated.</string>
     
     <key>UIBackgroundModes</key>
     <array>
@@ -77,16 +77,16 @@
     <true/>
     
     <key>NSCameraUsageDescription</key>
-    <string>Tadween needs access to the camera so you can take photos and videos and send them in chat conversations.</string>
+    <string>Maksab needs access to the camera so you can take photos and videos and send them in chat conversations.</string>
 
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>Tadween needs access to your photo library so you can select and share photos and videos in chat conversations.</string>
+    <string>Maksab needs access to your photo library so you can select and share photos and videos in chat conversations.</string>
 
     <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>Tadween needs permission to save photos and files from chats to your device.</string>
+    <string>Maksab needs permission to save photos and files from chats to your device.</string>
 
     <key>NSMicrophoneUsageDescription</key>
-    <string>Tadween needs access to the microphone so you can record voice messages and send them in chat conversations.</string>
+    <string>Maksab needs access to the microphone so you can record voice messages and send them in chat conversations.</string>
     
     <key>UIApplicationSupportsIndirectInputEvents</key>
     <true/>

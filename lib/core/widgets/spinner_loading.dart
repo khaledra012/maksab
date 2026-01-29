@@ -1,4 +1,4 @@
-import 'package:tadween/core/constant/values/app_assets.dart';
+import 'package:maksab/core/constant/values/app_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

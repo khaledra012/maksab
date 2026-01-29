@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
-import 'package:tadween/features/document/data/models/documnet_item.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
+import 'package:maksab/features/document/data/models/documnet_item.dart';
 
 class DocumentListItem extends StatelessWidget {
   final DocumentItem item;

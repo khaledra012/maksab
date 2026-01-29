@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
-import 'package:tadween/core/util/validator.dart';
-import 'package:tadween/core/widgets/app_spacer.dart';
-import 'package:tadween/core/widgets/cubit_loading_button.dart';
-import 'package:tadween/core/widgets/password_text_form_field.dart';
-import 'package:tadween/features/auth/presentation/cubit/change_password/change_password_cubit.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
+import 'package:maksab/core/util/validator.dart';
+import 'package:maksab/core/widgets/app_spacer.dart';
+import 'package:maksab/core/widgets/cubit_loading_button.dart';
+import 'package:maksab/core/widgets/password_text_form_field.dart';
+import 'package:maksab/features/auth/presentation/cubit/change_password/change_password_cubit.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 
 class ChangePasswordDialog extends StatefulWidget {
   const ChangePasswordDialog({super.key});

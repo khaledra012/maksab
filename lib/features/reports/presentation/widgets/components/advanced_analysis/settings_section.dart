@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:tadween/core/enums/reports/compare_period_type.dart';
-import 'package:tadween/features/reports/presentation/widgets/components/styled_label_dropdown.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/core/enums/reports/compare_period_type.dart';
+import 'package:maksab/features/reports/presentation/widgets/components/styled_label_dropdown.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class AdvancedAnalysisSettingsSection extends StatelessWidget {
   final String selectedDataType;

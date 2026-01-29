@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:tadween/core/widgets/shimmer_box.dart';
+import 'package:maksab/core/widgets/shimmer_box.dart';
 
 class MessageItemSkeleton extends StatelessWidget {
   final bool isMyMessage;

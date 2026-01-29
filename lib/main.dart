@@ -1,11 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_notifications_handler/firebase_notifications_handler.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/firebase_options.dart';
-import 'package:tadween/generated/codegen_loader.g.dart';
-import 'package:tadween/injection_container.dart';
-import 'package:tadween/app.dart';
-import 'package:tadween/core/constant/bloc_observer.dart';
+import 'package:maksab/firebase_options.dart';
+import 'package:maksab/generated/codegen_loader.g.dart';
+import 'package:maksab/injection_container.dart';
+import 'package:maksab/app.dart';
+import 'package:maksab/core/constant/bloc_observer.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

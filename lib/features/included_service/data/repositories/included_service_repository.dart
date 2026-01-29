@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/error/failures.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/included_service/data/datasources/included_service_data_source.dart';
-import 'package:tadween/features/included_service/data/models/contract_response.dart';
+import 'package:maksab/core/error/failures.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/included_service/data/datasources/included_service_data_source.dart';
+import 'package:maksab/features/included_service/data/models/contract_response.dart';
 
 abstract class IncludedServiceRepository {
   Future<Either<Failure, ContractResponse>> getContracts(ContractParams params);

@@ -4,12 +4,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/enums/file_action.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/features/billing/presentation/cubit/read_file/read_file_cubit.dart';
-import 'package:tadween/features/billing/data/repositories/billing_repository.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/enums/file_action.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/features/billing/presentation/cubit/read_file/read_file_cubit.dart';
+import 'package:maksab/features/billing/data/repositories/billing_repository.dart';
+import 'package:maksab/injection_container.dart';
 
 class VoiceMessagePlayer extends StatefulWidget {
   final String? audioUrl;

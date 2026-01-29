@@ -2,16 +2,16 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/core/constant/styles/theme/theme_cubit.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
-import 'package:tadween/core/widgets/app_spacer.dart';
-import 'package:tadween/core/widgets/confirm_action_dialog.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/features/auth/presentation/cubit/logout/logout_cubit.dart';
-import 'package:tadween/features/auth/presentation/widgets/change_password_dialog.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/styles/theme/theme_cubit.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
+import 'package:maksab/core/widgets/app_spacer.dart';
+import 'package:maksab/core/widgets/confirm_action_dialog.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/features/auth/presentation/cubit/logout/logout_cubit.dart';
+import 'package:maksab/features/auth/presentation/widgets/change_password_dialog.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});

@@ -1,18 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/util/network/api_base_helper.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/document/data/params/all_folder_params.dart';
-import 'package:tadween/features/document/data/params/create_folder_params.dart';
-import 'package:tadween/features/document/data/params/merge_chunks_params.dart';
-import 'package:tadween/features/document/data/params/read_document_file_params.dart';
-import 'package:tadween/features/document/data/params/show_folder_params.dart';
-import 'package:tadween/features/document/data/params/upload_file_chunk_params.dart';
-import 'package:tadween/features/document/data/params/move_file_params.dart';
-import 'package:tadween/features/document/data/params/move_folder_params.dart';
-import 'package:tadween/features/document/data/params/show_folder_files.dart';
-import 'package:tadween/features/document/data/params/update_file_params.dart';
-import 'package:tadween/features/document/data/params/update_folder_params.dart';
+import 'package:maksab/core/util/network/api_base_helper.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/document/data/params/all_folder_params.dart';
+import 'package:maksab/features/document/data/params/create_folder_params.dart';
+import 'package:maksab/features/document/data/params/merge_chunks_params.dart';
+import 'package:maksab/features/document/data/params/read_document_file_params.dart';
+import 'package:maksab/features/document/data/params/show_folder_params.dart';
+import 'package:maksab/features/document/data/params/upload_file_chunk_params.dart';
+import 'package:maksab/features/document/data/params/move_file_params.dart';
+import 'package:maksab/features/document/data/params/move_folder_params.dart';
+import 'package:maksab/features/document/data/params/show_folder_files.dart';
+import 'package:maksab/features/document/data/params/update_file_params.dart';
+import 'package:maksab/features/document/data/params/update_folder_params.dart';
 
 abstract class DocumentRemoteDataSource {
   //Folders

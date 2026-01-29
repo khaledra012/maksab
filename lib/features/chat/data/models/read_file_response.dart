@@ -1,5 +1,5 @@
-import 'package:tadween/core/enums/file_type.dart';
-import 'package:tadween/core/entities/pagination_meta.dart';
+import 'package:maksab/core/enums/file_type.dart';
+import 'package:maksab/core/entities/pagination_meta.dart';
 
 class ReadChatFileResponse {
   ReadChatFileResponse({

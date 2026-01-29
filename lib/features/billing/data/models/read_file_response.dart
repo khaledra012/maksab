@@ -1,4 +1,4 @@
-import 'package:tadween/core/enums/file_type.dart';
+import 'package:maksab/core/enums/file_type.dart';
 
 class ReadFileResponse {
   ReadFileResponse({

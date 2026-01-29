@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/enums/file_type.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/enums/file_type.dart';
 
 class BillingFileTile extends StatelessWidget {
   final String fileName;

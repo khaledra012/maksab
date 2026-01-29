@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tadween/features/chat/presentation/widgets/skeletons/room_item_skeleton.dart';
+import 'package:maksab/features/chat/presentation/widgets/skeletons/room_item_skeleton.dart';
 
 class RoomListSkeleton extends StatelessWidget {
   const RoomListSkeleton({super.key});

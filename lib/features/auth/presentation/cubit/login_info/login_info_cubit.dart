@@ -1,14 +1,14 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/usecases/usecases.dart';
-import 'package:tadween/features/auth/data/models/login_response.dart';
-import 'package:tadween/features/auth/domain/usecases/getters/get_cached_user_use_case.dart';
-import 'package:tadween/features/auth/domain/usecases/getters/get_is_onboarding_finished_usecase.dart';
-import 'package:tadween/features/auth/domain/usecases/getters/get_user_token_usecase.dart';
-import 'package:tadween/features/auth/domain/usecases/setters/set_cached_user_usecase.dart';
-import 'package:tadween/features/auth/domain/usecases/setters/set_is_onboarding_finished_usecase.dart';
-import 'package:tadween/features/auth/domain/usecases/setters/set_user_token_usecase.dart';
+import 'package:maksab/core/usecases/usecases.dart';
+import 'package:maksab/features/auth/data/models/login_response.dart';
+import 'package:maksab/features/auth/domain/usecases/getters/get_cached_user_use_case.dart';
+import 'package:maksab/features/auth/domain/usecases/getters/get_is_onboarding_finished_usecase.dart';
+import 'package:maksab/features/auth/domain/usecases/getters/get_user_token_usecase.dart';
+import 'package:maksab/features/auth/domain/usecases/setters/set_cached_user_usecase.dart';
+import 'package:maksab/features/auth/domain/usecases/setters/set_is_onboarding_finished_usecase.dart';
+import 'package:maksab/features/auth/domain/usecases/setters/set_user_token_usecase.dart';
 
 part 'login_info_state.dart';
 

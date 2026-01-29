@@ -4,17 +4,17 @@ import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:tadween/core/service/socket_service.dart';
-import 'package:tadween/features/chat/data/models/all_rooms_response.dart';
+import 'package:maksab/core/service/socket_service.dart';
+import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
-import 'package:tadween/features/document/data/repositories/document_repository.dart';
-import 'package:tadween/features/document/data/params/upload_file_chunk_params.dart';
+import 'package:maksab/features/document/data/repositories/document_repository.dart';
+import 'package:maksab/features/document/data/params/upload_file_chunk_params.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/features/chat/data/models/room_messages_response.dart';
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/chat/data/models/room_messages_response.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/injection_container.dart';
 part 'chat_state.dart';
 
 @LazySingleton()

@@ -5,11 +5,11 @@ import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-import 'package:tadween/core/error/exceptions.dart';
-import 'package:tadween/core/util/network/secret_key_interceptor.dart';
-import 'package:tadween/core/util/network/token_interceptor.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/error/exceptions.dart';
+import 'package:maksab/core/util/network/secret_key_interceptor.dart';
+import 'package:maksab/core/util/network/token_interceptor.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 
 Map<String, String> headers = <String, String>{
   'Content-Type': 'application/json',

@@ -1,19 +1,19 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/error/failures.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/reports/data/datasources/reports_remote_datasource.dart';
-import 'package:tadween/features/reports/data/models/report_config_response.dart';
-import 'package:tadween/features/reports/data/models/usgae_limit/usage_info_response.dart';
-import 'package:tadween/features/reports/data/models/usgae_limit/increment_usage_response.dart';
-import 'package:tadween/features/reports/data/models/profit_and_loss_reposne.dart';
-import 'package:tadween/features/reports/data/models/balance_sheet_response.dart';
-import 'package:tadween/features/reports/data/models/cash_flow_response.dart';
-import 'package:tadween/features/reports/data/models/trial_balance_response.dart';
-import 'package:tadween/features/reports/data/params/balance_sheet_params.dart';
-import 'package:tadween/features/reports/data/params/date_and_currency_params.dart';
-import 'package:tadween/features/reports/data/params/profit_and_loss_params.dart';
-import 'package:tadween/features/reports/data/params/cash_flow_params.dart';
+import 'package:maksab/core/error/failures.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/reports/data/datasources/reports_remote_datasource.dart';
+import 'package:maksab/features/reports/data/models/report_config_response.dart';
+import 'package:maksab/features/reports/data/models/usgae_limit/usage_info_response.dart';
+import 'package:maksab/features/reports/data/models/usgae_limit/increment_usage_response.dart';
+import 'package:maksab/features/reports/data/models/profit_and_loss_reposne.dart';
+import 'package:maksab/features/reports/data/models/balance_sheet_response.dart';
+import 'package:maksab/features/reports/data/models/cash_flow_response.dart';
+import 'package:maksab/features/reports/data/models/trial_balance_response.dart';
+import 'package:maksab/features/reports/data/params/balance_sheet_params.dart';
+import 'package:maksab/features/reports/data/params/date_and_currency_params.dart';
+import 'package:maksab/features/reports/data/params/profit_and_loss_params.dart';
+import 'package:maksab/features/reports/data/params/cash_flow_params.dart';
 
 abstract class ReportsRepository {
   Future<Either<Failure, ReportConfigResponse>> getAllReports();

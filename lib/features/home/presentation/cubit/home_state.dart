@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:tadween/features/home/data/models/home_response.dart';
+import 'package:maksab/features/home/data/models/home_response.dart';
 
 abstract class HomeState extends Equatable {
   const HomeState();

@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:tadween/features/document/data/params/merge_chunks_params.dart';
-import 'package:tadween/features/document/data/params/upload_file_chunk_params.dart';
-import 'package:tadween/features/document/data/repositories/document_repository.dart';
+import 'package:maksab/features/document/data/params/merge_chunks_params.dart';
+import 'package:maksab/features/document/data/params/upload_file_chunk_params.dart';
+import 'package:maksab/features/document/data/repositories/document_repository.dart';
 
 @injectable
 class ChunkedUploadService {

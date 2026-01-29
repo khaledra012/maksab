@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-import 'package:tadween/features/reports/data/models/analysis_result_model.dart';
+import 'package:maksab/features/reports/data/models/analysis_result_model.dart';
 
 @lazySingleton
 class AnalysisService {

@@ -3,9 +3,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:tadween/features/reports/data/models/profit_and_loss_reposne.dart'
+import 'package:maksab/features/reports/data/models/profit_and_loss_reposne.dart'
     as pl;
-import 'package:tadween/generated/lib/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
 
 class ProfitAndLossView extends StatelessWidget {
   final pl.ProfitAndLossResponse response;

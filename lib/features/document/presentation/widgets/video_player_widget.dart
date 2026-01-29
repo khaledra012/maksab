@@ -2,9 +2,9 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:video_player/video_player.dart';
-import 'package:tadween/core/widgets/spinner_loading.dart';
+import 'package:maksab/core/widgets/spinner_loading.dart';
 
 class VideoPlayerWidget extends StatefulWidget {
   final String filePath;

@@ -1,16 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tadween/core/enums/file_action.dart';
-import 'package:tadween/core/enums/file_type.dart' as app;
-import 'package:tadween/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:tadween/features/billing/data/repositories/billing_repository.dart';
-import 'package:tadween/features/billing/presentation/cubit/read_file/read_file_cubit.dart';
-import 'package:tadween/features/billing/presentation/pages/pdf_screen.dart';
-import 'package:tadween/features/chat/data/models/room_messages_response.dart';
-import 'package:tadween/features/document/presentation/widgets/generic_file_viewer_dialog.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/enums/file_action.dart';
+import 'package:maksab/core/enums/file_type.dart' as app;
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/features/billing/data/repositories/billing_repository.dart';
+import 'package:maksab/features/billing/presentation/cubit/read_file/read_file_cubit.dart';
+import 'package:maksab/features/billing/presentation/pages/pdf_screen.dart';
+import 'package:maksab/features/chat/data/models/room_messages_response.dart';
+import 'package:maksab/features/document/presentation/widgets/generic_file_viewer_dialog.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 
 class SmartFileReceiverDialog extends StatefulWidget {
   final MessageFile file;

@@ -1,10 +1,10 @@
 // ignore_for_file: unnecessary_import
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:tadween/features/reports/data/models/trial_balance_response.dart'
+import 'package:maksab/features/reports/data/models/trial_balance_response.dart'
     as tb;
 
 class TrialBalanceView extends StatefulWidget {

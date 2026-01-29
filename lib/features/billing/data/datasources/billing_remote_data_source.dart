@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
-import 'package:tadween/core/util/network/api_base_helper.dart';
-import 'package:tadween/core/util/network/data_source_result.dart';
-import 'package:tadween/features/billing/data/repositories/billing_repository.dart';
+import 'package:maksab/core/util/network/api_base_helper.dart';
+import 'package:maksab/core/util/network/data_source_result.dart';
+import 'package:maksab/features/billing/data/repositories/billing_repository.dart';
 
 abstract class BillingRemoteDataSource {
   DatasourceResult getBillingHistory(int contractId);

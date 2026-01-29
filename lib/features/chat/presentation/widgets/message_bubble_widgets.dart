@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/features/chat/data/models/room_messages_response.dart';
-import 'package:tadween/features/chat/presentation/widgets/message_attachment_widget.dart';
-import 'package:tadween/features/chat/presentation/widgets/conversation_helpers.dart';
-import 'package:tadween/features/chat/presentation/widgets/voice_message_player.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
-import 'package:tadween/injection_container.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/features/chat/data/models/room_messages_response.dart';
+import 'package:maksab/features/chat/presentation/widgets/message_attachment_widget.dart';
+import 'package:maksab/features/chat/presentation/widgets/conversation_helpers.dart';
+import 'package:maksab/features/chat/presentation/widgets/voice_message_player.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
 
 /// Widget for displaying received messages with improved light/dark mode colors
 class ReceivedMessageWidget extends StatelessWidget {

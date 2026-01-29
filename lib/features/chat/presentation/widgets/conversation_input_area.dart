@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import 'package:tadween/features/chat/presentation/widgets/attachment_preview_list.dart';
-import 'package:tadween/features/chat/presentation/widgets/voice_recorder_widget.dart';
-import 'package:tadween/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/chat/presentation/widgets/attachment_preview_list.dart';
+import 'package:maksab/features/chat/presentation/widgets/voice_recorder_widget.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class ConversationInputArea extends StatefulWidget {
   final TextEditingController messageController;

@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
-import 'package:tadween/features/auth/data/datasources/auth_local_data_source.dart';
-import 'package:tadween/features/auth/data/models/login_response.dart';
+import 'package:maksab/features/auth/data/datasources/auth_local_data_source.dart';
+import 'package:maksab/features/auth/data/models/login_response.dart';
 
 abstract class LocalRepository {
   Future<String?> getUserAccessToken();

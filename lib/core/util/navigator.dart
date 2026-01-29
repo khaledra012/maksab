@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import 'package:tadween/app.dart';
+import 'package:maksab/app.dart';
 import 'package:flutter/material.dart';
 import '../widgets/app_dialogs.dart';
 
