@@ -15,4 +15,4 @@ rename setBundleId --targets android,ios --value "com.nova.maksab"
 //
 flutter pub run build_runner build --delete-conflicting-outputs
 //=============================================================================================
-keytool -genkey -v -keystore %USERPROFILE%\upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+keytool -genkey -v -keystore %USERPROFILE%\upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias maksab
