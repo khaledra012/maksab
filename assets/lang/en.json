@@ -42,12 +42,12 @@
     "year": "year"
   },
   "auth": {
-    "on_boarding_title1": "Easy Financial Management",
-    "on_boarding_title2": "Financial Analysis",
-    "on_boarding_title3": "Reports & Insights",
-    "on_boarding_description1": "Manage your finances easily and efficiently",
-    "on_boarding_description2": "Get detailed analysis of your financial performance",
-    "on_boarding_description3": "Detailed reports and smart insights for your business",
+    "on_boarding_title1": "Complete Business Management",
+    "on_boarding_title2": "Smart Business Analytics",
+    "on_boarding_title3": "Grow Your Business",
+    "on_boarding_description1": "Manage all aspects of your business in one place",
+    "on_boarding_description2": "Get intelligent insights to make better decisions",
+    "on_boarding_description3": "Track performance and achieve your business goals",
     "phone_number": "Phone Number",
     "name": "Name",
     "password": "Password",

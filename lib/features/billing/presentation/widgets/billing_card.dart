@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:tadween/core/constant/values/colors.dart';
-import 'package:tadween/core/constant/values/text_styles.dart';
 import 'package:tadween/core/enums/client_file_type.dart';
 import 'package:tadween/core/enums/file_action.dart';
 import 'package:tadween/core/enums/file_type.dart' as app;
@@ -35,6 +34,7 @@ class BillingCard extends StatelessWidget {
     required this.billingData,
     this.initiallyExpanded = false,
   });
+
   Future<void> _saveFileToDownloads(
     BuildContext context,
     String tempFilePath,
@@ -47,9 +47,7 @@ class BillingCard extends StatelessWidget {
         showErorrToast("File not found");
         return;
       }
-      // Read raw bytes of the file
       final Uint8List bytes = await tempFile.readAsBytes();
-      // Determine file type for picker
       picker.FileType pickerType;
       List<String>? allowedExtensions;
       switch (fileType) {
@@ -81,11 +79,10 @@ class BillingCard extends StatelessWidget {
           break;
       }
 
-      // Save file with bytes (correct way on Android & iOS)
       String? outputPath = await picker.FilePicker.platform.saveFile(
         dialogTitle: 'Save File',
         fileName: fileName,
-        bytes: bytes, // 🔥 REQUIRED ON MOBILE
+        bytes: bytes,
         type: pickerType,
         allowedExtensions: allowedExtensions,
       );
@@ -112,7 +109,6 @@ class BillingCard extends StatelessWidget {
             listener: (context, state) {
               if (state is ReadFileLoading) {
                 if (state.action == FileAction.view) {
-                  // Show loading dialog for view action
                   showDialog(
                     context: context,
                     barrierDismissible: false,
@@ -126,10 +122,8 @@ class BillingCard extends StatelessWidget {
                 }
               } else if (state is ReadFileSuccess) {
                 if (state.action == FileAction.view) {
-                  Navigator.of(context).pop(); // Close loading dialog
-                  // Check file type and show appropriate viewer
+                  Navigator.of(context).pop();
                   if (state.data.fileType == app.FileType.pdf) {
-                    // Navigate to PDF screen
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder:
@@ -140,7 +134,6 @@ class BillingCard extends StatelessWidget {
                       ),
                     );
                   } else {
-                    // Show generic file viewer dialog
                     showDialog(
                       context: context,
                       barrierDismissible: true,
@@ -163,7 +156,7 @@ class BillingCard extends StatelessWidget {
                 }
               } else if (state is ReadFileError) {
                 if (state.action == FileAction.view) {
-                  Navigator.of(context).pop(); // Close loading dialog
+                  Navigator.of(context).pop();
                 }
                 if (state.message.isNotEmpty) {
                   showErorrToast(state.message);
@@ -174,24 +167,65 @@ class BillingCard extends StatelessWidget {
               margin: EdgeInsets.symmetric(vertical: 8.h),
               decoration: BoxDecoration(
                 color: colorScheme.surface,
-                borderRadius: BorderRadius.circular(14.r),
+                borderRadius: BorderRadius.circular(16.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.04),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
                 border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.1),
+                  color: colorScheme.onSurface.withValues(alpha: 0.08),
                 ),
               ),
               child: Theme(
-                data: Theme.of(context).copyWith(
-                  dividerColor: Colors.transparent,
-                  splashColor: Colors.transparent,
-                  hoverColor: Colors.transparent,
-                ),
+                data: Theme.of(
+                  context,
+                ).copyWith(dividerColor: Colors.transparent),
                 child: ExpansionTile(
-                  showTrailingIcon: true,
+                  showTrailingIcon: false,
                   initiallyExpanded: initiallyExpanded,
-                  expandedAlignment: Alignment.topRight,
-                  tilePadding: EdgeInsets.symmetric(horizontal: 16.w),
-                  childrenPadding: EdgeInsets.symmetric(horizontal: 12.w),
-                  title: Text(contractName, style: TextStyles.bold16),
+                  tilePadding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 6.h,
+                  ),
+                  childrenPadding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
+                  leading: Container(
+                    padding: EdgeInsets.all(8.w),
+                    decoration: BoxDecoration(
+                      color: AppColors.orange.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                    child: Icon(
+                      FontAwesomeIcons.fileInvoiceDollar,
+                      color: AppColors.orange,
+                      size: 20.sp,
+                    ),
+                  ),
+                  title: Text(
+                    contractName,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.onSurface,
+                    ),
+                  ),
+                  trailing: Container(
+                    padding: EdgeInsets.all(4.w),
+                    decoration: BoxDecoration(
+                      color: colorScheme.surface,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: colorScheme.onSurface.withValues(alpha: 0.1),
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      size: 20.sp,
+                      color: colorScheme.onSurface.withValues(alpha: 0.5),
+                    ),
+                  ),
                   children:
                       billingData
                           ?.map(
@@ -199,137 +233,173 @@ class BillingCard extends StatelessWidget {
                               create: (_) => sl<GetFilesCubit>(),
                               child: Builder(
                                 builder: (context) {
-                                  return ExpansionTile(
-                                    tilePadding: EdgeInsets.symmetric(
-                                      horizontal: 8.w,
-                                    ),
-                                    onExpansionChanged: (expanded) {
-                                      if (expanded) {
-                                        context.read<GetFilesCubit>().getFiles(
-                                          ClientFileParams(
-                                            id: e.historyId.toInt(),
-                                            type: ClientFileType.billing,
-                                          ),
-                                        );
-                                      }
-                                    },
-                                    title: Row(
-                                      spacing: 4,
-                                      children: [
-                                        Icon(
-                                          FontAwesomeIcons.solidCalendarDays,
-                                          color: AppColors.greyLight,
-                                          size: 18.sp,
+                                  return Container(
+                                    margin: EdgeInsets.only(top: 8.h),
+                                    decoration: BoxDecoration(
+                                      color: colorScheme.surface,
+                                      borderRadius: BorderRadius.circular(12.r),
+                                      border: Border.all(
+                                        color: colorScheme.onSurface.withValues(
+                                          alpha: 0.05,
                                         ),
-                                        Text(
-                                          DateFormat(
-                                            'dd MMMM yyyy',
-                                          ).format(e.historyDate),
-                                          style: TextStyles.regular14,
-                                        ),
-                                      ],
+                                      ),
                                     ),
-                                    childrenPadding: EdgeInsets.zero,
-                                    expandedCrossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      BlocBuilder<GetFilesCubit, GetFilesState>(
-                                        builder: (context, state) {
-                                          if (state is GetFilesLoading) {
-                                            return const Center(
-                                              child: Padding(
-                                                padding: EdgeInsets.all(8.0),
-                                                child:
-                                                    CircularProgressIndicator(),
-                                              ),
-                                            );
-                                          } else if (state is GetFilesError) {
-                                            return Padding(
-                                              padding: EdgeInsets.all(8.0),
-                                              child: Text(
-                                                state.message,
-                                                style: TextStyle(
-                                                  color: colorScheme.error,
+                                    child: ExpansionTile(
+                                      tilePadding: EdgeInsets.symmetric(
+                                        horizontal: 12.w,
+                                        vertical: 4.h,
+                                      ),
+                                      onExpansionChanged: (expanded) {
+                                        if (expanded) {
+                                          context
+                                              .read<GetFilesCubit>()
+                                              .getFiles(
+                                                ClientFileParams(
+                                                  id: e.historyId.toInt(),
+                                                  type: ClientFileType.billing,
                                                 ),
-                                              ),
-                                            );
-                                          } else if (state is GetFilesSuccess) {
-                                            if (state.files.isEmpty) {
-                                              return Padding(
-                                                padding: EdgeInsets.all(8.0),
-                                                child: Text(
-                                                  "No files found",
-                                                  style: TextStyles.regular14
-                                                      .copyWith(
-                                                        color:
-                                                            AppColors.greyLight,
+                                              );
+                                        }
+                                      },
+                                      leading: Container(
+                                        padding: EdgeInsets.all(6.w),
+                                        decoration: BoxDecoration(
+                                          color: colorScheme.primary.withValues(
+                                            alpha: 0.1,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(
+                                          FontAwesomeIcons.calendarDay,
+                                          color: colorScheme.primary,
+                                          size: 14.sp,
+                                        ),
+                                      ),
+                                      title: Text(
+                                        DateFormat(
+                                          'dd MMMM yyyy',
+                                        ).format(e.historyDate),
+                                        style: TextStyle(
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: colorScheme.onSurface,
+                                        ),
+                                      ),
+                                      childrenPadding: EdgeInsets.only(
+                                        bottom: 8.h,
+                                        left: 8.w,
+                                        right: 8.w,
+                                      ),
+                                      expandedCrossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        BlocBuilder<
+                                          GetFilesCubit,
+                                          GetFilesState
+                                        >(
+                                          builder: (context, state) {
+                                            if (state is GetFilesLoading) {
+                                              return Center(
+                                                child: Padding(
+                                                  padding: EdgeInsets.all(8.0),
+                                                  child:
+                                                      CircularProgressIndicator.adaptive(
+                                                        strokeWidth: 2,
                                                       ),
                                                 ),
                                               );
+                                            } else if (state is GetFilesError) {
+                                              return Padding(
+                                                padding: EdgeInsets.all(8.0),
+                                                child: Text(
+                                                  state.message,
+                                                  style: TextStyle(
+                                                    color: colorScheme.error,
+                                                    fontSize: 12.sp,
+                                                  ),
+                                                ),
+                                              );
+                                            } else if (state
+                                                is GetFilesSuccess) {
+                                              if (state.files.isEmpty) {
+                                                return Padding(
+                                                  padding: EdgeInsets.all(8.0),
+                                                  child: Text(
+                                                    "No files found",
+                                                    style: TextStyle(
+                                                      color: colorScheme
+                                                          .onSurface
+                                                          .withValues(
+                                                            alpha: 0.5,
+                                                          ),
+                                                      fontSize: 12.sp,
+                                                    ),
+                                                  ),
+                                                );
+                                              }
+                                              return Column(
+                                                children:
+                                                    state.files
+                                                        .map(
+                                                          (
+                                                            file,
+                                                          ) => BillingFileTile(
+                                                            fileName:
+                                                                file.originalName,
+                                                            fileType:
+                                                                file.fileType,
+                                                            onView: () {
+                                                              final token =
+                                                                  sl<LoginInfoCubit>()
+                                                                      .user!
+                                                                      .clientUser!
+                                                                      .customerAccessToken;
+                                                              context
+                                                                  .read<
+                                                                    ReadFileCubit
+                                                                  >()
+                                                                  .readClientFile(
+                                                                    ReadClientFileParams(
+                                                                      id:
+                                                                          file.fileId,
+                                                                      type:
+                                                                          FileAction
+                                                                              .view,
+                                                                      xT: token,
+                                                                    ),
+                                                                  );
+                                                            },
+                                                            onDownload: () {
+                                                              final token =
+                                                                  sl<LoginInfoCubit>()
+                                                                      .user!
+                                                                      .clientUser!
+                                                                      .customerAccessToken;
+                                                              context
+                                                                  .read<
+                                                                    ReadFileCubit
+                                                                  >()
+                                                                  .readClientFile(
+                                                                    ReadClientFileParams(
+                                                                      id:
+                                                                          file.fileId,
+                                                                      type:
+                                                                          FileAction
+                                                                              .download,
+                                                                      xT: token,
+                                                                    ),
+                                                                  );
+                                                            },
+                                                          ),
+                                                        )
+                                                        .toList(),
+                                              );
                                             }
-                                            // Build a list of BillingFileTile widgets
-                                            return Column(
-                                              children:
-                                                  state.files
-                                                      .map(
-                                                        (
-                                                          file,
-                                                        ) => BillingFileTile(
-                                                          fileName:
-                                                              file.originalName,
-                                                          fileType:
-                                                              file.fileType,
-                                                          onView: () {
-                                                            final token =
-                                                                sl<LoginInfoCubit>()
-                                                                    .user!
-                                                                    .clientUser!
-                                                                    .customerAccessToken;
-                                                            context
-                                                                .read<
-                                                                  ReadFileCubit
-                                                                >()
-                                                                .readClientFile(
-                                                                  ReadClientFileParams(
-                                                                    id:
-                                                                        file.fileId,
-                                                                    type:
-                                                                        FileAction
-                                                                            .view,
-                                                                    xT: token,
-                                                                  ),
-                                                                );
-                                                          },
-                                                          onDownload: () {
-                                                            final token =
-                                                                sl<LoginInfoCubit>()
-                                                                    .user!
-                                                                    .clientUser!
-                                                                    .customerAccessToken;
-                                                            context
-                                                                .read<
-                                                                  ReadFileCubit
-                                                                >()
-                                                                .readClientFile(
-                                                                  ReadClientFileParams(
-                                                                    id:
-                                                                        file.fileId,
-                                                                    type:
-                                                                        FileAction
-                                                                            .download,
-                                                                    xT: token,
-                                                                  ),
-                                                                );
-                                                          },
-                                                        ),
-                                                      )
-                                                      .toList(),
-                                            );
-                                          }
-                                          return const SizedBox.shrink();
-                                        },
-                                      ),
-                                    ],
+                                            return const SizedBox.shrink();
+                                          },
+                                        ),
+                                      ],
+                                    ),
                                   );
                                 },
                               ),

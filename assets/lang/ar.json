@@ -44,12 +44,12 @@
     "year": "سنة"
   },
   "auth": {
-    "on_boarding_title1": "إدارة مالية سهلة",
-    "on_boarding_title2": "تحليل مالي",
-    "on_boarding_title3": "تقارير ورؤى",
-    "on_boarding_description1": "إدارة أمورك المالية بسهولة وكفاءة",
-    "on_boarding_description2": "احصل على تحليل مفصل لأدائك المالي",
-    "on_boarding_description3": "تقارير مفصلة ورؤى ذكية لعملك",
+    "on_boarding_title1": "إدارة أعمال متكاملة",
+    "on_boarding_title2": "تحليلات ذكية للأعمال",
+    "on_boarding_title3": "نمِّ أعمالك",
+    "on_boarding_description1": "أدِر جميع جوانب عملك في مكان واحد",
+    "on_boarding_description2": "احصل على رؤى ذكية لاتخاذ قرارات أفضل",
+    "on_boarding_description3": "تابع الأداء وحقق أهداف عملك",
     "phone_number": "رقم الهاتف",
     "name": "الاسم",
     "password": "كلمة المرور",
@@ -64,7 +64,7 @@
     "employee": "موظف",
     "email_or_code": "البريد الإلكتروني أو الرمز",
     "email_or_phone": "البريد الإلكتروني أو الهاتف",
-    "login_success_message":"تم تسجيل الدخول بنجاح"
+    "login_success_message": "تم تسجيل الدخول بنجاح"
   },
   "notifications": {
     "notifications": "الإشعارات",

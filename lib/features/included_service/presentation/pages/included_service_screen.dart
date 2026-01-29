@@ -63,12 +63,9 @@ class IncludedServicesScreen extends StatelessWidget {
                             itemCount: contracts.length,
                             itemBuilder: (context, index) {
                               final contract = contracts[index];
-                              return Padding(
-                                padding: EdgeInsets.symmetric(vertical: 1.5.h),
-                                child: IncludedServiceCard(
-                                  contract: contract,
-                                  initiallyExpanded: index == 0,
-                                ),
+                              return IncludedServiceCard(
+                                contract: contract,
+                                initiallyExpanded: index == 0,
                               );
                             },
                           ),
