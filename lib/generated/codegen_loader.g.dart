@@ -76,8 +76,8 @@ class CodegenLoader extends AssetLoader{
     "document": "مستند",
     "login": "تسجيل الدخول",
     "login_subtitle": "تسجيل الدخول إلى حسابك",
-    "customer": "عميل",
-    "employee": "موظف",
+    "customer": "أنا عميل",
+    "employee": "أنا موظف",
     "email_or_code": "البريد الإلكتروني أو الرمز",
     "email_or_phone": "البريد الإلكتروني أو الهاتف",
     "login_success_message": "تم تسجيل الدخول بنجاح"
@@ -585,8 +585,8 @@ static const Map<String,dynamic> _en = {
     "document": "Document",
     "login": "Login",
     "login_subtitle": "Login to your account",
-    "customer": "Customer",
-    "employee": "Employee",
+    "customer": "I’m a Customer",
+    "employee": "I’m an Employee",
     "email_or_code": "Email or Code",
     "email_or_phone": "Email or Phone",
     "login_success_message": "Login successfully"

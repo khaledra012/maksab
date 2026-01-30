@@ -35,8 +35,6 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
     return Scaffold(
       body: ThemedBackground(
         child: Stack(
@@ -168,51 +166,11 @@ class _SplashScreenState extends State<SplashScreen> {
                             duration: 3.seconds,
                             curve: Curves.easeInOut,
                           ),
-
-                      // Logo Card Container
                       Container(
                             padding: EdgeInsets.all(32.r),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(32.r),
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors:
-                                    isDark
-                                        ? [
-                                          theme.cardColor.withValues(
-                                            alpha: 0.4,
-                                          ),
-                                          theme.cardColor.withValues(
-                                            alpha: 0.2,
-                                          ),
-                                        ]
-                                        : [
-                                          Colors.white.withValues(alpha: 0.9),
-                                          Colors.white.withValues(alpha: 0.7),
-                                        ],
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: theme.primaryColor.withValues(
-                                    alpha: 0.2,
-                                  ),
-                                  blurRadius: 40,
-                                  spreadRadius: 0,
-                                  offset: const Offset(0, 10),
-                                ),
-                                BoxShadow(
-                                  color:
-                                      isDark
-                                          ? Colors.black.withValues(alpha: 0.3)
-                                          : Colors.black.withValues(
-                                            alpha: 0.08,
-                                          ),
-                                  blurRadius: 30,
-                                  spreadRadius: -5,
-                                  offset: const Offset(0, 15),
-                                ),
-                              ],
+                              color: Theme.of(context).primaryColor,
                               border: Border.all(
                                 color: theme.primaryColor.withValues(
                                   alpha: 0.2,

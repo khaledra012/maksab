@@ -60,8 +60,8 @@
     "document": "مستند",
     "login": "تسجيل الدخول",
     "login_subtitle": "تسجيل الدخول إلى حسابك",
-    "customer": "عميل",
-    "employee": "موظف",
+    "customer": "أنا عميل",
+    "employee": "أنا موظف",
     "email_or_code": "البريد الإلكتروني أو الرمز",
     "email_or_phone": "البريد الإلكتروني أو الهاتف",
     "login_success_message": "تم تسجيل الدخول بنجاح"

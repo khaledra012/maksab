@@ -20,7 +20,8 @@ class AuthHeader extends StatelessWidget {
         Center(
           child: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
+              // color: Theme.of(context).cardColor,
+              color: Theme.of(context).primaryColor,
               borderRadius: BorderRadius.circular(24.r),
             ),
             child: Padding(

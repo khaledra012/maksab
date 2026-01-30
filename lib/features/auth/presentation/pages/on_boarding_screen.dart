@@ -59,172 +59,178 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       backgroundColor: colorScheme.surface,
       body: Stack(
         children: [
-          // Background Decorative Gradients
-          Positioned(
-            top: -100.h,
-            right: -100.w,
-            child: Container(
-              width: 300.w,
-              height: 300.w,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: colorScheme.primary.withValues(alpha: 0.05),
-              ),
-            ),
-          ).animate().fadeIn(duration: 1.seconds),
-
-          SafeArea(
-            child: Column(
-              children: [
-                // Top Actions Bar
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 24.w,
-                    vertical: 12.h,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _buildActionCircle(
-                        icon: Icons.language_rounded,
-                        onTap: _toggleLanguage,
-                        context: context,
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          context.read<LoginInfoCubit>().finishOnBoarding();
-                          appNavigator.popUtill(screen: const LoginScreen());
-                        },
-                        child: Text(
-                          LocaleKeys.skip.tr(),
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w600,
-                            color: colorScheme.onSurface.withValues(alpha: 0.5),
-                          ),
+          // Full-screen PageView with images as the bottom layer
+          PageView.builder(
+            controller: _controller,
+            onPageChanged: (index) => setState(() => _currentPage = index),
+            itemCount: onboardingData.length,
+            itemBuilder: (context, index) {
+              final item = onboardingData[index];
+              return Stack(
+                children: [
+                  // Full screen image extending to all edges
+                  Positioned.fill(
+                    child: Image.asset(item.image, fit: BoxFit.cover)
+                        .animate()
+                        .fadeIn(duration: 800.ms)
+                        .scale(
+                          begin: const Offset(0.95, 0.95),
+                          curve: Curves.easeOutBack,
                         ),
-                      ),
-                      _buildActionCircle(
-                        icon:
-                            isDark
-                                ? Icons.light_mode_rounded
-                                : Icons.dark_mode_rounded,
-                        onTap: () => context.read<ThemeCubit>().toggleTheme(),
-                        context: context,
-                      ),
-                    ],
                   ),
-                ).animate().fadeIn(delay: 200.ms).slideY(begin: -0.2, end: 0),
 
-                // Main PageView content
-                Expanded(
-                  child: PageView.builder(
-                    controller: _controller,
-                    onPageChanged:
-                        (index) => setState(() => _currentPage = index),
-                    itemCount: onboardingData.length,
-                    itemBuilder: (context, index) {
-                      final item = onboardingData[index];
-                      return Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 40.w),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // Immersive Image Case
-                            Container(
-                              height: 320.h,
-                              decoration: BoxDecoration(
-                                color:
-                                    isDark
-                                        ? Colors.white.withValues(alpha: 0.03)
-                                        : colorScheme.primary.withValues(
-                                          alpha: 0.02,
-                                        ),
-                                borderRadius: BorderRadius.circular(40.r),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(40.r),
-                                child: Image.asset(
-                                      item.image,
-                                      fit: BoxFit.cover,
-                                    )
-                                    .animate()
-                                    .fadeIn(duration: 800.ms)
-                                    .scale(
-                                      begin: const Offset(0.8, 0.8),
-                                      curve: Curves.easeOutBack,
-                                    ),
-                              ),
-                            ),
-
-                            SizedBox(height: 50.h),
-
-                            Text(
-                                  item.title.tr(),
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 28.sp,
-                                    fontWeight: FontWeight.w900,
-                                    color: colorScheme.onSurface,
-                                    letterSpacing: -0.5,
-                                  ),
-                                )
-                                .animate()
-                                .fadeIn(delay: 400.ms)
-                                .slideY(begin: 0.2, end: 0),
-
-                            SizedBox(height: 16.h),
-
-                            Text(
-                                  item.description.tr(),
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    color: colorScheme.onSurface.withValues(
-                                      alpha: 0.5,
-                                    ),
-                                    height: 1.6,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                )
-                                .animate()
-                                .fadeIn(delay: 600.ms)
-                                .slideY(begin: 0.2, end: 0),
+                  // Linear gradient overlay (dark at bottom, lighter at top for status bar)
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: 0.85),
+                            Colors.black.withValues(alpha: 0.65),
+                            Colors.black.withValues(alpha: 0.4),
+                            Colors.black.withValues(alpha: 0.2),
+                            Colors.transparent,
                           ],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-
-                // Bottom Navigation Bar
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 32.w,
-                    vertical: 40.h,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // Page Indicator
-                      SmoothPageIndicator(
-                        controller: _controller,
-                        count: onboardingData.length,
-                        effect: ExpandingDotsEffect(
-                          activeDotColor: colorScheme.primary,
-                          dotColor: colorScheme.primary.withValues(alpha: 0.15),
-                          dotHeight: 10.h,
-                          dotWidth: 10.w,
-                          expansionFactor: 3.5,
+                          stops: const [0.0, 0.25, 0.5, 0.7, 1.0],
                         ),
                       ),
-
-                      // Next / Get Started Button
-                      _buildNextButton(context, colorScheme),
-                    ],
+                    ).animate().fadeIn(delay: 200.ms),
                   ),
-                ).animate().fadeIn(delay: 800.ms).slideY(begin: 0.5, end: 0),
-              ],
+
+                  // Text content positioned at bottom over the gradient
+                  Positioned(
+                    bottom: 140.h,
+                    left: 24.w,
+                    right: 24.w,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                              item.title.tr(),
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                fontSize: 36.sp,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                                letterSpacing: -1,
+                                height: 1.2,
+                                shadows: [
+                                  Shadow(
+                                    color: Colors.black.withValues(alpha: 0.4),
+                                    offset: const Offset(0, 2),
+                                    blurRadius: 8,
+                                  ),
+                                ],
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(delay: 400.ms)
+                            .slideY(begin: 0.3, end: 0),
+
+                        SizedBox(height: 16.h),
+
+                        Text(
+                              item.description.tr(),
+                              textAlign: TextAlign.start,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 17.sp,
+                                color: Colors.white.withValues(alpha: 0.9),
+                                height: 1.5,
+                                fontWeight: FontWeight.w500,
+                                shadows: [
+                                  Shadow(
+                                    color: Colors.black.withValues(alpha: 0.4),
+                                    offset: const Offset(0, 1),
+                                    blurRadius: 4,
+                                  ),
+                                ],
+                              ),
+                            )
+                            .animate()
+                            .fadeIn(delay: 600.ms)
+                            .slideY(begin: 0.3, end: 0),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+
+          // Top Actions Bar - positioned on top with subtle gradient background
+          SafeArea(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+              decoration: BoxDecoration(
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildActionCircle(
+                    icon: Icons.language_rounded,
+                    onTap: _toggleLanguage,
+                    context: context,
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      context.read<LoginInfoCubit>().finishOnBoarding();
+                      appNavigator.popUtill(screen: const LoginScreen());
+                    },
+                    child: Text(
+                      LocaleKeys.skip.tr(),
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white.withValues(alpha: 0.9),
+                      ),
+                    ),
+                  ),
+                  _buildActionCircle(
+                    icon:
+                        isDark
+                            ? Icons.light_mode_rounded
+                            : Icons.dark_mode_rounded,
+                    onTap: () => context.read<ThemeCubit>().toggleTheme(),
+                    context: context,
+                  ),
+                ],
+              ),
+            ).animate().fadeIn(delay: 200.ms).slideY(begin: -0.2, end: 0),
+          ),
+
+          // Bottom Navigation Bar - positioned on top
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 40.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Page Indicator - now white to stand out on images
+                    SmoothPageIndicator(
+                      controller: _controller,
+                      count: onboardingData.length,
+                      effect: ExpandingDotsEffect(
+                        activeDotColor: Colors.white,
+                        dotColor: Colors.white.withValues(alpha: 0.3),
+                        dotHeight: 10.h,
+                        dotWidth: 10.w,
+                        expansionFactor: 3.5,
+                      ),
+                    ),
+
+                    // Next / Get Started Button
+                    _buildNextButton(context, colorScheme),
+                  ],
+                ),
+              ).animate().fadeIn(delay: 800.ms).slideY(begin: 0.5, end: 0),
             ),
           ),
         ],
@@ -237,24 +243,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     required VoidCallback onTap,
     required BuildContext context,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(50.r),
       child: Container(
         padding: EdgeInsets.all(12.w),
         decoration: BoxDecoration(
-          color: colorScheme.onSurface.withValues(alpha: 0.04),
+          color: Colors.white.withValues(alpha: 0.15),
           shape: BoxShape.circle,
-          border: Border.all(
-            color: colorScheme.onSurface.withValues(alpha: 0.03),
-          ),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
         ),
-        child: Icon(
-          icon,
-          color: colorScheme.onSurface.withValues(alpha: 0.7),
-          size: 22.sp,
-        ),
+        child: Icon(icon, color: Colors.white, size: 22.sp),
       ),
     );
   }
@@ -274,11 +273,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         width: isLastPage ? 160.w : 64.w,
         height: 64.w,
         decoration: BoxDecoration(
-          color: colorScheme.primary,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(32.r),
           boxShadow: [
             BoxShadow(
-              color: colorScheme.primary.withValues(alpha: 0.3),
+              color: Colors.black.withValues(alpha: 0.2),
               blurRadius: 15,
               offset: const Offset(0, 8),
             ),
@@ -293,7 +292,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       LocaleKeys.get_started.tr(),
                       key: const ValueKey('gt'),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: colorScheme.primary,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -301,7 +300,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     : Icon(
                       Icons.arrow_forward_ios_rounded,
                       key: const ValueKey('ar'),
-                      color: Colors.white,
+                      color: colorScheme.primary,
                       size: 24.sp,
                     ),
           ),
