@@ -1,4 +1,5 @@
 export 'upload_progress_banner.dart';
+export 'upload_source_bottom_sheet.dart';
 export 'document_folders_header_widget.dart';
 export 'document_folders_tree_widget.dart';
 export 'document_files_header_widget.dart';

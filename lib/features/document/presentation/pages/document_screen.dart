@@ -1,10 +1,12 @@
 import 'dart:developer';
 import 'dart:io';
+import 'package:path/path.dart' as path;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:file_picker/file_picker.dart' as file_picker;
+import 'package:image_picker/image_picker.dart';
 import 'package:maksab/core/constant/values/text_styles.dart';
 import 'package:maksab/core/widgets/spinner_loading.dart';
 import 'package:maksab/core/widgets/toast.dart';
@@ -502,15 +504,61 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
     BuildContext context, {
     bool toRoot = false,
   }) async {
+    // Show bottom sheet to select upload source
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) => const UploadSourceBottomSheet(),
+    );
+
+    if (source == null || !mounted) return;
+
     final cubit = context.read<DocumentCubit>();
     final state = cubit.state;
+
     try {
-      final result = await file_picker.FilePicker.platform.pickFiles(
-        type: file_picker.FileType.any,
-        allowMultiple: false,
-      );
-      if (result != null && result.files.single.path != null && mounted) {
-        final file = File(result.files.single.path!);
+      File? file;
+
+      if (source == ImageSource.camera) {
+        // Use image picker for camera
+        final ImagePicker picker = ImagePicker();
+        final XFile? photo = await picker.pickImage(
+          source: ImageSource.camera,
+          maxWidth: 1920,
+          maxHeight: 1920,
+          imageQuality: 85,
+        );
+
+        if (photo != null) {
+          // Create a user-friendly file name for camera images
+          final timestamp = DateFormat(
+            'yyyy-MM-dd_HH-mm-ss',
+          ).format(DateTime.now());
+          final extension = path.extension(photo.path);
+          final tempDir = Directory.systemTemp;
+          final newPath = path.join(
+            tempDir.path,
+            'Camera_$timestamp$extension',
+          );
+
+          // Copy the captured image to the new file with better name
+          final originalFile = File(photo.path);
+          file = await originalFile.copy(newPath);
+        }
+      } else {
+        // Use file picker for documents/gallery
+        final result = await file_picker.FilePicker.platform.pickFiles(
+          type: file_picker.FileType.any,
+          allowMultiple: false,
+        );
+
+        if (result != null && result.files.single.path != null) {
+          file = File(result.files.single.path!);
+        }
+      }
+
+      if (file != null && mounted) {
         int? folderId;
         if (toRoot) {
           folderId = null;

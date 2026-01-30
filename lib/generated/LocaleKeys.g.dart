@@ -160,6 +160,9 @@ abstract class  LocaleKeys {
   static const create_folder = 'create_folder';
   static const all_files = 'all_files';
   static const upload_file = 'upload_file';
+  static const select_upload_source = 'select_upload_source';
+  static const take_photo = 'take_photo';
+  static const select_from_files = 'select_from_files';
   static const refresh = 'refresh';
   static const no_files_or_folders = 'no_files_or_folders';
   static const folder_name = 'folder_name';

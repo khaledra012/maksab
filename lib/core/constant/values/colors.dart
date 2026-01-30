@@ -4,7 +4,7 @@ import '../../flavors/flavors_config.dart';
 class AppColors {
   static const Color primary = Color(0xff102A4E);
   static const Color text = Color(0xff677381);
-  static const Color skyBlue = Color(0xff284F9C);
+  static const Color skyBlue = Color(0xFF4DA3FF);
   static const Color orange = Color(0xffF9A825);
   static const Color white = Colors.white;
   static const Color textFieldBackground = Color(0xffeeeeee);
@@ -17,10 +17,10 @@ class AppColors {
   static const Color greyDark = Color(0xFF787878);
 
   // Dark mode colors
-  static const darkBackground = Color(0xFF121212);
-  static const darkCard = Color(0xFF1E1E1E);
-  static const iconsDark = Color(0xFFE0E0E0);
-  static const Color textFieldDark = Color(0xFF1C1C1C);
+  static const darkBackground = Color(0xFF174368);
+  static const darkCard = Color(0xFF1F4E75);
+  static const iconsDark = Color(0xFFE6F1F8);
+static const textFieldDark = Color(0xFF1B3F5E);
 
   static Color scaffoldBackgroundColor = FlavorConfig.instance.color;
 }
