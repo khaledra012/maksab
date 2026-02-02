@@ -35,11 +35,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: LocaleKeys.auth_on_boarding_title2,
       description: LocaleKeys.auth_on_boarding_description2,
     ),
-    OnboardingEntity(
-      image: AppAssets.imagesOnboarding3,
-      title: LocaleKeys.auth_on_boarding_title3,
-      description: LocaleKeys.auth_on_boarding_description3,
-    ),
+    // OnboardingEntity(
+    //   image: AppAssets.imagesOnboarding3,
+    //   title: LocaleKeys.auth_on_boarding_title3,
+    //   description: LocaleKeys.auth_on_boarding_description3,
+    // ),
   ];
 
   void _toggleLanguage() {
@@ -128,7 +128,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             .animate()
                             .fadeIn(delay: 400.ms)
                             .slideY(begin: 0.3, end: 0),
-
                         SizedBox(height: 16.h),
 
                         Text(
@@ -165,8 +164,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           SafeArea(
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-              decoration: BoxDecoration(
-              ),
+              decoration: BoxDecoration(),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -270,7 +268,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       },
       child: AnimatedContainer(
         duration: 400.ms,
-        width: isLastPage ? 160.w : 64.w,
+        width: isLastPage ? 100.w : 64.w,
         height: 64.w,
         decoration: BoxDecoration(
           color: Colors.white,

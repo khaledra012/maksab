@@ -129,7 +129,7 @@ class ClientUser {
   });
 
   final int customerId;
-  final String customerCountry;
+  final String? customerCountry;
   final String? customerAdress;
   final String customerName;
   final String customerPhoneNumber;
