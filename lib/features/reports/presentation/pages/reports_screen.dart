@@ -169,7 +169,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Center(child: const Text('قريبا', style: TextStyle(fontSize: 30))),
+          Center(
+            child: Text(LocaleKeys.soon.tr(), style: TextStyle(fontSize: 30)),
+          ),
         ],
       ),
 

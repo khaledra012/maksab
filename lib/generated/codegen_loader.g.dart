@@ -18,6 +18,7 @@ class CodegenLoader extends AssetLoader{
   "app_name": "Maksab",
   "app_slogan": "Smart Business & Data Management",
   "manual_reports_title": "Manual Reports",
+  "soon": "Coming soon",
   "message_not_found": "Message not found",
   "errorsMessage": {
     "no_internet": "No internet connection",
@@ -532,6 +533,7 @@ static const Map<String,dynamic> _ar = {
   "app_slogan": "إدارة ذكية للأعمال والبيانات",
   "message_not_found": "الرسالة غير موجودة",
   "manual_reports_title": "التقارير اليدوية",
+  "soon": "قريبا",
   "folder_status_info": "{} مجلدات، {} ملفات",
   "errorsMessage": {
     "no_internet": "لا يوجد اتصال بالإنترنت",

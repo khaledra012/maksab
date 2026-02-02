@@ -6,6 +6,7 @@ abstract class  LocaleKeys {
   static const app_name = 'app_name';
   static const app_slogan = 'app_slogan';
   static const manual_reports_title = 'manual_reports_title';
+  static const soon = 'soon';
   static const message_not_found = 'message_not_found';
   static const errorsMessage_no_internet = 'errorsMessage.no_internet';
   static const errorsMessage_server_500 = 'errorsMessage.server_500';

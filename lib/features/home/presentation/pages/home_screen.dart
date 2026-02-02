@@ -78,7 +78,7 @@ class HomeScreen extends StatelessWidget {
                       user: UserInfoModel(
                         name: client.name,
                         email: client.email,
-                        country: client.country,
+                        country: client.country ?? '',
                         phone: client.phoneNumber,
                         businessField: client.nitch?.nitchName,
                         companyType: client.type,

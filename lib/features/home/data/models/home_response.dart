@@ -50,7 +50,7 @@ class HomeData {
 
 class Client {
   final num? id;
-  final String country;
+  final String? country;
   final String? adress;
   final String name;
   final String phoneNumber;
@@ -59,7 +59,7 @@ class Client {
   final String? url;
   final String type;
   final String? workType;
-  final String status;
+  final String? status;
   final DateTime? createdAt;
   final ContactWay? contactWay;
   final ProductType? productType;
