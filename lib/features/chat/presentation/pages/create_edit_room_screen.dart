@@ -1,19 +1,20 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:maksab/core/enums/user_role.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
-import 'package:maksab/features/chat/data/models/employees_response.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/features/chat/data/models/customers_response.dart';
-import 'package:maksab/features/chat/data/params/employees_params.dart';
+import 'package:maksab/features/chat/data/models/employees_response.dart';
 import 'package:maksab/features/chat/data/params/customers_params.dart';
-import 'package:maksab/features/chat/domain/usecases/get_employees_usecase.dart';
+import 'package:maksab/features/chat/data/params/employees_params.dart';
 import 'package:maksab/features/chat/domain/usecases/get_customers_usecase.dart';
+import 'package:maksab/features/chat/domain/usecases/get_employees_usecase.dart';
 import 'package:maksab/features/chat/presentation/cubit/chat_cubit.dart';
+import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
 import 'package:maksab/injection_container.dart';
+
 
 class CreateEditRoomScreen extends StatefulWidget {
   final Result? room; // If null, it's create mode
@@ -300,9 +301,12 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
     bool showCustomers = true;
     if (user != null && user.isEmployee) {
       final role = user.employeeUser?.userRole?.roleKey;
+      final section = user.employeeUser?.userSection?.sectionKey;
       final subSection = user.employeeUser?.userSubSection?.subSectionKey;
       if (role == UserRoleEnum.head &&
-          subSection != UserSubSectionEnum.technical) {
+          subSection != UserSubSectionEnum.technical &&
+          subSection != UserSubSectionEnum.accountManager &&
+          section != UserSectionEnum.accountManager) {
         showCustomers = false;
       }
     }

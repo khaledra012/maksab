@@ -154,6 +154,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   void _scrollToMessage(int messageId) {
     final state = context.read<ChatCubit>().state;
+
     if (state is ChatMessagesLoaded) {
       final index = state.messages.indexWhere((m) => m.messageId == messageId);
       if (index != -1) {

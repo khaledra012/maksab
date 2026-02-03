@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
-import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
 
 class RoomItemCard extends StatelessWidget {
   final Result room;
@@ -9,6 +9,7 @@ class RoomItemCard extends StatelessWidget {
   final VoidCallback? onPinToggle;
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
+  final num? currentUserId;
 
   const RoomItemCard({
     super.key,
@@ -17,7 +18,28 @@ class RoomItemCard extends StatelessWidget {
     this.onPinToggle,
     this.onEdit,
     this.onDelete,
+    this.currentUserId,
   });
+
+  String _getDisplayName() {
+    if (room.roomType == 'Private' && currentUserId != null) {
+      try {
+        // Try to find other Employee
+        final otherUser = room.roomUsers.firstWhere(
+          (u) => u.userId != currentUserId,
+        );
+        if (otherUser.userName != null && otherUser.userName!.isNotEmpty) {
+          return otherUser.userName!;
+        }
+      } catch (_) {
+        // If not found in users, check customers
+        if (room.roomCustomers.isNotEmpty) {
+          return room.roomCustomers.first.customerName;
+        }
+      }
+    }
+    return room.roomName;
+  }
 
   String _formatTimeAgo(DateTime? dateTime) {
     if (dateTime == null) return '';
@@ -113,6 +135,7 @@ class RoomItemCard extends StatelessWidget {
     final tagColor = _getRoomTypeColor();
     final tag = _getRoomTypeLabel();
     final isPinned = room.roomIsFavorite ?? false;
+    final displayName = _getDisplayName();
 
     return Container(
       margin: const EdgeInsets.only(bottom: 2),
@@ -191,9 +214,9 @@ class RoomItemCard extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              room.roomName,
+                              displayName,
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color:
                                     Theme.of(

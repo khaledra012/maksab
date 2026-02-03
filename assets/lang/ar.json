@@ -3,7 +3,7 @@
   "app_slogan": "إدارة ذكية للأعمال والبيانات",
   "message_not_found": "الرسالة غير موجودة",
   "manual_reports_title": "التقارير اليدوية",
-  "info@maksab-ksa.com": "قريبا",
+  "soon": "قريبا",
   "folder_status_info": "{} مجلدات، {} ملفات",
   "errorsMessage": {
     "no_internet": "لا يوجد اتصال بالإنترنت",
@@ -45,11 +45,11 @@
     "year": "سنة"
   },
   "auth": {
-    "on_boarding_title1": "إدارة أعمال متكاملة",
-    "on_boarding_title2": "تحليلات ذكية للأعمال",
+    "on_boarding_title1": "هل تعمل فقط ؟ أم تعمل بذكاء ؟",
+    "on_boarding_title2": "حيث تتحول رؤاك إلى ثروة",
     "on_boarding_title3": "نمِّ أعمالك",
-    "on_boarding_description1": "حيث تتحول رؤاك الي ثورة ,وافكارك الي استثمارات ناجحة",
-    "on_boarding_description2": "احصل على رؤى ذكية لاتخاذ قرارات أفضل",
+    "on_boarding_description1": "اهلاً بك فى مكسب",
+    "on_boarding_description2": "وأفكارك إلى استثمارات قابلة للنمو والقياس.",
     "on_boarding_description3": "تابع الأداء وحقق أهداف عملك",
     "phone_number": "رقم الهاتف",
     "name": "الاسم",

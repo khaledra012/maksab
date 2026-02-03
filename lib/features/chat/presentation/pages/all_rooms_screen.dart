@@ -1,21 +1,22 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maksab/core/enums/user_role.dart';
+import 'package:maksab/core/widgets/toast.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
 import 'package:maksab/features/chat/data/models/employees_response.dart';
 import 'package:maksab/features/chat/presentation/cubit/chat_cubit.dart';
 import 'package:maksab/features/chat/presentation/pages/converstaion_screen.dart';
-import 'package:maksab/features/chat/presentation/widgets/modern_room_item_card.dart';
+import 'package:maksab/features/chat/presentation/pages/create_edit_room_screen.dart';
+import 'package:maksab/features/chat/presentation/widgets/employee_selection_sheet.dart';
+import 'package:maksab/features/chat/presentation/widgets/room_cart_item.dart';
 import 'package:maksab/features/chat/presentation/widgets/skeletons/room_list_skeleton.dart';
 import 'package:maksab/features/home/presentation/cubit/bottom_nav_cubit.dart';
 import 'package:maksab/features/home/presentation/widgets/app_drawer.dart';
-import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
 import 'package:maksab/injection_container.dart';
-import 'package:maksab/features/chat/presentation/pages/create_edit_room_screen.dart';
-import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:maksab/core/enums/user_role.dart';
-import 'package:maksab/features/chat/presentation/widgets/employee_selection_sheet.dart';
+
 
 class AllRoomsScreen extends StatefulWidget {
   const AllRoomsScreen({super.key});
@@ -29,6 +30,7 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
   String _searchQuery = '';
   bool _sortAscending = false;
   RoomFilter _selectedFilter = RoomFilter.all;
+  Employee? _pendingSelectedEmployee;
 
   List<Result> _getFilteredAndSortedRooms(List<Result> rooms) {
     var filtered = rooms;
@@ -76,9 +78,12 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
   @override
   void initState() {
     super.initState();
+    // Don't force refresh to preserve cached room data (including favorite status)
+    // The cubit will load rooms if needed, and the user can pull-to-refresh if they want fresh data
     final cubit = context.read<ChatCubit>();
     final currentState = cubit.state;
 
+    // Only refresh if we don't have rooms loaded yet
     if (currentState is! ChatRoomsLoaded &&
         currentState is! ChatMessagesLoaded) {
       cubit.loadAllRooms(refresh: true);
@@ -134,22 +139,51 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
   @override
   Widget build(BuildContext context) {
     final isEmployee = context.read<LoginInfoCubit>().isEmployee;
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Builder(
       builder: (context) {
         return BlocListener<ChatCubit, ChatState>(
           listener: (context, state) {
             if (state is ChatAuthenticationError) {
               sl<BottomNavCubit>().changeIndex(0);
+            } else if (state is ChatError) {
+              showErorrToast(state.message);
             }
 
+            // Handle navigation after GetOrCreate room
             if (state is ChatRoomGetOrCreateSuccess) {
+              // Navigate to conversation screen
               Future.delayed(const Duration(milliseconds: 300), () {
                 if (mounted) {
+                  final currentUser = context.read<LoginInfoCubit>().user;
+                  String displayName = state.room.roomName;
+
+                  // Logic to get the other user's name if it's a private chat
+                  if (_pendingSelectedEmployee != null) {
+                    displayName = _pendingSelectedEmployee!.userName;
+                    _pendingSelectedEmployee = null; // Reset after usage
+                  } else if (state.room.roomType == 'Private' &&
+                      currentUser != null) {
+                    try {
+                      // Try to find other Employee
+                      final otherUser = state.room.roomUsers.firstWhere(
+                        (u) => u.userId != currentUser.id,
+                      );
+                      if (otherUser.userName != null &&
+                          otherUser.userName!.isNotEmpty) {
+                        displayName = otherUser.userName!;
+                      }
+                    } catch (e) {
+                      // If not found in users, check customers
+                      if (state.room.roomCustomers.isNotEmpty) {
+                        displayName =
+                            state.room.roomCustomers.first.customerName;
+                      }
+                    }
+                  }
+
                   appNavigator.push(
                     screen: ConversationScreen(
-                      roomName: state.room.roomName,
+                      roomName: displayName,
                       roomId: state.roomId,
                     ),
                   );
@@ -158,24 +192,102 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
             }
           },
           child: Scaffold(
-            backgroundColor: colorScheme.surfaceContainerLowest,
             drawer: isEmployee ? const AppDrawer() : null,
             appBar: AppBar(
-              backgroundColor: colorScheme.surface,
-              elevation: 0,
-              title: Text(
-                LocaleKeys.chats.tr(),
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.sp),
-              ),
+              title: Text(LocaleKeys.chats.tr()),
               centerTitle: true,
-              actions: [_buildSortButton(), SizedBox(width: 8)],
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: InkWell(
+                    onTap: () {
+                      setState(() {
+                        _sortAscending = !_sortAscending;
+                      });
+                    },
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.outline.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            _sortAscending
+                                ? Icons.arrow_upward_rounded
+                                : Icons.arrow_downward_rounded,
+                            size: 16,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            _sortAscending ? 'Oldest' : 'Newest',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color:
+                                  Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             body: Column(
               children: [
                 if (isEmployee) _buildEmployeeControls(context),
                 _buildFilterTabs(),
-                SizedBox(height: 8),
-                _buildSearchBar(),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: TextField(
+                    onTapOutside: (event) => FocusScope.of(context).unfocus(),
+                    decoration: InputDecoration(
+                      hintText: LocaleKeys.search_chats.tr(),
+                      prefixIcon: const Icon(Icons.search),
+                      suffixIcon:
+                          _searchQuery.isNotEmpty
+                              ? IconButton(
+                                icon: const Icon(Icons.clear),
+                                onPressed: () {
+                                  setState(() {
+                                    _searchQuery = '';
+                                  });
+                                },
+                              )
+                              : null,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                    ),
+                    onChanged: (value) {
+                      setState(() {
+                        _searchQuery = value;
+                      });
+                    },
+                  ),
+                ),
+                // Rooms list
                 Expanded(
                   child: BlocBuilder<ChatCubit, ChatState>(
                     builder: (context, state) {
@@ -185,7 +297,27 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                         return const RoomListSkeleton();
                       }
                       if (state is ChatError) {
-                        return _buildErrorView(state.message);
+                        return Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                state.message,
+                                style: const TextStyle(color: Colors.red),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 16),
+                              ElevatedButton(
+                                onPressed: () {
+                                  context.read<ChatCubit>().loadAllRooms(
+                                    refresh: true,
+                                  );
+                                },
+                                child: Text(LocaleKeys.retry.tr()),
+                              ),
+                            ],
+                          ),
+                        );
                       }
 
                       if (state is ChatRoomsLoaded) {
@@ -197,15 +329,23 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                       }
 
                       if (rooms == null || rooms.isEmpty) {
-                        return _buildEmptyView(
-                          LocaleKeys.no_chats_available.tr(),
+                        return Center(
+                          child: Text(
+                            LocaleKeys.no_chats_available.tr(),
+                            style: const TextStyle(fontSize: 16),
+                          ),
                         );
                       }
 
                       final filteredRooms = _getFilteredAndSortedRooms(rooms);
 
                       if (filteredRooms.isEmpty) {
-                        return _buildEmptyView('No rooms found');
+                        return Center(
+                          child: Text(
+                            'No rooms found',
+                            style: const TextStyle(fontSize: 16),
+                          ),
+                        );
                       }
 
                       return RefreshIndicator(
@@ -214,11 +354,16 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                         },
                         child: ListView.builder(
                           controller: _scrollController,
-                          padding: EdgeInsets.symmetric(vertical: 8.h),
+                          padding: const EdgeInsets.all(8),
                           itemCount: filteredRooms.length + (hasMore ? 1 : 0),
                           itemBuilder: (context, index) {
                             if (index >= filteredRooms.length) {
-                              return _buildLoadingIndicator();
+                              return const Center(
+                                child: Padding(
+                                  padding: EdgeInsets.all(16.0),
+                                  child: CircularProgressIndicator(),
+                                ),
+                              );
                             }
                             final room = filteredRooms[index];
                             final user = context.read<LoginInfoCubit>().user;
@@ -231,11 +376,12 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                             final canEditDelete =
                                 isEmployee && (isAdministrator || isCreator);
 
-                            return ModernRoomItemCard(
+                            return RoomItemCard(
                               key: ValueKey(
                                 'room_${room.roomId}_${room.roomIsFavorite}',
                               ),
                               room: room,
+                              currentUserId: user?.id,
                               onTap: () {
                                 appNavigator.push(
                                   screen: ConversationScreen(
@@ -276,127 +422,27 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
     );
   }
 
-  Widget _buildSortButton() {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: EdgeInsets.only(right: 16.w),
-      child: InkWell(
-        onTap: () {
-          setState(() {
-            _sortAscending = !_sortAscending;
-          });
-        },
-        borderRadius: BorderRadius.circular(12.r),
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-          decoration: BoxDecoration(
-            color: colorScheme.primary.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(12.r),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                _sortAscending ? Icons.sort_rounded : Icons.sort_rounded,
-                size: 18.sp,
-                color: colorScheme.primary,
-              ),
-              SizedBox(width: 4.w),
-              Text(
-                _sortAscending ? 'Oldest' : 'Newest',
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme.primary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSearchBar() {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
-      child: TextField(
-        onTapOutside: (event) => FocusScope.of(context).unfocus(),
-        decoration: InputDecoration(
-          hintText: LocaleKeys.search_chats.tr(),
-          hintStyle: TextStyle(
-            color: colorScheme.onSurface.withValues(alpha: 0.4),
-            fontSize: 14.sp,
-          ),
-          prefixIcon: Icon(
-            Icons.search_rounded,
-            color: colorScheme.primary,
-            size: 22.sp,
-          ),
-          filled: true,
-          fillColor: colorScheme.surface,
-          contentPadding: EdgeInsets.symmetric(vertical: 12.h),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide(
-              color: colorScheme.onSurface.withValues(alpha: 0.05),
-            ),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide(
-              color: colorScheme.primary.withValues(alpha: 0.2),
-            ),
-          ),
-          suffixIcon:
-              _searchQuery.isNotEmpty
-                  ? IconButton(
-                    icon: Icon(Icons.close_rounded, size: 20.sp),
-                    onPressed: () {
-                      setState(() {
-                        _searchQuery = '';
-                      });
-                    },
-                  )
-                  : null,
-        ),
-        onChanged: (value) {
-          setState(() {
-            _searchQuery = value;
-          });
-        },
-      ),
-    );
-  }
-
   Widget _buildFilterTabs() {
-    return Container(
-      height: 48.h,
-      margin: EdgeInsets.only(top: 8.h),
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      child: Row(
         children: [
           _buildTabItem(
             label: LocaleKeys.all_rooms.tr(),
             filter: RoomFilter.all,
           ),
-          SizedBox(width: 8.w),
+          const SizedBox(width: 8),
           _buildTabItem(
             label: LocaleKeys.private_rooms.tr(),
             filter: RoomFilter.private,
           ),
-          SizedBox(width: 8.w),
+          const SizedBox(width: 8),
           _buildTabItem(
             label: LocaleKeys.group_rooms.tr(),
             filter: RoomFilter.groups,
           ),
-          SizedBox(width: 8.w),
+          const SizedBox(width: 8),
           _buildTabItem(
             label: LocaleKeys.favorite_rooms.tr(),
             filter: RoomFilter.favorites,
@@ -406,122 +452,56 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
     );
   }
 
-  Widget _buildTabItem({required String label, required RoomFilter filter}) {
-    final isSelected = _selectedFilter == filter;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return InkWell(
-      onTap: () {
-        setState(() {
-          _selectedFilter = filter;
-        });
-      },
-      borderRadius: BorderRadius.circular(20.r),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-        decoration: BoxDecoration(
-          color: isSelected ? colorScheme.primary : colorScheme.surface,
-          borderRadius: BorderRadius.circular(25.r),
-          boxShadow:
-              isSelected
-                  ? [
-                    BoxShadow(
-                      color: colorScheme.primary.withValues(alpha: 0.3),
-                      blurRadius: 8,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                  : [],
-          border: Border.all(
-            color:
-                isSelected
-                    ? colorScheme.primary
-                    : colorScheme.onSurface.withValues(alpha: 0.1),
-          ),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: TextStyle(
-              color:
-                  isSelected
-                      ? Colors.white
-                      : colorScheme.onSurface.withValues(alpha: 0.7),
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-              fontSize: 13.sp,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildEmployeeControls(BuildContext context) {
     final user = context.read<LoginInfoCubit>().user;
     final role = user?.employeeUser?.userRole?.roleKey;
     final section = user?.employeeUser?.userSection?.sectionKey;
-    final colorScheme = Theme.of(context).colorScheme;
+    final subSection = user?.employeeUser?.userSubSection?.subSectionKey;
 
     final canCreateRoom =
         role == UserRoleEnum.administrator ||
         role == UserRoleEnum.head ||
-        section == UserSectionEnum.accountManager;
+        section == UserSectionEnum.accountManager ||
+        subSection == UserSubSectionEnum.accountManager;
 
     return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: colorScheme.surface,
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(24.r),
-          bottomRight: Radius.circular(24.r),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Row(
         children: [
           Expanded(
             child: InkWell(
               onTap: () => _showEmployeeSearchDialog(context),
-              borderRadius: BorderRadius.circular(16.r),
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 14,
+                ),
                 decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHighest.withValues(
-                    alpha: 0.5,
-                  ),
-                  borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(
-                    color: colorScheme.onSurface.withValues(alpha: 0.05),
-                  ),
+                  color: Theme.of(context).cardColor,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Theme.of(context).dividerColor),
                 ),
                 child: Row(
                   children: [
                     Icon(
-                      Icons.person_search_rounded,
-                      color: colorScheme.primary,
-                      size: 22.sp,
+                      Icons.search,
+                      color: Theme.of(context).hintColor,
+                      size: 20,
                     ),
-                    SizedBox(width: 12.w),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Direct Message',
+                        'Select Employee for DM',
                         style: TextStyle(
-                          color: colorScheme.onSurface.withValues(alpha: 0.6),
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w500,
+                          color: Theme.of(context).hintColor,
+                          fontSize: 14,
                         ),
                       ),
                     ),
                     Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      color: colorScheme.onSurface.withValues(alpha: 0.3),
+                      Icons.keyboard_arrow_down,
+                      color: Theme.of(context).primaryColor,
                     ),
                   ],
                 ),
@@ -529,106 +509,31 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
             ),
           ),
           if (canCreateRoom) ...[
-            SizedBox(width: 12.w),
+            const SizedBox(width: 12),
             InkWell(
               onTap: () => _showRoomActionDialog(context),
-              borderRadius: BorderRadius.circular(16.r),
+              borderRadius: BorderRadius.circular(12),
               child: Container(
-                padding: EdgeInsets.all(12.w),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      colorScheme.primary,
-                      colorScheme.primary.withValues(alpha: 0.8),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(16.r),
+                  color: Theme.of(context).primaryColor,
+                  borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: colorScheme.primary.withValues(alpha: 0.3),
-                      blurRadius: 8,
-                      offset: const Offset(0, 4),
+                      color: Theme.of(
+                        context,
+                      ).primaryColor.withValues(alpha: 0.3),
+                      spreadRadius: 1,
+                      blurRadius: 5,
+                      offset: const Offset(0, 2),
                     ),
                   ],
                 ),
-                child: Icon(
-                  Icons.add_rounded,
-                  color: Colors.white,
-                  size: 24.sp,
-                ),
+                child: const Icon(Icons.add, color: Colors.white),
               ),
             ),
           ],
         ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyView(String message) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.chat_bubble_outline_rounded,
-            size: 64.sp,
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.1),
-          ),
-          SizedBox(height: 16.h),
-          Text(
-            message,
-            style: TextStyle(
-              fontSize: 16.sp,
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.4),
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildErrorView(String message) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(24.w),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.error_outline_rounded, color: Colors.red, size: 48.sp),
-            SizedBox(height: 16.h),
-            Text(
-              message,
-              style: TextStyle(color: Colors.red, fontSize: 14.sp),
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 24.h),
-            ElevatedButton(
-              onPressed: () {
-                context.read<ChatCubit>().loadAllRooms(refresh: true);
-              },
-              style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-              ),
-              child: Text(LocaleKeys.retry.tr()),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLoadingIndicator() {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(16.w),
-        child: CircularProgressIndicator.adaptive(),
       ),
     );
   }
@@ -649,14 +554,53 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
   }
 
   void _selectEmployee(Employee employee) {
+    setState(() {
+      _pendingSelectedEmployee = employee;
+    });
     final loginInfo = context.read<LoginInfoCubit>().user!;
     final cubit = context.read<ChatCubit>();
 
+    // Call getOrCreateRoom
     cubit.getOrCreateRoom(
       otherName: employee.userName,
       otherId: employee.userId,
       currentUserId: loginInfo.id.toInt(),
       currentUserName: loginInfo.name,
+    );
+  }
+
+  Widget _buildTabItem({required String label, required RoomFilter filter}) {
+    final isSelected = _selectedFilter == filter;
+    return InkWell(
+      onTap: () {
+        setState(() {
+          _selectedFilter = filter;
+        });
+      },
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color:
+              isSelected
+                  ? Theme.of(context).primaryColor
+                  : Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color:
+                isSelected
+                    ? Theme.of(context).primaryColor
+                    : Theme.of(context).dividerColor,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? Colors.white : Theme.of(context).primaryColor,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+      ),
     );
   }
 }

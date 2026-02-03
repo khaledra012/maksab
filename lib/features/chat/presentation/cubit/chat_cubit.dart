@@ -5,16 +5,17 @@ import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:maksab/core/service/socket_service.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
+import 'package:maksab/features/chat/data/models/room_messages_response.dart';
+import 'package:maksab/features/document/data/params/upload_file_chunk_params.dart';
+import 'package:maksab/features/document/data/repositories/document_repository.dart';
+import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
+import 'package:maksab/injection_container.dart';
+
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
-import 'package:maksab/features/document/data/repositories/document_repository.dart';
-import 'package:maksab/features/document/data/params/upload_file_chunk_params.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:maksab/generated/LocaleKeys.g.dart';
-import 'package:maksab/features/chat/data/models/room_messages_response.dart';
-import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
-import 'package:maksab/injection_container.dart';
 part 'chat_state.dart';
 
 @LazySingleton()
@@ -112,6 +113,9 @@ class ChatCubit extends Cubit<ChatState> {
     required List<int> users,
     required List<int> customers,
   }) {
+    log(
+      'Sending Create Room Command: Name=$name, Users=$users, Customers=$customers',
+    ); // Debug log
     socketService.createRoom(name: name, users: users, customers: customers);
   }
 
@@ -254,12 +258,13 @@ class ChatCubit extends Cubit<ChatState> {
     try {
       if (data is Map<String, dynamic>) {
         final command = data['command'] as String?;
+        log('Room Event Received: $command'); // Debug log
 
         if (command == 'Index') {
           _handleRoomIndexResponse(data);
         } else if (command == 'Create') {
-          // Handle new room created
-          loadAllRooms(refresh: true);
+          // Handle new room created - Reuse GetOrCreate logic to parse and emit success for navigation
+          _handleGetOrCreateResponse(data);
         } else if (command == 'Update') {
           // Handle room update
           loadAllRooms(refresh: true);
@@ -270,7 +275,7 @@ class ChatCubit extends Cubit<ChatState> {
         } else if (command == 'Notify') {
           _handleNotifyMessage(data);
         } else if (command == 'GetOrCreate') {
-          loadAllRooms(refresh: true);
+          _handleGetOrCreateResponse(data);
         } else if (command == 'UnreadSummary') {
           _handleUnreadSummaryResponse(data);
         }
@@ -281,39 +286,105 @@ class ChatCubit extends Cubit<ChatState> {
     }
   }
 
+  void _handleGetOrCreateResponse(Map<String, dynamic> data) {
+    try {
+      final responseData = data['data'];
+      log('GetOrCreate FULL Response: $data');
+
+      if (responseData != null) {
+        Result? room;
+        try {
+          if (responseData is Map<String, dynamic>) {
+            if (responseData.containsKey('RoomId')) {
+              room = Result.fromJson(responseData);
+              log('Successfully parsed room: ${room.roomId}');
+            } else {
+              log('Response does not contain RoomId');
+            }
+          } else {
+            log('Response Data is not a Map: ${responseData.runtimeType}');
+          }
+        } catch (e) {
+          log('Error parsing room in GetOrCreate: $e');
+        }
+
+        if (room != null) {
+          // Optimistically add to list if not present
+          if (!_allRooms.any((r) => r.roomId == room!.roomId)) {
+            _allRooms.insert(0, room);
+          }
+
+          log('Emitting ChatRoomGetOrCreateSuccess for room ${room.roomId}');
+          emit(
+            ChatRoomGetOrCreateSuccess(room: room, roomId: room.roomId.toInt()),
+          );
+          loadAllRooms(refresh: true);
+        } else {
+          log('Parsed room is null, falling back to loadAllRooms');
+          loadAllRooms(refresh: true);
+        }
+      } else {
+        log('Response Data is null');
+        loadAllRooms(refresh: true);
+      }
+    } catch (e) {
+      log('Error handling GetOrCreate response: $e');
+      loadAllRooms(refresh: true);
+    }
+  }
+
   void _handleRoomIndexResponse(Map<String, dynamic> data) {
     _roomLoadTimer?.cancel();
     try {
       final response = AllRoomsResponse.fromJson(data);
       if (!response.error) {
+        // preserve active room if it exists locally but not in response (e.g. newly created, not sorted to top yet)
+        Result? activeRoom;
+        final currentState = state;
+        if (currentState is ChatMessagesLoaded) {
+          try {
+            activeRoom = _allRooms.firstWhere(
+              (r) => r.roomId == currentState.roomId,
+            );
+          } catch (_) {}
+        }
+
         _allRooms.clear();
         _allRooms.addAll(response.data.results);
+
+        if (activeRoom != null) {
+          final exists = _allRooms.any((r) => r.roomId == activeRoom!.roomId);
+          if (!exists) {
+            _allRooms.insert(0, activeRoom);
+          }
+        }
         _hasMoreRooms = response.data.meta.hasNextPage;
         _roomsPage = response.data.meta.nextPage.toInt();
         _isLoadingRooms = false;
 
-        final currentState = state;
-        if (currentState is ChatPinnedMessagesLoaded) {
+        final latestState = state;
+        if (latestState is ChatPinnedMessagesLoaded) {
           emit(
             ChatPinnedMessagesLoaded(
-              roomId: currentState.roomId,
-              messages: currentState.messages,
-              hasMore: currentState.hasMore,
-              pinnedMessages: currentState.pinnedMessages,
+              roomId: latestState.roomId,
+              messages: latestState.messages,
+              hasMore: latestState.hasMore,
+              pinnedMessages: latestState.pinnedMessages,
               rooms: List.from(_allRooms),
               hasMoreRooms: _hasMoreRooms,
             ),
           );
-        } else if (currentState is ChatMessagesLoaded) {
+        } else if (latestState is ChatMessagesLoaded) {
           emit(
             ChatMessagesLoaded(
-              roomId: currentState.roomId,
-              messages: currentState.messages,
-              hasMore: currentState.hasMore,
+              roomId: latestState.roomId,
+              messages: latestState.messages,
+              hasMore: latestState.hasMore,
               rooms: List.from(_allRooms),
               hasMoreRooms: _hasMoreRooms,
             ),
           );
+        } else if (latestState is ChatMessagesLoading) {
         } else {
           emit(
             ChatRoomsLoaded(
@@ -838,9 +909,14 @@ class ChatCubit extends Cubit<ChatState> {
     if (!_hasMoreRooms && !refresh) return;
 
     _isLoadingRooms = true;
-    // Emit loading only if socket is already connected
+    // Emit loading only if socket is already connected AND we are not in a chat
     if (socketService.isConnected) {
-      emit(ChatRoomsLoading());
+      final currentState = state;
+      // If we are currently viewing a chat or loading one, do NOT switch global state to ChatRoomsLoading
+      if (currentState is! ChatMessagesLoaded &&
+          currentState is! ChatMessagesLoading) {
+        emit(ChatRoomsLoading());
+      }
     }
     _roomLoadTimer?.cancel();
     _roomLoadTimer = Timer(const Duration(seconds: 10), () {

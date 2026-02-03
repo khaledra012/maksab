@@ -4,9 +4,9 @@ class AppAssets {
   
   static const String imagesLogo = "assets/images/logo.png";
 
-  static const String imagesOnboarding1 = "assets/images/onboarding1.png";
+  static const String imagesOnboarding1 = "assets/images/onboarding1.jpeg";
 
-  static const String imagesOnboarding2 = "assets/images/onboarding2.jpg";
+  static const String imagesOnboarding2 = "assets/images/onboarding2.png";
 
   static const String imagesOnboarding3 = "assets/images/onboarding3.jpg";
 

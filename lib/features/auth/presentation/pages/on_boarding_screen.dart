@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maksab/core/constant/values/colors.dart';
+import 'package:maksab/core/constant/values/text_styles.dart';
+import 'package:maksab/core/widgets/app_spacer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:maksab/core/constant/styles/theme/theme_cubit.dart';
 import 'package:maksab/core/constant/values/app_assets.dart';
@@ -21,8 +24,8 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _controller = PageController();
-  int _currentPage = 0;
-  bool get isLastPage => _currentPage == onboardingData.length - 1;
+  bool isLastPage = false;
+  int currentPage = 0;
 
   final List<OnboardingEntity> onboardingData = [
     OnboardingEntity(
@@ -35,275 +38,373 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       title: LocaleKeys.auth_on_boarding_title2,
       description: LocaleKeys.auth_on_boarding_description2,
     ),
-    // OnboardingEntity(
-    //   image: AppAssets.imagesOnboarding3,
-    //   title: LocaleKeys.auth_on_boarding_title3,
-    //   description: LocaleKeys.auth_on_boarding_description3,
-    // ),
   ];
 
   void _toggleLanguage() {
-    final newLocale =
-        context.locale.languageCode == 'en'
-            ? const Locale('ar')
-            : const Locale('en');
+    final newLocale = context.locale.languageCode == 'en'
+        ? const Locale('ar')
+        : const Locale('en');
     context.setLocale(newLocale);
+  }
+
+  void _navigateToLogin() {
+    context.read<LoginInfoCubit>().finishOnBoarding();
+    appNavigator.popUtill(screen: const LoginScreen());
   }
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
+    
     return Scaffold(
-      backgroundColor: colorScheme.surface,
-      body: Stack(
-        children: [
-          // Full-screen PageView with images as the bottom layer
-          PageView.builder(
-            controller: _controller,
-            onPageChanged: (index) => setState(() => _currentPage = index),
-            itemCount: onboardingData.length,
-            itemBuilder: (context, index) {
-              final item = onboardingData[index];
-              return Stack(
-                children: [
-                  // Full screen image extending to all edges
-                  Positioned.fill(
-                    child: Image.asset(item.image, fit: BoxFit.cover)
-                        .animate()
-                        .fadeIn(duration: 800.ms)
-                        .scale(
-                          begin: const Offset(0.95, 0.95),
-                          curve: Curves.easeOutBack,
-                        ),
-                  ),
-
-                  // Linear gradient overlay (dark at bottom, lighter at top for status bar)
-                  Positioned.fill(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                          colors: [
-                            Colors.black.withValues(alpha: 0.85),
-                            Colors.black.withValues(alpha: 0.65),
-                            Colors.black.withValues(alpha: 0.4),
-                            Colors.black.withValues(alpha: 0.2),
-                            Colors.transparent,
-                          ],
-                          stops: const [0.0, 0.25, 0.5, 0.7, 1.0],
-                        ),
-                      ),
-                    ).animate().fadeIn(delay: 200.ms),
-                  ),
-
-                  // Text content positioned at bottom over the gradient
-                  Positioned(
-                    bottom: 140.h,
-                    left: 24.w,
-                    right: 24.w,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                              item.title.tr(),
-                              textAlign: TextAlign.start,
-                              style: TextStyle(
-                                fontSize: 36.sp,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                letterSpacing: -1,
-                                height: 1.2,
-                                shadows: [
-                                  Shadow(
-                                    color: Colors.black.withValues(alpha: 0.4),
-                                    offset: const Offset(0, 2),
-                                    blurRadius: 8,
-                                  ),
-                                ],
-                              ),
-                            )
-                            .animate()
-                            .fadeIn(delay: 400.ms)
-                            .slideY(begin: 0.3, end: 0),
-                        SizedBox(height: 16.h),
-
-                        Text(
-                              item.description.tr(),
-                              textAlign: TextAlign.start,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 17.sp,
-                                color: Colors.white.withValues(alpha: 0.9),
-                                height: 1.5,
-                                fontWeight: FontWeight.w500,
-                                shadows: [
-                                  Shadow(
-                                    color: Colors.black.withValues(alpha: 0.4),
-                                    offset: const Offset(0, 1),
-                                    blurRadius: 4,
-                                  ),
-                                ],
-                              ),
-                            )
-                            .animate()
-                            .fadeIn(delay: 600.ms)
-                            .slideY(begin: 0.3, end: 0),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-
-          // Top Actions Bar - positioned on top with subtle gradient background
-          SafeArea(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-              decoration: BoxDecoration(),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildActionCircle(
-                    icon: Icons.language_rounded,
-                    onTap: _toggleLanguage,
-                    context: context,
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      context.read<LoginInfoCubit>().finishOnBoarding();
-                      appNavigator.popUtill(screen: const LoginScreen());
-                    },
-                    child: Text(
-                      LocaleKeys.skip.tr(),
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white.withValues(alpha: 0.9),
-                      ),
-                    ),
-                  ),
-                  _buildActionCircle(
-                    icon:
-                        isDark
-                            ? Icons.light_mode_rounded
-                            : Icons.dark_mode_rounded,
-                    onTap: () => context.read<ThemeCubit>().toggleTheme(),
-                    context: context,
-                  ),
-                ],
-              ),
-            ).animate().fadeIn(delay: 200.ms).slideY(begin: -0.2, end: 0),
-          ),
-
-          // Bottom Navigation Bar - positioned on top
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: SafeArea(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 40.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    // Page Indicator - now white to stand out on images
-                    SmoothPageIndicator(
-                      controller: _controller,
-                      count: onboardingData.length,
-                      effect: ExpandingDotsEffect(
-                        activeDotColor: Colors.white,
-                        dotColor: Colors.white.withValues(alpha: 0.3),
-                        dotHeight: 10.h,
-                        dotWidth: 10.w,
-                        expansionFactor: 3.5,
-                      ),
-                    ),
-
-                    // Next / Get Started Button
-                    _buildNextButton(context, colorScheme),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isDark
+                ? [
+                    Theme.of(context).scaffoldBackgroundColor,
+                    Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.95),
+                  ]
+                : [
+                    Theme.of(context).scaffoldBackgroundColor,
+                    Theme.of(context).colorScheme.primary.withValues(alpha: 0.02),
                   ],
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Column(
+              children: [
+                // Top Controls with refined spacing
+                AppSpacer(heightRatio: 0.8),
+                _buildTopControls(context, isDark),
+                
+                // Main Content
+                Expanded(
+                  child: PageView.builder(
+                    controller: _controller,
+                    onPageChanged: (index) {
+                      setState(() {
+                        currentPage = index;
+                        isLastPage = index == onboardingData.length - 1;
+                      });
+                    },
+                    itemCount: onboardingData.length,
+                    itemBuilder: (context, index) => _buildPage(context, index, isDark),
+                  ),
                 ),
-              ).animate().fadeIn(delay: 800.ms).slideY(begin: 0.5, end: 0),
+                
+                // Bottom Section
+                _buildBottomSection(context, isDark),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildActionCircle({
+  Widget _buildTopControls(BuildContext context, bool isDark) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        _buildControlButton(
+          context,
+          icon: Icons.language_rounded,
+          onTap: _toggleLanguage,
+          delay: 100,
+        ),
+        SizedBox(width: 12.w),
+        _buildControlButton(
+          context,
+          icon: isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+          onTap: () => context.read<ThemeCubit>().toggleTheme(),
+          delay: 200,
+        ),
+      ],
+    ).animate().fadeIn(duration: 600.ms).slideY(begin: -0.3, end: 0);
+  }
+
+  Widget _buildControlButton(
+    BuildContext context, {
     required IconData icon,
     required VoidCallback onTap,
-    required BuildContext context,
+    required int delay,
   }) {
-    return InkWell(
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return GestureDetector(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(50.r),
       child: Container(
-        padding: EdgeInsets.all(12.w),
+        width: 52.r,
+        height: 52.r,
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.15),
-          shape: BoxShape.circle,
-          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-        ),
-        child: Icon(icon, color: Colors.white, size: 22.sp),
-      ),
-    );
-  }
-
-  Widget _buildNextButton(BuildContext context, ColorScheme colorScheme) {
-    return InkWell(
-      onTap: () {
-        if (isLastPage) {
-          context.read<LoginInfoCubit>().finishOnBoarding();
-          appNavigator.popUtill(screen: const LoginScreen());
-        } else {
-          _controller.nextPage(duration: 600.ms, curve: Curves.easeOutQuart);
-        }
-      },
-      child: AnimatedContainer(
-        duration: 400.ms,
-        width: isLastPage ? 100.w : 64.w,
-        height: 64.w,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(32.r),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.05)
+              : Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.08)
+                : Colors.black.withValues(alpha: 0.04),
+            width: 1,
+          ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2),
-              blurRadius: 15,
-              offset: const Offset(0, 8),
+              color: Theme.of(context).shadowColor.withValues(alpha: 0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
-        child: Center(
-          child: AnimatedSwitcher(
-            duration: 300.ms,
-            child:
-                isLastPage
-                    ? Text(
-                      LocaleKeys.get_started.tr(),
-                      key: const ValueKey('gt'),
-                      style: TextStyle(
-                        color: colorScheme.primary,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    )
-                    : Icon(
-                      Icons.arrow_forward_ios_rounded,
-                      key: const ValueKey('ar'),
-                      color: colorScheme.primary,
-                      size: 24.sp,
-                    ),
+        child: Icon(
+          icon,
+          color: Theme.of(context).iconTheme.color,
+          size: 24.sp,
+        ),
+      ),
+    )
+        .animate(delay: delay.ms)
+        .scale(begin: const Offset(0.8, 0.8), duration: 400.ms, curve: Curves.easeOutBack);
+  }
+
+  Widget _buildPage(BuildContext context, int index, bool isDark) {
+    final item = onboardingData[index];
+    final isCurrentPage = index == currentPage;
+    
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        // Image Container with modern styling
+        Expanded(
+          child: AnimatedScale(
+            scale: isCurrentPage ? 1.0 : 0.95,
+            duration: const Duration(milliseconds: 400),
+            curve: Curves.easeOut,
+            child: Container(
+              margin: EdgeInsets.symmetric(vertical: 20.h),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(32.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+                    blurRadius: 40,
+                    spreadRadius: 0,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(32.r),
+                child: Hero(
+                  tag: item.image,
+                  child: Image.asset(
+                    item.image,
+                    fit: BoxFit.contain,
+                    width: double.infinity,
+                  ),
+                ),
+              ),
+            )
+                .animate(key: ValueKey(index))
+                .fadeIn(duration: 600.ms, curve: Curves.easeOut)
+                .slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic),
+          ),
+        ),
+        
+        AppSpacer(heightRatio: 3),
+        
+        // Title
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 400),
+          transitionBuilder: (child, animation) {
+            return FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 0.1),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              ),
+            );
+          },
+          child: Text(
+            item.title.tr(),
+            key: ValueKey('title_$index'),
+            textAlign: TextAlign.center,
+            style: TextStyles.regular16.copyWith(
+              fontSize: 20.sp,
+              height: 1.3,
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.5,
+            ),
+          ),
+        ),
+        
+        AppSpacer(heightRatio: 1.2),
+        
+        // Description
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 400),
+          transitionBuilder: (child, animation) {
+            return FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 0.1),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              ),
+            );
+          },
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 8.w),
+            child: Text(
+              item.description.tr(),
+              key: ValueKey('desc_$index'),
+              textAlign: TextAlign.center,
+              style: TextStyles.bold20.copyWith(
+               // height: 1.7,
+                //fontSize: 15.sp,
+                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                letterSpacing: 0.2,
+              ),
+            ),
+          ),
+        ),
+        
+        AppSpacer(heightRatio: 1),
+      ],
+    );
+  }
+
+  Widget _buildBottomSection(BuildContext context, bool isDark) {
+    return Column(
+      children: [
+        AppSpacer(heightRatio: 2),
+        
+        // Page Indicator
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          child: SmoothPageIndicator(
+            key: ValueKey('${Theme.of(context).brightness}_$currentPage'),
+            controller: _controller,
+            count: onboardingData.length,
+            effect: ExpandingDotsEffect(
+              activeDotColor: Theme.of(context).colorScheme.primary,
+              dotColor: isDark ? Colors.white.withValues(alpha: 0.2) : AppColors.greyLight,
+              dotHeight: 10.h,
+              dotWidth: 10.w,
+              expansionFactor: 4,
+              spacing: 8.w,
+              strokeWidth: 1.5,
+            ),
+          ),
+        )
+            .animate()
+            .fadeIn(duration: 400.ms, delay: 600.ms)
+            .scale(begin: const Offset(0.8, 0.8)),
+        
+        AppSpacer(heightRatio: 3),
+        
+        // Primary Button
+        _buildPrimaryButton(context, isDark),
+        
+        // Skip Button
+        _buildSkipButton(context),
+        
+        AppSpacer(heightRatio: 1.5),
+      ],
+    );
+  }
+
+  Widget _buildPrimaryButton(BuildContext context, bool isDark) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      width: double.infinity,
+      height: 56.h,
+      child: ElevatedButton(
+        onPressed: () {
+          if (isLastPage) {
+            _navigateToLogin();
+          } else {
+            _controller.nextPage(
+              duration: const Duration(milliseconds: 600),
+              curve: Curves.easeInOutCubic,
+            );
+          }
+        },
+        style: ElevatedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.r),
+          ),
+          padding: EdgeInsets.symmetric(vertical: 16.h),
+        ).copyWith(
+          overlayColor: WidgetStateProperty.resolveWith<Color>(
+            (states) {
+              if (states.contains(WidgetState.pressed)) {
+                return Colors.white.withValues(alpha: 0.1);
+              }
+              return Colors.transparent;
+            },
+          ),
+        ),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          transitionBuilder: (child, animation) {
+            return FadeTransition(
+              opacity: animation,
+              child: ScaleTransition(
+                scale: animation,
+                child: child,
+              ),
+            );
+          },
+          child: Text(
+            isLastPage ? LocaleKeys.get_started.tr() : LocaleKeys.next.tr(),
+            key: ValueKey(isLastPage),
+            style: TextStyles.bold16.copyWith(
+              color: Colors.white,
+              fontSize: 16.sp,
+              letterSpacing: 0.5,
+            ),
           ),
         ),
       ),
-    );
+    )
+        .animate(delay: 700.ms)
+        .fadeIn(duration: 500.ms)
+        .slideY(begin: 0.2, end: 0, curve: Curves.easeOut);
+  }
+
+  Widget _buildSkipButton(BuildContext context) {
+    return TextButton(
+      onPressed: _navigateToLogin,
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+      ),
+      child: Text(
+        LocaleKeys.skip.tr(),
+        style: TextStyles.bold14.copyWith(
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+          fontSize: 14.sp,
+          letterSpacing: 0.3,
+        ),
+      ),
+    )
+        .animate(delay: 800.ms)
+        .fadeIn(duration: 500.ms);
   }
 }
