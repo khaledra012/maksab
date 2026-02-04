@@ -13,7 +13,7 @@ part 'theme_state.dart';
 class ThemeCubit extends Cubit<ThemeState> {
   final CacheService? cacheService;
 
-  ThemeCubit({this.cacheService}) : super(LightAppTheme()) {
+  ThemeCubit({this.cacheService}) : super(DarkAppTheme()) {
     _loadThemeMode();
   }
 
@@ -33,13 +33,15 @@ class ThemeCubit extends Cubit<ThemeState> {
     try {
       final service = _cacheService;
       final savedTheme = await service.getValue<String>('themeMode');
-      if (savedTheme == 'dark') {
-        emit(DarkAppTheme());
-      } else {
+
+      if (savedTheme == 'light') {
         emit(LightAppTheme());
+      } else {
+        // dark OR null OR any error
+        emit(DarkAppTheme());
       }
     } catch (e) {
-      // If error loading, keep default light theme
+      emit(DarkAppTheme());
     }
   }
 

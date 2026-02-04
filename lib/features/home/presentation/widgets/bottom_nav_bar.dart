@@ -43,8 +43,8 @@ class BottomNavBar extends StatelessWidget {
                         ? Colors.grey[400]
                         : Colors.grey[600],
                 showUnselectedLabels: true,
-                selectedFontSize: 12.sp,
-                unselectedFontSize: 12.sp,
+                selectedFontSize: 7.sp,
+                unselectedFontSize: 7.sp,
                 onTap:
                     (index) =>
                         context.read<BottomNavCubit>().changeIndex(index),
