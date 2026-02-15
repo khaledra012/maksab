@@ -5,14 +5,14 @@ import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:maksab/core/service/socket_service.dart';
+import 'package:maksab/core/widgets/toast.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
 import 'package:maksab/features/chat/data/models/room_messages_response.dart';
 import 'package:maksab/features/document/data/params/upload_file_chunk_params.dart';
 import 'package:maksab/features/document/data/repositories/document_repository.dart';
-import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/injection_container.dart';
-
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -41,6 +41,10 @@ class ChatCubit extends Cubit<ChatState> {
       {}; // roomId -> list of user names
   final AudioPlayer _audioPlayer = AudioPlayer();
 
+  // Navigation Protection
+  int? _lastSuccessRoomId;
+  DateTime? _lastSuccessTime;
+
   ChatCubit({required this.socketService, required this.documentRepository})
     : super(ChatInitial()) {
     _initializeSocket();
@@ -60,6 +64,8 @@ class ChatCubit extends Cubit<ChatState> {
 
     // Setup error event listener for showing toast notifications
     socketService.on('Error', _handleErrorEvent);
+    socketService.on('RoomError', _handleErrorEvent);
+    socketService.on('MessageError', _handleErrorEvent);
 
     // Setup connection status listeners
     socketService.on('connect', _handleOnConnect);
@@ -309,6 +315,20 @@ class ChatCubit extends Cubit<ChatState> {
         }
 
         if (room != null) {
+          // Protection against duplicate success states
+          final now = DateTime.now();
+          if (_lastSuccessRoomId == room.roomId.toInt() &&
+              _lastSuccessTime != null &&
+              now.difference(_lastSuccessTime!) < const Duration(seconds: 2)) {
+            log(
+              '🛡️ Duplicate ChatRoomGetOrCreateSuccess prevented for roomId: ${room.roomId}',
+            );
+            return;
+          }
+
+          _lastSuccessRoomId = room.roomId.toInt();
+          _lastSuccessTime = now;
+
           // Optimistically add to list if not present
           if (!_allRooms.any((r) => r.roomId == room!.roomId)) {
             _allRooms.insert(0, room);
@@ -349,8 +369,23 @@ class ChatCubit extends Cubit<ChatState> {
           } catch (_) {}
         }
 
-        _allRooms.clear();
-        _allRooms.addAll(response.data.results);
+        log(
+          '### Room Pagination Debug: Requested Page=$_roomsPage, Received Meta Page=${response.data.meta.page}, Meta NextPage=${response.data.meta.nextPage}, Meta Total=${response.data.meta.total}',
+        );
+
+        // Removed explicit clear() from here because loadAllRooms(refresh: true)
+        // already clears the list before sending the request.
+        // This prevents the "upper page disappear" issue if isRefresh was miscalculated.
+
+        log('### Received Rooms from Backend:');
+        for (var room in response.data.results) {
+          log(
+            ' - Room: ${room.roomName} (ID: ${room.roomId}, Created: ${room.roomCreatedAt}, LastMsg: ${room.lastMessage?.messageCreatedAt})',
+          );
+          if (!_allRooms.any((r) => r.roomId == room.roomId)) {
+            _allRooms.add(room);
+          }
+        }
 
         if (activeRoom != null) {
           final exists = _allRooms.any((r) => r.roomId == activeRoom!.roomId);
@@ -359,7 +394,16 @@ class ChatCubit extends Cubit<ChatState> {
           }
         }
         _hasMoreRooms = response.data.meta.hasNextPage;
-        _roomsPage = response.data.meta.nextPage.toInt();
+
+        // Update _roomsPage for the next call.
+        // Fallback to current page + 1 if NextPage is missing but hasNextPage is true.
+        if (response.data.meta.nextPage > 0) {
+          _roomsPage = response.data.meta.nextPage.toInt();
+        } else if (_hasMoreRooms) {
+          _roomsPage = (response.data.meta.page.toInt() + 1);
+          if (_roomsPage <= 1) _roomsPage = 2; // Ensure we advance from page 1
+        }
+
         _isLoadingRooms = false;
 
         final latestState = state;
@@ -394,9 +438,11 @@ class ChatCubit extends Cubit<ChatState> {
           );
         }
       } else {
+        _isLoadingRooms = false;
         emit(ChatError(response.message));
       }
     } catch (e) {
+      _isLoadingRooms = false;
       log('Error parsing room response: $e');
       emit(ChatError(LocaleKeys.errorsMessage_failed_to_load_rooms.tr()));
     }
@@ -521,6 +567,9 @@ class ChatCubit extends Cubit<ChatState> {
         if (error == true && message != null && message.isNotEmpty) {
           // Log the error details
           log('❌ Error occurred - Command: $command, Message: $message');
+
+          // Show visual indication via toast instead of state change
+          showErorrToast(message);
         }
       }
     } catch (e) {
@@ -899,6 +948,7 @@ class ChatCubit extends Cubit<ChatState> {
     }
 
     if (refresh) {
+      log('🔄 Refreshing All Rooms (Resetting list and page to 1)');
       _isLoadingRooms = false;
       _roomsPage = 1;
       _allRooms.clear();
@@ -913,8 +963,10 @@ class ChatCubit extends Cubit<ChatState> {
     if (socketService.isConnected) {
       final currentState = state;
       // If we are currently viewing a chat or loading one, do NOT switch global state to ChatRoomsLoading
+      // Also ONLY show global loading (skeleton) if we don't have any rooms yet
       if (currentState is! ChatMessagesLoaded &&
-          currentState is! ChatMessagesLoading) {
+          currentState is! ChatMessagesLoading &&
+          _allRooms.isEmpty) {
         emit(ChatRoomsLoading());
       }
     }
@@ -927,7 +979,7 @@ class ChatCubit extends Cubit<ChatState> {
     });
 
     // Request rooms via socket
-    socketService.getAllRooms(page: _roomsPage, limit: 20);
+    socketService.getAllRooms(page: _roomsPage, limit: 25);
   }
 
   Future<void> loadMoreRooms() async {

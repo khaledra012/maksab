@@ -3,16 +3,18 @@
 import 'dart:async';
 import 'dart:developer';
 import 'package:injectable/injectable.dart';
-import 'package:socket_io_client/socket_io_client.dart' as IO;
+import 'package:maksab/core/flavors/flavors_config.dart';
 import 'package:maksab/core/usecases/usecases.dart';
-import 'package:maksab/features/auth/domain/usecases/getters/get_user_token_usecase.dart';
-
-import 'package:dio/dio.dart';
 import 'package:maksab/features/auth/domain/usecases/getters/get_user_refresh_token_usecase.dart';
+import 'package:maksab/features/auth/domain/usecases/getters/get_user_token_usecase.dart';
 import 'package:maksab/features/auth/domain/usecases/setters/set_user_token_usecase.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
 import 'package:maksab/injection_container.dart';
+import 'package:socket_io_client/socket_io_client.dart' as IO;
+
+import 'package:dio/dio.dart';
+
 
 @LazySingleton()
 class SocketService {
@@ -67,9 +69,12 @@ class SocketService {
         return;
       }
       currentToken = token;
+      final baseUrl = FlavorConfig.instance.variables['baseUrl'] as String;
+      final socketUrl = Uri.parse(baseUrl).origin;
+
       // Create new socket instance
       socket = IO.io(
-        "https://nova-api.futuresolutionsdev.com",
+        socketUrl,
         IO.OptionBuilder()
             .setTransports(['websocket'])
             .enableForceNew()
@@ -309,7 +314,7 @@ class SocketService {
       dio.options.connectTimeout = const Duration(seconds: 15);
       dio.options.receiveTimeout = const Duration(seconds: 15);
       final response = await dio.patch(
-        'https://nova-api.futuresolutionsdev.com/api/v1/client/refresh',
+        '${FlavorConfig.instance.variables['baseUrl']}client/refresh',
         data: {'Token': refreshToken},
         options: Options(validateStatus: (_) => true),
       );
@@ -505,9 +510,9 @@ class SocketService {
 
   // Room methods remain the same...
   void getAllRooms({
-    int limit = 100,
+    int limit = 25,
     int page = 1,
-    String sort = "ASC",
+    String sort = "DESC",
     String? orderBy,
     String? search,
   }) {
@@ -515,11 +520,10 @@ class SocketService {
       "Limit": limit,
       "Page": page,
       "Sort": sort,
-      "OrderBy": orderBy ?? "",
-      "SearchBy": "",
-      "To": "",
-      "Search": search ?? "",
-      "Op": "",
+      "OrderBy": orderBy ?? "RoomId",
+      if (search != null) "Search": search,
+      "SearchBy": "UserName",
+      "Op": "like",
     });
   }
 

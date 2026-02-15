@@ -36,6 +36,7 @@ class RoomItemCard extends StatelessWidget {
         if (room.roomCustomers.isNotEmpty) {
           return room.roomCustomers.first.customerName;
         }
+        return 'Administrator';
       }
     }
     return room.roomName;

@@ -1,22 +1,25 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:easy_localization/easy_localization.dart';
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:maksab/core/enums/user_role.dart';
-import 'package:maksab/core/widgets/toast.dart';
-import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
 import 'package:maksab/features/chat/data/models/employees_response.dart';
 import 'package:maksab/features/chat/presentation/cubit/chat_cubit.dart';
 import 'package:maksab/features/chat/presentation/pages/converstaion_screen.dart';
-import 'package:maksab/features/chat/presentation/pages/create_edit_room_screen.dart';
-import 'package:maksab/features/chat/presentation/widgets/employee_selection_sheet.dart';
 import 'package:maksab/features/chat/presentation/widgets/room_cart_item.dart';
 import 'package:maksab/features/chat/presentation/widgets/skeletons/room_list_skeleton.dart';
 import 'package:maksab/features/home/presentation/cubit/bottom_nav_cubit.dart';
 import 'package:maksab/features/home/presentation/widgets/app_drawer.dart';
-import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/injection_container.dart';
+import 'package:maksab/features/chat/presentation/pages/create_edit_room_screen.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/core/enums/user_role.dart';
+import 'package:maksab/core/widgets/toast.dart';
 
+import 'package:maksab/features/chat/presentation/widgets/employee_selection_sheet.dart';
 
 class AllRoomsScreen extends StatefulWidget {
   const AllRoomsScreen({super.key});
@@ -65,15 +68,70 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
               .toList();
     }
 
-    // Apply sorting by last message time
+    final now = DateTime.now();
+    // Apply sorting with unread priority
     filtered.sort((a, b) {
-      final aTime = a.lastMessage?.messageCreatedAt ?? DateTime(1970);
-      final bTime = b.lastMessage?.messageCreatedAt ?? DateTime(1970);
-      return _sortAscending ? aTime.compareTo(bTime) : bTime.compareTo(aTime);
+      // Priority 1: Unread Status (Unread rooms come first)
+      final aHasUnread = (a.unreadCount ?? 0) > 0;
+      final bHasUnread = (b.unreadCount ?? 0) > 0;
+
+      if (aHasUnread != bHasUnread) {
+        // If a has unread, it comes first (return -1)
+        // If b has unread, it comes first (return 1)
+        return aHasUnread ? -1 : 1;
+      }
+
+      // Priority 2: Time-based sorting
+      final aMsgTime = a.lastMessage?.messageCreatedAt;
+      final aRoomTime = a.roomCreatedAt;
+      final bMsgTime = b.lastMessage?.messageCreatedAt;
+      final bRoomTime = b.roomCreatedAt;
+
+      // Interaction time: Message time if exists, otherwise room creation time + 2 days boost
+      // We boost by 2 days because the backend sends dates from 2 days ago for new rooms.
+      // We cap it at 'now' so it doesn't stay in the future and block new messages.
+      final aRawTime =
+          aMsgTime ?? (aRoomTime?.add(const Duration(days: 2)) ?? now);
+      final bRawTime =
+          bMsgTime ?? (bRoomTime?.add(const Duration(days: 2)) ?? now);
+
+      final DateTime aEffective = aRawTime.isAfter(now) ? now : aRawTime;
+      final DateTime bEffective = bRawTime.isAfter(now) ? now : bRawTime;
+
+      if (aEffective != bEffective) {
+        return _sortAscending
+            ? aEffective.compareTo(bEffective)
+            : bEffective.compareTo(aEffective);
+      }
+
+      // Tie-breaker 1: REAL messages win over boosted empty rooms if times are equal (capped to now)
+      final aHasMsg = aMsgTime != null;
+      final bHasMsg = bMsgTime != null;
+      if (aHasMsg != bHasMsg) {
+        return _sortAscending ? (aHasMsg ? 1 : -1) : (aHasMsg ? -1 : 1);
+      }
+
+      // Final Tie-breaker: RoomId (Newer rooms have higher IDs)
+      final aId = a.roomId.toInt();
+      final bId = b.roomId.toInt();
+      return _sortAscending ? aId.compareTo(bId) : bId.compareTo(aId);
     });
+
+    log('--- Final Sorted Room Order ---');
+    for (var i = 0; i < filtered.length; i++) {
+      final r = filtered[i];
+      final displayTime = r.lastMessage?.messageCreatedAt ?? r.roomCreatedAt;
+      log(
+        '#$i: ${r.roomName} (ID: ${r.roomId}, Unread: ${r.unreadCount}, RawTime: $displayTime, HasMsg: ${r.lastMessage != null})',
+      );
+    }
+    log('-------------------------------');
 
     return filtered;
   }
+
+  int? _lastNavigatedRoomId;
+  DateTime? _lastNavigationTime;
 
   @override
   void initState() {
@@ -151,6 +209,21 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
 
             // Handle navigation after GetOrCreate room
             if (state is ChatRoomGetOrCreateSuccess) {
+              // Protection against duplicate pushes
+              final now = DateTime.now();
+              if (_lastNavigatedRoomId == state.roomId &&
+                  _lastNavigationTime != null &&
+                  now.difference(_lastNavigationTime!) <
+                      const Duration(seconds: 2)) {
+                log(
+                  '🛡️ Duplicate navigation prevented for roomId: ${state.roomId}',
+                );
+                return;
+              }
+
+              _lastNavigatedRoomId = state.roomId;
+              _lastNavigationTime = now;
+
               // Navigate to conversation screen
               Future.delayed(const Duration(milliseconds: 300), () {
                 if (mounted) {
@@ -376,6 +449,10 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                             final canEditDelete =
                                 isEmployee && (isAdministrator || isCreator);
 
+                            final displayName = _getRoomDisplayName(
+                              room,
+                              user?.id,
+                            );
                             return RoomItemCard(
                               key: ValueKey(
                                 'room_${room.roomId}_${room.roomIsFavorite}',
@@ -385,7 +462,7 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                               onTap: () {
                                 appNavigator.push(
                                   screen: ConversationScreen(
-                                    roomName: room.roomName,
+                                    roomName: displayName,
                                     roomId: room.roomId.toInt(),
                                   ),
                                 );
@@ -420,6 +497,29 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
         );
       },
     );
+  }
+
+  String _getRoomDisplayName(Result room, num? currentUserId) {
+    if (room.roomType == 'Private' && currentUserId != null) {
+      try {
+        // Try to find other Employee
+        final otherUser = room.roomUsers.firstWhere(
+          (u) => u.userId != currentUserId,
+        );
+        if (otherUser.userName != null && otherUser.userName!.isNotEmpty) {
+          return otherUser.userName!;
+        }
+      } catch (_) {
+        // If not found in users, check customers
+        if (room.roomCustomers.isNotEmpty) {
+          return room.roomCustomers.first.customerName;
+        }
+
+        // Fallback for missing other user (likely Admin)
+        return 'Administrator';
+      }
+    }
+    return room.roomName;
   }
 
   Widget _buildFilterTabs() {

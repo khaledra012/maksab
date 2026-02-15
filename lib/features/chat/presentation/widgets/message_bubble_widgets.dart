@@ -7,6 +7,7 @@ import 'package:maksab/features/chat/presentation/widgets/conversation_helpers.d
 import 'package:maksab/features/chat/presentation/widgets/voice_message_player.dart';
 import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/injection_container.dart';
+import 'package:maksab/core/widgets/linkify_text.dart';
 
 /// Widget for displaying received messages with improved light/dark mode colors
 class ReceivedMessageWidget extends StatelessWidget {
@@ -244,12 +245,17 @@ class ReceivedMessageWidget extends StatelessWidget {
                                   );
                                 }),
                               if (messageText != null)
-                                Text(
-                                  messageText,
+                                LinkifyText(
+                                  text: messageText,
                                   style: TextStyle(
                                     fontSize: 15,
                                     color: messageTextColor,
                                     fontWeight: FontWeight.w500,
+                                  ),
+                                  linkStyle: TextStyle(
+                                    color: Theme.of(context).primaryColor,
+                                    decoration: TextDecoration.underline,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                             ],
@@ -508,12 +514,20 @@ class SentMessageWidget extends StatelessWidget {
                                   );
                                 }),
                               if (messageText != null)
-                                Text(
-                                  messageText,
+                                LinkifyText(
+                                  text: messageText,
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w500,
                                     color: messageTextColor,
+                                  ),
+                                  linkStyle: TextStyle(
+                                    color:
+                                        isDark
+                                            ? Colors.white
+                                            : Theme.of(context).primaryColor,
+                                    decoration: TextDecoration.underline,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                             ],

@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'package:maksab/core/flavors/flavors_config.dart';
 import 'package:maksab/core/service/cache_service.dart';
-import 'package:maksab/injection_container.dart';
 import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
+import 'package:maksab/injection_container.dart';
+
 
 class TokenInterceptor extends Interceptor {
   final Dio refreshDio = Dio();
@@ -97,7 +99,7 @@ class TokenInterceptor extends Interceptor {
       if (refresh == null) return null;
 
       final response = await refreshDio.patch(
-        'https://nova-api.futuresolutionsdev.com/api/v1/client/refresh',
+        '${FlavorConfig.instance.variables['baseUrl']}client/refresh',
         data: {'Token': refresh},
         options: Options(validateStatus: (_) => true),
       );

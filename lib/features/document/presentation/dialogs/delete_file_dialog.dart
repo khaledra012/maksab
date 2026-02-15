@@ -17,7 +17,7 @@ class DeleteFileDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(LocaleKeys.delete_file.tr(), style: TextStyles.bold18),
       content: Text(
-        '${LocaleKeys.are_you_sure_you_want_to_delete}"${file.originalName}"?',
+        '${LocaleKeys.are_you_sure_you_want_to_delete.tr()}"${file.originalName}"?',
         style: TextStyles.regular16,
       ),
       actions: [

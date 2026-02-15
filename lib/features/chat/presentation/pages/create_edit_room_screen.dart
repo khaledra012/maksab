@@ -1,20 +1,19 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:maksab/core/enums/user_role.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
-import 'package:maksab/features/chat/data/models/customers_response.dart';
 import 'package:maksab/features/chat/data/models/employees_response.dart';
-import 'package:maksab/features/chat/data/params/customers_params.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
+import 'package:maksab/features/chat/data/models/customers_response.dart';
 import 'package:maksab/features/chat/data/params/employees_params.dart';
-import 'package:maksab/features/chat/domain/usecases/get_customers_usecase.dart';
+import 'package:maksab/features/chat/data/params/customers_params.dart';
 import 'package:maksab/features/chat/domain/usecases/get_employees_usecase.dart';
+import 'package:maksab/features/chat/domain/usecases/get_customers_usecase.dart';
 import 'package:maksab/features/chat/presentation/cubit/chat_cubit.dart';
-import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
 import 'package:maksab/injection_container.dart';
-
 
 class CreateEditRoomScreen extends StatefulWidget {
   final Result? room; // If null, it's create mode
@@ -49,6 +48,8 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
   Timer? _employeeSearchTimer;
   Timer? _customerSearchTimer;
 
+  bool _isNavigating = false;
+
   @override
   void initState() {
     super.initState();
@@ -79,10 +80,10 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
     _employeeSearchTimer?.cancel();
     final query = _employeeSearchController.text;
 
-    // Only filter locally first
+    // Immediately filter locally
     _filterEmployees(query);
 
-    // Only load from API if query is not empty and we don't have filtered results
+    // Debounced API call
     _employeeSearchTimer = Timer(const Duration(milliseconds: 500), () {
       if (query.isNotEmpty) {
         // Only load if filtered list is empty (meaning no local match)
@@ -90,8 +91,10 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
           _loadEmployees(search: query);
         }
       } else {
-        // Reload all when search is cleared
-        _loadEmployees();
+        // When search is cleared, always reload with empty search to get all data
+        if (!_isLoadingEmployees) {
+          _loadEmployees(search: '');
+        }
       }
     });
   }
@@ -100,10 +103,10 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
     _customerSearchTimer?.cancel();
     final query = _customerSearchController.text;
 
-    // Only filter locally first
+    // Immediately filter locally
     _filterCustomers(query);
 
-    // Only load from API if query is not empty and we don't have filtered results
+    // Debounced API call
     _customerSearchTimer = Timer(const Duration(milliseconds: 500), () {
       if (query.isNotEmpty) {
         // Only load if filtered list is empty (meaning no local match)
@@ -111,8 +114,10 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
           _loadCustomers(search: query);
         }
       } else {
-        // Reload all when search is cleared
-        _loadCustomers();
+        // When search is cleared, always reload with empty search to get all data
+        if (!_isLoadingCustomers) {
+          _loadCustomers(search: '');
+        }
       }
     });
   }
@@ -164,7 +169,7 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
     final params = EmployeesParams(
       page: _employeesPage,
       limit: 25,
-      search: search ?? _employeeSearchController.text,
+      search: search ?? '',
     );
 
     final result = await sl<GetEmployeesUseCase>()(params);
@@ -217,7 +222,7 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
     final params = CustomersParams(
       page: _customersPage,
       limit: 25,
-      search: search ?? _customerSearchController.text,
+      search: search ?? '',
     );
 
     final result = await sl<GetCustomersUseCase>()(params);
@@ -279,7 +284,7 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
         customers: _selectedCustomerIds,
       );
     }
-    appNavigator.pop();
+    // Don't pop here - BlocListener will handle navigation after success
   }
 
   @override
@@ -311,118 +316,143 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
       }
     }
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.room == null ? 'Create Room' : 'Edit Room'),
-        actions: [
-          TextButton(
-            onPressed: _saveRoom,
-            child: Text(
-              widget.room == null ? 'Create' : 'Save',
-              style: TextStyle(
-                color: Theme.of(context).primaryColor,
-                fontWeight: FontWeight.bold,
+    return BlocListener<ChatCubit, ChatState>(
+      listener: (context, state) {
+        if (state is ChatRoomGetOrCreateSuccess) {
+          if (_isNavigating) return;
+          _isNavigating = true;
+
+          // Room created/updated successfully
+          appNavigator.pop();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                widget.room == null
+                    ? 'Room created successfully!'
+                    : 'Room updated successfully!',
               ),
             ),
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Room Name Section
-            Text(
-              'Room Name',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: textColor,
-              ),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _nameController,
-              style: TextStyle(color: textColor),
-              decoration: InputDecoration(
-                hintText: LocaleKeys.enter_room_name.tr(),
-                hintStyle: TextStyle(color: textColor.withValues(alpha: 0.5)),
-                filled: true,
-                fillColor: isDark ? const Color(0xFF2C2C2C) : Colors.grey[200],
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 16,
+          );
+        } else if (state is ChatError) {
+          // Show error message
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+          );
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.room == null ? 'Create Room' : 'Edit Room'),
+          actions: [
+            TextButton(
+              onPressed: _saveRoom,
+              child: Text(
+                widget.room == null ? 'Create' : 'Save',
+                style: TextStyle(
+                  color: Theme.of(context).primaryColor,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-            const SizedBox(height: 24),
+          ],
+        ),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Room Name Section
+              Text(
+                'Room Name',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: textColor,
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _nameController,
+                style: TextStyle(color: textColor),
+                onTapOutside: (event) => FocusScope.of(context).unfocus(),
+                decoration: InputDecoration(
+                  hintText: LocaleKeys.enter_room_name.tr(),
+                  hintStyle: TextStyle(color: textColor.withValues(alpha: 0.5)),
+                  filled: true,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
 
-            // Employees Section
-            _buildSectionHeader(
-              'Users (Employees)',
-              '${_selectedUserIds.length} selected',
-              textColor,
-            ),
-            const SizedBox(height: 12),
-            _buildSearchField(
-              controller: _employeeSearchController,
-              hintText: LocaleKeys.search_users.tr(),
-              isDark: isDark,
-              textColor: textColor,
-            ),
-            const SizedBox(height: 12),
-            _buildMembersList(
-              label: LocaleKeys.employees.tr(),
-              items:
-                  _filteredEmployees
-                      .map((e) => {'id': e.userId, 'name': e.userName})
-                      .toList(),
-              selectedIds: _selectedUserIds,
-              isLoading: _isLoadingEmployees,
-              hasMore: _hasMoreEmployees,
-              onLoadMore: () => _loadEmployees(loadMore: true),
-              textColor: textColor,
-              isDark: isDark,
-            ),
-            const SizedBox(height: 24),
-
-            if (showCustomers) ...[
-              // Customers Section
+              // Employees Section
               _buildSectionHeader(
-                'Clients (Customers)',
-                '${_selectedCustomerIds.length} selected',
+                'Users (Employees)',
+                '${_selectedUserIds.length} selected',
                 textColor,
               ),
               const SizedBox(height: 12),
               _buildSearchField(
-                controller: _customerSearchController,
-                hintText: LocaleKeys.search_clients.tr(),
+                controller: _employeeSearchController,
+                hintText: LocaleKeys.search_users.tr(),
                 isDark: isDark,
                 textColor: textColor,
               ),
               const SizedBox(height: 12),
               _buildMembersList(
-                label: LocaleKeys.customers.tr(),
+                label: LocaleKeys.employees.tr(),
                 items:
-                    _filteredCustomers
-                        .map(
-                          (c) => {'id': c.customerId, 'name': c.customerName},
-                        )
+                    _filteredEmployees
+                        .map((e) => {'id': e.userId, 'name': e.userName})
                         .toList(),
-                selectedIds: _selectedCustomerIds,
-                isLoading: _isLoadingCustomers,
-                hasMore: _hasMoreCustomers,
-                onLoadMore: () => _loadCustomers(loadMore: true),
+                selectedIds: _selectedUserIds,
+                isLoading: _isLoadingEmployees,
+                hasMore: _hasMoreEmployees,
+                onLoadMore: () => _loadEmployees(loadMore: true),
                 textColor: textColor,
                 isDark: isDark,
               ),
+              const SizedBox(height: 24),
+
+              if (showCustomers) ...[
+                // Customers Section
+                _buildSectionHeader(
+                  'Clients (Customers)',
+                  '${_selectedCustomerIds.length} selected',
+                  textColor,
+                ),
+                const SizedBox(height: 12),
+                _buildSearchField(
+                  controller: _customerSearchController,
+                  hintText: LocaleKeys.search_clients.tr(),
+                  isDark: isDark,
+                  textColor: textColor,
+                ),
+                const SizedBox(height: 12),
+                _buildMembersList(
+                  label: LocaleKeys.customers.tr(),
+                  items:
+                      _filteredCustomers
+                          .map(
+                            (c) => {'id': c.customerId, 'name': c.customerName},
+                          )
+                          .toList(),
+                  selectedIds: _selectedCustomerIds,
+                  isLoading: _isLoadingCustomers,
+                  hasMore: _hasMoreCustomers,
+                  onLoadMore: () => _loadCustomers(loadMore: true),
+                  textColor: textColor,
+                  isDark: isDark,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -457,41 +487,44 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
     required bool isDark,
     required Color textColor,
   }) {
-    return TextField(
-      controller: controller,
-      style: TextStyle(color: textColor),
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: TextStyle(color: textColor.withValues(alpha: 0.5)),
-        prefixIcon: Icon(Icons.search, color: textColor.withValues(alpha: 0.5)),
-        suffixIcon:
-            controller.text.isNotEmpty
-                ? IconButton(
-                  icon: Icon(
-                    Icons.clear,
-                    color: textColor.withValues(alpha: 0.5),
-                  ),
-                  onPressed: () {
-                    controller.clear();
-                    if (controller == _employeeSearchController) {
-                      _filterEmployees('');
-                    } else {
-                      _filterCustomers('');
-                    }
-                  },
-                )
-                : null,
-        filled: true,
-        fillColor: isDark ? const Color(0xFF2C2C2C) : Colors.grey[200],
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 14,
-        ),
-      ),
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, child) {
+        return TextField(
+          controller: controller,
+          onTapOutside: (event) => FocusScope.of(context).unfocus(),
+          style: TextStyle(color: textColor),
+          decoration: InputDecoration(
+            hintText: hintText,
+            hintStyle: TextStyle(color: textColor.withValues(alpha: 0.5)),
+            prefixIcon: Icon(
+              Icons.search,
+              color: textColor.withValues(alpha: 0.5),
+            ),
+            suffixIcon:
+                value.text.isNotEmpty
+                    ? IconButton(
+                      icon: Icon(
+                        Icons.clear,
+                        color: textColor.withValues(alpha: 0.5),
+                      ),
+                      onPressed: () {
+                        controller.clear();
+                        // The listener will handle filtering
+                      },
+                    )
+                    : null,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none,
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -519,71 +552,72 @@ class _CreateEditRoomScreenState extends State<CreateEditRoomScreen> {
     });
 
     return Container(
-      constraints: const BoxConstraints(maxHeight: 300),
+      height: 300, // Fixed height to prevent layout shifts
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF2C2C2C) : Colors.grey[100],
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
-        ),
+        border: Border.all(color: Theme.of(context).primaryColor),
       ),
-      child:
-          items.isEmpty && !isLoading
-              ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24.0),
-                  child: Text(
-                    'No $label found',
-                    style: TextStyle(color: textColor.withValues(alpha: 0.5)),
-                  ),
-                ),
-              )
-              : ListView.builder(
-                controller: scrollController,
-                shrinkWrap: true,
-                itemCount: items.length + (hasMore ? 1 : 0),
-                itemBuilder: (context, index) {
-                  if (index == items.length) {
-                    // Show loading indicator at bottom when loading more
-                    return Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child:
-                            isLoading
-                                ? const SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                                : const SizedBox.shrink(),
-                      ),
-                    );
-                  }
-                  final item = items[index];
-                  final isSelected = selectedIds.contains(item['id']);
-                  return CheckboxListTile(
-                    title: Text(
-                      item['name'],
-                      style: TextStyle(color: textColor),
-                    ),
-                    value: isSelected,
-                    onChanged: (val) {
-                      setState(() {
-                        if (val == true) {
-                          selectedIds.add(item['id']);
-                        } else {
-                          selectedIds.remove(item['id']);
-                        }
-                      });
-                    },
-                    activeColor: const Color(0xFF80D8FF),
-                    checkColor: Colors.black,
-                    dense: true,
-                  );
-                },
+      child: Stack(
+        children: [
+          // Main content
+          if (items.isEmpty && !isLoading)
+            Center(
+              child: Text(
+                'No $label found',
+                style: TextStyle(color: textColor.withValues(alpha: 0.5)),
               ),
+            )
+          else
+            ListView.builder(
+              controller: scrollController,
+              itemCount: items.length + (hasMore && !isLoading ? 1 : 0),
+              itemBuilder: (context, index) {
+                if (index == items.length) {
+                  // Show loading indicator at bottom when loading more
+                  return const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(16.0),
+                      child: SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    ),
+                  );
+                }
+                final item = items[index];
+                final isSelected = selectedIds.contains(item['id']);
+                return CheckboxListTile(
+                  title: Text(item['name'], style: TextStyle(color: textColor)),
+                  value: isSelected,
+                  onChanged: (val) {
+                    setState(() {
+                      if (val == true) {
+                        selectedIds.add(item['id']);
+                      } else {
+                        selectedIds.remove(item['id']);
+                      }
+                    });
+                  },
+                  activeColor: const Color(0xFF80D8FF),
+                  checkColor: Colors.black,
+                  dense: true,
+                );
+              },
+            ),
+
+          // Loading overlay - only show when loading initial search results
+          if (isLoading && items.isEmpty)
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Center(
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
