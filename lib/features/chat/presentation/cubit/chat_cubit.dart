@@ -783,13 +783,9 @@ class ChatCubit extends Cubit<ChatState> {
               (m) => m.messageId == messageId,
             );
             if (index != -1) {
-              // Merge update instead of replacing to preserve data if update is partial
               final oldMessage = existingMessages[index];
               final newMessage = MessageResult.fromJson(messageData);
 
-              // Create merged message logic
-              // If new message has null content but old didn't, assume partial update and keep old
-              // This is a heuristic; verify if your backend sends full object on update
               final updatedMessage = oldMessage.copyWith(
                 isPinned: newMessage.isPinned ?? oldMessage.isPinned,
                 isDeleted: newMessage.isDeleted ?? oldMessage.isDeleted,
@@ -799,64 +795,18 @@ class ChatCubit extends Cubit<ChatState> {
                     newMessage.messageFiles.isNotEmpty
                         ? newMessage.messageFiles
                         : oldMessage.messageFiles,
-                // Add other fields as necessary
               );
 
               existingMessages[index] = updatedMessage;
               _roomMessages[roomId] = existingMessages;
 
-              // When pin status changes, refresh pinned messages list from server
               final wasPinned = oldMessage.isPinned ?? false;
               final isNowPinned = updatedMessage.isPinned ?? false;
               if (wasPinned != isNowPinned) {
                 getPinnedMessages(roomId: roomId);
               }
 
-              // Always emit state update if we're viewing this room
-              final currentState = state;
-              if (currentState is ChatMessagesLoaded &&
-                  currentState.roomId == roomId) {
-                if (currentState is ChatPinnedMessagesLoaded) {
-                  // Update pinned messages list - preserve all existing pins
-                  final updatedPinnedMessages = List<MessageResult>.from(
-                    currentState.pinnedMessages,
-                  );
-                  final pinnedIndex = updatedPinnedMessages.indexWhere(
-                    (m) => m.messageId == messageId,
-                  );
-
-                  if (pinnedIndex != -1) {
-                    if (updatedMessage.isPinned == false) {
-                      updatedPinnedMessages.removeAt(pinnedIndex);
-                    } else {
-                      updatedPinnedMessages[pinnedIndex] = updatedMessage;
-                    }
-                  } else if (updatedMessage.isPinned == true) {
-                    updatedPinnedMessages.insert(0, updatedMessage);
-                  }
-
-                  emit(
-                    ChatPinnedMessagesLoaded(
-                      roomId: roomId,
-                      messages: List.from(existingMessages),
-                      hasMore: currentState.hasMore,
-                      pinnedMessages: updatedPinnedMessages,
-                      rooms: List.from(_allRooms),
-                      hasMoreRooms: _hasMoreRooms,
-                    ),
-                  );
-                } else {
-                  emit(
-                    ChatMessagesLoaded(
-                      roomId: roomId,
-                      messages: List.from(existingMessages),
-                      hasMore: currentState.hasMore,
-                      rooms: List.from(_allRooms),
-                      hasMoreRooms: _hasMoreRooms,
-                    ),
-                  );
-                }
-              }
+              _syncRoomLastMessage(roomId);
             }
           }
         }
@@ -882,44 +832,119 @@ class ChatCubit extends Cubit<ChatState> {
             _roomMessages[roomId] = existingMessages;
 
             final currentState = state;
-            if (currentState is ChatMessagesLoaded &&
+            if (currentState is ChatPinnedMessagesLoaded &&
                 currentState.roomId == roomId) {
-              if (currentState is ChatPinnedMessagesLoaded) {
-                // Also remove from pinned messages list
-                final updatedPinnedMessages = List<MessageResult>.from(
-                  currentState.pinnedMessages,
-                );
-                updatedPinnedMessages.removeWhere(
-                  (m) => messageIds.contains(m.messageId.toInt()),
-                );
+              final updatedPinnedMessages = List<MessageResult>.from(
+                currentState.pinnedMessages,
+              );
+              updatedPinnedMessages.removeWhere(
+                (m) => messageIds.contains(m.messageId.toInt()),
+              );
 
-                emit(
-                  ChatPinnedMessagesLoaded(
-                    roomId: roomId,
-                    messages: List.from(existingMessages),
-                    hasMore: currentState.hasMore,
-                    pinnedMessages: updatedPinnedMessages,
-                    rooms: List.from(_allRooms),
-                    hasMoreRooms: _hasMoreRooms,
-                  ),
-                );
-              } else {
-                emit(
-                  ChatMessagesLoaded(
-                    roomId: roomId,
-                    messages: List.from(existingMessages),
-                    hasMore: currentState.hasMore,
-                    rooms: List.from(_allRooms),
-                    hasMoreRooms: _hasMoreRooms,
-                  ),
-                );
-              }
+              _syncRoomLastMessage(
+                roomId,
+                pinnedMessages: updatedPinnedMessages,
+              );
+            } else {
+              _syncRoomLastMessage(roomId);
             }
           }
         }
       }
     } catch (e) {
       log('Error handling message delete: $e');
+    }
+  }
+
+  void _syncRoomLastMessage(int roomId, {List<MessageResult>? pinnedMessages}) {
+    log('🔄 Syncing last message for room $roomId');
+    final roomIndex = _allRooms.indexWhere((r) => r.roomId == roomId);
+    if (roomIndex == -1) {
+      log('⚠️ Room $roomId not found in _allRooms list');
+      return;
+    }
+
+    final messages = _roomMessages[roomId];
+    final room = _allRooms[roomIndex];
+
+    if (messages != null && messages.isNotEmpty) {
+      final latest = messages.last;
+      log('✅ Setting last message to: ${latest.messageContent}');
+      _allRooms[roomIndex] = room.copyWith(
+        lastMessage: LastMessage(
+          messageContent: latest.messageContent,
+          messageCreatedAt: latest.messageCreatedAt,
+          messageFiles: latest.messageFiles,
+        ),
+      );
+    } else {
+      if (messages != null) {
+        log('ℹ️ Clearing last message (messages list is empty)');
+        _allRooms[roomIndex] = room.copyWith(lastMessage: null);
+      } else {
+        log(
+          'ℹ️ Messages not loaded for room $roomId, keeping existing LastMessage',
+        );
+      }
+    }
+
+    // Emit updated state to refresh room list in UI
+    final currentState = state;
+    if (currentState is ChatMessagesLoaded && currentState.roomId == roomId) {
+      if (currentState is ChatPinnedMessagesLoaded || pinnedMessages != null) {
+        emit(
+          ChatPinnedMessagesLoaded(
+            roomId: roomId,
+            messages: List.from(_roomMessages[roomId] ?? []),
+            hasMore: currentState.hasMore,
+            pinnedMessages:
+                pinnedMessages ??
+                (currentState is ChatPinnedMessagesLoaded
+                    ? currentState.pinnedMessages
+                    : []),
+            rooms: List.from(_allRooms),
+            hasMoreRooms: _hasMoreRooms,
+          ),
+        );
+      } else {
+        emit(
+          ChatMessagesLoaded(
+            roomId: roomId,
+            messages: List.from(_roomMessages[roomId] ?? []),
+            hasMore: currentState.hasMore,
+            rooms: List.from(_allRooms),
+            hasMoreRooms: _hasMoreRooms,
+          ),
+        );
+      }
+    } else if (currentState is ChatMessagesLoaded) {
+      // Background room list update
+      if (currentState is ChatPinnedMessagesLoaded) {
+        emit(
+          ChatPinnedMessagesLoaded(
+            roomId: currentState.roomId,
+            messages: currentState.messages,
+            hasMore: currentState.hasMore,
+            pinnedMessages: currentState.pinnedMessages,
+            rooms: List.from(_allRooms),
+            hasMoreRooms: _hasMoreRooms,
+          ),
+        );
+      } else {
+        emit(
+          ChatMessagesLoaded(
+            roomId: currentState.roomId,
+            messages: currentState.messages,
+            hasMore: currentState.hasMore,
+            rooms: List.from(_allRooms),
+            hasMoreRooms: _hasMoreRooms,
+          ),
+        );
+      }
+    } else if (currentState is ChatRoomsLoaded) {
+      emit(
+        ChatRoomsLoaded(rooms: List.from(_allRooms), hasMore: _hasMoreRooms),
+      );
     }
   }
 
@@ -1698,16 +1723,7 @@ class ChatCubit extends Cubit<ChatState> {
           (m) => messageIds.contains(m.messageId.toInt()),
         );
         _roomMessages[roomId] = existingMessages;
-
-        emit(
-          ChatMessagesLoaded(
-            roomId: roomId,
-            messages: List.from(existingMessages),
-            hasMore: currentState.hasMore,
-            rooms: List.from(_allRooms),
-            hasMoreRooms: _hasMoreRooms,
-          ),
-        );
+        _syncRoomLastMessage(roomId);
       }
     }
 

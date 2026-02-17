@@ -453,9 +453,12 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                               room,
                               user?.id,
                             );
+                            final lastInteractionTime =
+                                room.lastMessage?.messageCreatedAt ??
+                                room.roomCreatedAt;
                             return RoomItemCard(
                               key: ValueKey(
-                                'room_${room.roomId}_${room.roomIsFavorite}',
+                                'room_${room.roomId}_${room.roomIsFavorite}_$lastInteractionTime',
                               ),
                               room: room,
                               currentUserId: user?.id,
