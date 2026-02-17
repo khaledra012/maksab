@@ -48,7 +48,7 @@
     "on_boarding_title2": "Where your ideas turn into wealth",
     "on_boarding_title3": "Grow Your Business",
     "on_boarding_description1": "Welcome to Maksab",
-    "on_boarding_description2": "Turn your ideas into scalable, growth-ready investments.",
+    "on_boarding_description2": "Turn your ideas into scalable",
     "on_boarding_description3": "Track performance and achieve your business goals",
     "phone_number": "Phone Number",
     "name": "Name",
@@ -351,7 +351,7 @@
   "reports": {
     "account": "ACCOUNT",
     "net_profit": "Net Profit",
-    "title": "Financial Reports",
+    "title": "Reports",
     "select_report": "Select Report",
     "advanced_analysis": "Advanced Analysis",
     "ai_analysis_results": "AI Analysis Results",

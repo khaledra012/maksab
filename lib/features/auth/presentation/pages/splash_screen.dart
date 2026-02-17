@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maksab/core/constant/values/app_assets.dart';
+import 'package:maksab/core/util/navigator.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
 import 'package:maksab/features/auth/presentation/pages/on_boarding_screen.dart';
@@ -10,6 +11,7 @@ import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/features/chat/presentation/pages/all_rooms_screen.dart';
 import 'package:maksab/features/home/presentation/pages/main_screen.dart';
 import 'package:maksab/injection_container.dart';
+import 'package:maksab/main.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -309,9 +311,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (!isOnboardingDone) {
       appNavigator.popUtill(screen: OnboardingScreen());
-      return;
-    }
-    if (isLoggedIn && loginInfoCubit.hasUser && loginInfoCubit.user != null) {
+    } else if (isLoggedIn &&
+        loginInfoCubit.hasUser &&
+        loginInfoCubit.user != null) {
       if (loginInfoCubit.user!.isEmployee) {
         appNavigator.popUtill(screen: AllRoomsScreen());
       } else {
@@ -319,6 +321,16 @@ class _SplashScreenState extends State<SplashScreen> {
       }
     } else {
       appNavigator.popUtill(screen: LoginScreen());
+    }
+
+    // Set as initialized and handle pending notification
+    final navigator = sl<AppNavigator>();
+    navigator.setInitialized();
+
+    final pendingData = navigator.pendingNotificationData;
+    if (pendingData != null) {
+      handleNotificationTap(pendingData);
+      navigator.clearPendingNotification();
     }
   }
 }

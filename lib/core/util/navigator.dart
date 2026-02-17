@@ -6,6 +6,26 @@ import '../widgets/app_dialogs.dart';
 @LazySingleton()
 class AppNavigator {
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+  Map<String, dynamic>? _pendingNotificationData;
+  bool _isInitialized = false;
+
+  bool get isInitialized => _isInitialized;
+
+  void setInitialized() {
+    _isInitialized = true;
+  }
+
+  Map<String, dynamic>? get pendingNotificationData => _pendingNotificationData;
+
+  void setPendingNotification(Map<String, dynamic> data) {
+    _pendingNotificationData = data;
+  }
+
+  void clearPendingNotification() {
+    _pendingNotificationData = null;
+  }
+
   Future<void> push({
     required Widget screen,
     bool fullscreenDialog = false,

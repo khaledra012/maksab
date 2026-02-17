@@ -58,58 +58,93 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors:
-                isDark
-                    ? [
-                      Theme.of(context).scaffoldBackgroundColor,
-                      Theme.of(
-                        context,
-                      ).scaffoldBackgroundColor.withValues(alpha: 0.95),
-                    ]
-                    : [
-                      Theme.of(context).scaffoldBackgroundColor,
-                      Theme.of(
-                        context,
-                      ).colorScheme.primary.withValues(alpha: 0.02),
-                    ],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w),
-            child: Column(
-              children: [
-                // Top Controls with refined spacing
-                AppSpacer(heightRatio: 0.8),
-                _buildTopControls(context, isDark),
+      body: Stack(
+        children: [
+          // Background Full Screen Images (Synced via AnimatedBuilder)
+          AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              double page = 0;
+              if (_controller.hasClients) {
+                page = _controller.page ?? 0;
+              }
+              final index = page.floor();
+              final nextIndex = index + 1;
+              final percent = page - index;
 
-                // Main Content
-                Expanded(
-                  child: PageView.builder(
-                    controller: _controller,
-                    onPageChanged: (index) {
-                      setState(() {
-                        currentPage = index;
-                        isLastPage = index == onboardingData.length - 1;
-                      });
-                    },
-                    itemCount: onboardingData.length,
-                    itemBuilder:
-                        (context, index) => _buildPage(context, index, isDark),
+              return Stack(
+                children: [
+                  // Active Image
+                  Positioned.fill(
+                    child: Image.asset(
+                      onboardingData[index.clamp(0, onboardingData.length - 1)]
+                          .image,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
+                  // Next Image (Overlay with opacity based on transition)
+                  if (nextIndex < onboardingData.length)
+                    Positioned.fill(
+                      child: Opacity(
+                        opacity: percent.clamp(0.0, 1.0),
+                        child: Image.asset(
+                          onboardingData[nextIndex].image,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
 
-                // Bottom Section
-                _buildBottomSection(context, isDark),
-              ],
+          // Gradient Overlay for Readability
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [
+                  Colors.black.withValues(alpha: 0.8),
+                  Colors.black.withValues(alpha: 0.4),
+                  Colors.transparent,
+                ],
+                stops: const [0.0, 0.5, 1.0],
+              ),
             ),
           ),
-        ),
+
+          // Content Layer
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Column(
+                children: [
+                  AppSpacer(heightRatio: 0.8),
+                  _buildTopControls(context, isDark),
+
+                  Expanded(
+                    child: PageView.builder(
+                      controller: _controller,
+                      onPageChanged: (index) {
+                        setState(() {
+                          currentPage = index;
+                          isLastPage = index == onboardingData.length - 1;
+                        });
+                      },
+                      itemCount: onboardingData.length,
+                      itemBuilder:
+                          (context, index) =>
+                              _buildPage(context, index, isDark),
+                    ),
+                  ),
+
+                  _buildBottomSection(context, isDark),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -186,52 +221,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _buildPage(BuildContext context, int index, bool isDark) {
     final item = onboardingData[index];
-    final isCurrentPage = index == currentPage;
 
     return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.end, // Align text to bottom area
       children: [
-        // Image Container with modern styling
-        Expanded(
-          child: AnimatedScale(
-            scale: isCurrentPage ? 1.0 : 0.95,
-            duration: const Duration(milliseconds: 400),
-            curve: Curves.easeOut,
-            child: Container(
-                  margin: EdgeInsets.symmetric(vertical: 20.h),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(32.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.primary.withValues(alpha: 0.1),
-                        blurRadius: 40,
-                        spreadRadius: 0,
-                        offset: const Offset(0, 10),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(32.r),
-                    child: Hero(
-                      tag: item.image,
-                      child: Image.asset(
-                        item.image,
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                      ),
-                    ),
-                  ),
-                )
-                .animate(key: ValueKey(index))
-                .fadeIn(duration: 600.ms, curve: Curves.easeOut)
-                .slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic),
-          ),
-        ),
-
-        AppSpacer(heightRatio: 3),
-
+        const Spacer(),
         // Title
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 400),
@@ -252,10 +246,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             key: ValueKey('title_$index'),
             textAlign: TextAlign.center,
             style: TextStyles.regular16.copyWith(
-              fontSize: 20.sp,
+              fontSize: 24.sp,
               height: 1.3,
-              color: Theme.of(context).colorScheme.primary,
-              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              fontWeight: FontWeight.w800,
               letterSpacing: -0.5,
             ),
           ),
@@ -279,24 +273,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             );
           },
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 8.w),
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
             child: Text(
               item.description.tr(),
               key: ValueKey('desc_$index'),
               textAlign: TextAlign.center,
               style: TextStyles.bold20.copyWith(
-                // height: 1.7,
-                //fontSize: 15.sp,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.7),
+                fontSize: 16.sp,
+                color: Colors.white.withValues(alpha: 0.9),
                 letterSpacing: 0.2,
+                fontWeight: FontWeight.w400,
               ),
             ),
           ),
         ),
 
-        AppSpacer(heightRatio: 1),
+        AppSpacer(heightRatio: 2),
       ],
     );
   }
@@ -413,7 +405,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Text(
         LocaleKeys.skip.tr(),
         style: TextStyles.bold14.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+          color: Colors.white.withValues(alpha: 0.5),
           fontSize: 14.sp,
           letterSpacing: 0.3,
         ),

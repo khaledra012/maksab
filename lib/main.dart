@@ -1,6 +1,9 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_notifications_handler/firebase_notifications_handler.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:maksab/core/util/navigator.dart';
+import 'package:maksab/features/chat/presentation/pages/converstaion_screen.dart';
+import 'package:maksab/features/included_service/presentation/pages/included_service_screen.dart';
 import 'package:maksab/firebase_options.dart';
 import 'package:maksab/generated/codegen_loader.g.dart';
 import 'package:maksab/injection_container.dart';
@@ -38,7 +41,7 @@ void main() async {
       startLocale: const Locale('ar'),
       assetLoader: const CodegenLoader(),
       child: FirebaseNotificationsHandler(
-        onTap: (details) {},
+        onTap: (details) => handleNotificationTap(details.firebaseMessage.data),
         localNotificationsConfiguration: LocalNotificationsConfiguration(
           androidConfig: AndroidNotificationsConfig(
             appIconGetter: (p0) => '@mipmap/launcher_icon',
@@ -48,4 +51,24 @@ void main() async {
       ),
     ),
   );
+}
+
+void handleNotificationTap(Map<String, dynamic> data) {
+  final navigator = sl<AppNavigator>();
+  if (!navigator.isInitialized) {
+    navigator.setPendingNotification(data);
+    return;
+  }
+
+  if (data.containsKey('RoomId')) {
+    final roomId = int.tryParse(data['RoomId'].toString());
+    final roomName = data['RoomName']?.toString() ?? 'Chat';
+    if (roomId != null) {
+      navigator.push(
+        screen: ConversationScreen(roomId: roomId, roomName: roomName),
+      );
+    }
+  } else if (data.containsKey('ContractId')) {
+    navigator.push(screen: const IncludedServicesScreen());
+  }
 }
