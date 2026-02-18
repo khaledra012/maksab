@@ -5,7 +5,6 @@ import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:maksab/core/service/socket_service.dart';
-import 'package:maksab/core/widgets/toast.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
 import 'package:maksab/features/chat/data/models/room_messages_response.dart';
@@ -569,7 +568,6 @@ class ChatCubit extends Cubit<ChatState> {
           log('❌ Error occurred - Command: $command, Message: $message');
 
           // Show visual indication via toast instead of state change
-          showErorrToast(message);
         }
       }
     } catch (e) {
@@ -869,7 +867,6 @@ class ChatCubit extends Cubit<ChatState> {
 
     if (messages != null && messages.isNotEmpty) {
       final latest = messages.last;
-      log('✅ Setting last message to: ${latest.messageContent}');
       _allRooms[roomIndex] = room.copyWith(
         lastMessage: LastMessage(
           messageContent: latest.messageContent,
@@ -879,7 +876,6 @@ class ChatCubit extends Cubit<ChatState> {
       );
     } else {
       if (messages != null) {
-        log('ℹ️ Clearing last message (messages list is empty)');
         _allRooms[roomIndex] = room.copyWith(lastMessage: null);
       } else {
         log(
@@ -973,7 +969,6 @@ class ChatCubit extends Cubit<ChatState> {
     }
 
     if (refresh) {
-      log('🔄 Refreshing All Rooms (Resetting list and page to 1)');
       _isLoadingRooms = false;
       _roomsPage = 1;
       _allRooms.clear();

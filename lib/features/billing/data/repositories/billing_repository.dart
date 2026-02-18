@@ -61,8 +61,7 @@ class BillingRepositoryImpl implements BillingRepository {
 
       // Create temp file
       final dir = await getTemporaryDirectory();
-      final timestamp = DateTime.now().millisecondsSinceEpoch;
-      final filePath = '${dir.path}/document_file_$timestamp';
+      final filePath = '${dir.path}/client_file_${params.id}';
       final file = File(filePath);
       final sink = file.openWrite();
 
@@ -105,14 +104,14 @@ class BillingRepositoryImpl implements BillingRepository {
           }
         }
       } else {
-        originalName = 'file_$timestamp';
+        originalName = 'file_${params.id}';
         if (extension != null) {
           originalName = '$originalName.$extension';
           if (fileType == FileType.other) {
             fileType = FileType.fromExtension(originalName);
           }
         } else if (fileType != FileType.other) {
-          originalName = 'file_$timestamp.${fileType.toServerString()}';
+          originalName = 'file_${params.id}.${fileType.toServerString()}';
         }
       }
 

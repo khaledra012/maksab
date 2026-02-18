@@ -1,5 +1,6 @@
 // ignore_for_file: unnecessary_null_comparison
 
+import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,6 +11,7 @@ import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cu
 import 'package:maksab/features/billing/presentation/cubit/read_file/read_file_cubit.dart';
 import 'package:maksab/features/billing/data/repositories/billing_repository.dart';
 import 'package:maksab/injection_container.dart';
+import 'package:path_provider/path_provider.dart';
 
 class VoiceMessagePlayer extends StatefulWidget {
   final String? audioUrl;
@@ -48,6 +50,27 @@ class _VoiceMessagePlayerState extends State<VoiceMessagePlayer> {
 
     if (_localFilePath != null && _localFilePath!.isNotEmpty) {
       _initAudio(_localFilePath!);
+    } else {
+      _checkLocalFile();
+    }
+  }
+
+  Future<void> _checkLocalFile() async {
+    if (widget.fileId == null) return;
+    try {
+      final dir = await getTemporaryDirectory();
+      final path = '${dir.path}/client_file_${widget.fileId}';
+      final file = File(path);
+      if (await file.exists()) {
+        if (mounted) {
+          setState(() {
+            _localFilePath = path;
+          });
+          _initAudio(path);
+        }
+      }
+    } catch (e) {
+      debugPrint("Error checking local file: $e");
     }
   }
 

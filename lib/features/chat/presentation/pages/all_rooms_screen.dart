@@ -17,8 +17,6 @@ import 'package:maksab/injection_container.dart';
 import 'package:maksab/features/chat/presentation/pages/create_edit_room_screen.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/core/enums/user_role.dart';
-import 'package:maksab/core/widgets/toast.dart';
-
 import 'package:maksab/features/chat/presentation/widgets/employee_selection_sheet.dart';
 
 class AllRoomsScreen extends StatefulWidget {
@@ -203,10 +201,7 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
           listener: (context, state) {
             if (state is ChatAuthenticationError) {
               sl<BottomNavCubit>().changeIndex(0);
-            } else if (state is ChatError) {
-              showErorrToast(state.message);
-            }
-
+            } 
             // Handle navigation after GetOrCreate room
             if (state is ChatRoomGetOrCreateSuccess) {
               // Protection against duplicate pushes
