@@ -15,7 +15,6 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import 'package:dio/dio.dart';
 
-
 @LazySingleton()
 class SocketService {
   final GetUserTokenUseCase getUserTokenUseCase;
@@ -240,8 +239,8 @@ class SocketService {
 
   bool _isAuthError(dynamic error) {
     final errorStr = error.toString().toLowerCase();
-    return errorStr.contains('unauthorized') ||
-        errorStr.contains('401') ||
+    return errorStr == 'unauthorized' ||
+        errorStr == '401' ||
         errorStr.contains('credentials expired') ||
         errorStr.contains('authentication failed');
   }
@@ -249,18 +248,31 @@ class SocketService {
   void _handleErrorResponse(dynamic data) {
     if (data == null) return;
 
+    bool isAuthError = false;
     final dataStr = data.toString().toLowerCase();
-    bool isAuthError =
-        dataStr.contains("credentials expired") ||
-        dataStr.contains("unauthorized") ||
-        dataStr.contains("authentication failed") ||
-        dataStr.contains("401");
 
     if (data is Map) {
-      if (data['code'] == 401 ||
-          data['status']?.toString().toLowerCase() == 'unauthorized') {
+      final code = data['code'];
+      final status = data['status']?.toString().toLowerCase();
+      final message = data['message']?.toString().toLowerCase();
+
+      // Check for explicit 401 status or code
+      if (code == 401 || status == 'unauthorized') {
         isAuthError = true;
+      } else if (message != null) {
+        // Check message content reasonably
+        isAuthError =
+            message.contains("credentials expired") ||
+            message.contains("authentication failed") ||
+            message == "unauthorized";
       }
+    } else {
+      // Fallback for non-map data: be stricter with "401" and "unauthorized"
+      isAuthError =
+          dataStr == "unauthorized" ||
+          dataStr == "401" ||
+          dataStr.contains("credentials expired") ||
+          dataStr.contains("authentication failed");
     }
 
     if (isAuthError) {
