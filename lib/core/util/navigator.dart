@@ -30,7 +30,11 @@ class AppNavigator {
     required Widget screen,
     bool fullscreenDialog = false,
   }) async {
-    await navigatorKey.currentState!.push(
+    final state = navigatorKey.currentState;
+    if (state == null) {
+      throw StateError('Navigator state is not initialized');
+    }
+    await state.push(
       MaterialPageRoute<dynamic>(
         builder: (BuildContext context) => screen,
         fullscreenDialog: fullscreenDialog,
@@ -39,42 +43,50 @@ class AppNavigator {
   }
 
   Future<void> pushReplacement({required Widget screen}) async {
-    await navigatorKey.currentState!.pushReplacement(
+    final state = navigatorKey.currentState;
+    if (state == null) {
+      throw StateError('Navigator state is not initialized');
+    }
+    await state.pushReplacement(
       MaterialPageRoute<dynamic>(builder: (BuildContext context) => screen),
     );
   }
 
   dynamic pop({dynamic object}) {
-    return navigatorKey.currentState!.pop<dynamic>(object);
+    return navigatorKey.currentState?.pop<dynamic>(object);
   }
 
   dynamic popUtill({required Widget screen}) {
-    return navigatorKey.currentState!.pushAndRemoveUntil(
+    return navigatorKey.currentState?.pushAndRemoveUntil(
       MaterialPageRoute<dynamic>(builder: (BuildContext c) => screen),
       (Route<dynamic> route) => false,
     );
   }
 
   dynamic popToFrist({dynamic object}) {
-    return navigatorKey.currentState!.popUntil(
+    return navigatorKey.currentState?.popUntil(
       (Route<dynamic> rout) => rout.isFirst,
     );
   }
 
   dynamic showDialog({required Widget child, bool? isDismissible}) {
+    final context = navigatorKey.currentContext;
+    if (context == null) return null;
     return AppDialogs.showAppDialog(
-      navigatorKey.currentContext!,
+      context,
       child,
       isDismissible: isDismissible,
     );
   }
 
   dynamic showSheet({required Widget child}) {
-    return AppDialogs.showAppSheet(navigatorKey.currentContext!, child);
+    final context = navigatorKey.currentContext;
+    if (context == null) return null;
+    return AppDialogs.showAppSheet(context, child);
   }
 
   dynamic popToRawy({dynamic object}) {
-    return navigatorKey.currentState!.pushAndRemoveUntil(
+    return navigatorKey.currentState?.pushAndRemoveUntil(
       // ignore: always_specify_types
       MaterialPageRoute(builder: (BuildContext context) => const App()),
       (Route<dynamic> route) => false,
@@ -82,17 +94,17 @@ class AppNavigator {
   }
 
   dynamic popAndRemoveAll({Widget? screen}) {
+    final state = navigatorKey.currentState;
+    if (state == null) return null;
     if (screen != null) {
       // Push the new screen and remove all previous routes
-      return navigatorKey.currentState!.pushAndRemoveUntil(
+      return state.pushAndRemoveUntil(
         MaterialPageRoute<dynamic>(builder: (BuildContext context) => screen),
         (Route<dynamic> route) => false,
       );
     } else {
       // Pop all routes until the stack is empty (or reaches the first route)
-      return navigatorKey.currentState!.popUntil(
-        (Route<dynamic> route) => route.isFirst,
-      );
+      return state.popUntil((Route<dynamic> route) => route.isFirst);
     }
   }
 }

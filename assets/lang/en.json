@@ -64,7 +64,9 @@
     "employee": "I’m an Employee",
     "email_or_code": "Email or Code",
     "email_or_phone": "Email or Phone",
-    "login_success_message": "Login successfully"
+    "login_success_message": "Login successfully",
+    "logout_success_message": "Logout successfully"
+
   },
   "notifications": {
     "notifications": "Notifications",

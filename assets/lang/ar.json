@@ -65,7 +65,9 @@
     "employee": "أنا موظف",
     "email_or_code": "البريد الإلكتروني أو الرمز",
     "email_or_phone": "البريد الإلكتروني أو الهاتف",
-    "login_success_message": "تم تسجيل الدخول بنجاح"
+    "login_success_message": "تم تسجيل الدخول بنجاح",
+    "logout_success_message": "تم تسجيل الخروج بنجاح"
+
   },
   "notifications": {
     "notifications": "الإشعارات",

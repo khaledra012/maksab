@@ -62,18 +62,18 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     ModernHeroSection(customerName: client.name),
-                    AppSpacer(heightRatio: 1.2),
+                    const AppSpacer(heightRatio: 1.2),
                     ModernStatsGrid(
                       joinedChats: homeData.joinedChats,
                       isSubscriptionActive: subscription.isActive,
                     ),
-                    AppSpacer(heightRatio: 1),
+                    const AppSpacer(heightRatio: 1),
                     ModernSubscriptionCard(
                       startedOn: subscription.startedAt,
                       expiresOn: subscription.expiresAt,
                       isActive: subscription.isActive,
                     ),
-                    AppSpacer(heightRatio: 1),
+                    const AppSpacer(heightRatio: 1),
                     ModernUserProfileCard(
                       user: UserInfoModel(
                         name: client.name,
@@ -84,7 +84,7 @@ class HomeScreen extends StatelessWidget {
                         companyType: client.type,
                       ),
                     ),
-                    AppSpacer(heightRatio: 1),
+                    const AppSpacer(heightRatio: 1),
                   ],
                 ),
               );
@@ -107,16 +107,16 @@ class HomeScreenLoading extends StatelessWidget {
       child: Column(
         children: [
           const ModernHeroSection(customerName: '...'),
-          AppSpacer(heightRatio: 1.5),
+          const AppSpacer(heightRatio: 1.5),
           ModernStatsGrid(joinedChats: 0, isSubscriptionActive: false),
-          AppSpacer(heightRatio: 1.5),
-          ModernSubscriptionCard(
+          const AppSpacer(heightRatio: 1.5),
+          const ModernSubscriptionCard(
             startedOn: '...',
             expiresOn: '...',
             isActive: false,
             isLoading: true,
           ),
-          AppSpacer(heightRatio: 1.5),
+          const AppSpacer(heightRatio: 1.5),
           ModernUserProfileCard(
             user: UserInfoModel(
               name: '...',
@@ -127,7 +127,7 @@ class HomeScreenLoading extends StatelessWidget {
               companyType: '...',
             ),
           ),
-          AppSpacer(heightRatio: 1),
+          const AppSpacer(heightRatio: 1),
         ],
       ),
     );

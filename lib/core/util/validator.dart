@@ -11,17 +11,15 @@ class Validator {
   }
 
   static String? name(String? value) {
-    if (value != null) {
-      value = value.trim();
-      if (value.isEmpty) {
-        return LocaleKeys.validationMessages_error_filed_required.tr();
-      }
-      if (value.split(' ').length < 3) {
-        return LocaleKeys.validationMessages_name_must_trio.tr();
-      }
-      if (value.length < 3) {
-        return LocaleKeys.validationMessages_name_short_input;
-      }
+    if (value == null || value.trim().isEmpty) {
+      return LocaleKeys.validationMessages_error_filed_required.tr();
+    }
+    final trimmedValue = value.trim();
+    if (trimmedValue.split(' ').where((s) => s.isNotEmpty).length < 3) {
+      return LocaleKeys.validationMessages_name_must_trio.tr();
+    }
+    if (trimmedValue.length < 3) {
+      return LocaleKeys.validationMessages_name_short_input.tr();
     }
     return null;
   }
@@ -41,7 +39,7 @@ class Validator {
 
   static const String urlPattern =
       r'((https?:\/\/)?([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})(:[0-9]{1,5})?(\/\S*)?)';
-  static RegExp urlRegex = RegExp(urlPattern);
+  static final RegExp urlRegex = RegExp(urlPattern);
 
   static String? text(String? value) {
     if (value != null) {
@@ -64,9 +62,7 @@ class Validator {
       value = value.trim();
       if (value.isEmpty) {
         return LocaleKeys.validationMessages_error_filed_required.tr();
-      } else if (!RegExp(
-        r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
-      ).hasMatch(value)) {
+      } else if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
         return LocaleKeys.validationMessages_error_email_regex.tr();
       }
     } else {

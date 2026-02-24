@@ -5,9 +5,10 @@
 abstract class  LocaleKeys {
   static const app_name = 'app_name';
   static const app_slogan = 'app_slogan';
+  static const message_not_found = 'message_not_found';
   static const manual_reports_title = 'manual_reports_title';
   static const soon = 'soon';
-  static const message_not_found = 'message_not_found';
+  static const folder_status_info = 'folder_status_info';
   static const errorsMessage_no_internet = 'errorsMessage.no_internet';
   static const errorsMessage_server_500 = 'errorsMessage.server_500';
   static const errorsMessage_check_internet_connection = 'errorsMessage.check_internet_connection';
@@ -65,6 +66,7 @@ abstract class  LocaleKeys {
   static const auth_email_or_code = 'auth.email_or_code';
   static const auth_email_or_phone = 'auth.email_or_phone';
   static const auth_login_success_message = 'auth.login_success_message';
+  static const auth_logout_success_message = 'auth.logout_success_message';
   static const auth = 'auth';
   static const notifications_notifications = 'notifications.notifications';
   static const notifications_no_notifications = 'notifications.no_notifications';

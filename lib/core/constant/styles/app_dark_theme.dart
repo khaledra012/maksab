@@ -28,7 +28,7 @@ class AppDarkTheme {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       padding: EdgeInsets.symmetric(
         horizontal: SizeConfig.hPadding,
-        vertical: 20.sp,
+        vertical: 16,
       ),
     ),
   );
@@ -49,7 +49,7 @@ class AppDarkTheme {
       ),
       padding: EdgeInsets.symmetric(
         horizontal: SizeConfig.hPadding,
-        vertical: 20.sp,
+        vertical: 16,
       ),
     ),
   );

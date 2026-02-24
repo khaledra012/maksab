@@ -1,7 +1,6 @@
 // ignore_for_file: library_prefixes
 
 import 'dart:async';
-import 'dart:developer';
 import 'package:injectable/injectable.dart';
 import 'package:maksab/core/flavors/flavors_config.dart';
 import 'package:maksab/core/usecases/usecases.dart';
@@ -14,6 +13,7 @@ import 'package:maksab/injection_container.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import 'package:dio/dio.dart';
+
 
 @LazySingleton()
 class SocketService {
@@ -36,6 +36,11 @@ class SocketService {
   static const Duration _baseReconnectionDelay = Duration(seconds: 2);
   static const Duration _heartbeatInterval = Duration(seconds: 30);
   static const Duration _connectionCheckInterval = Duration(seconds: 5);
+  static const int _reconnectionAttemptsMax = 3;
+  static const int _reconnectionDelayMs = 2000;
+  static const int _reconnectionDelayMaxMs = 5000;
+  static const int _connectionTimeoutMs = 15000;
+
   DateTime? lastSuccessfulConnection;
   bool _tokenRefreshInProgress = false;
   final Map<String, List<Function(dynamic)>> _externalListeners = {};
@@ -81,10 +86,10 @@ class SocketService {
             .disableAutoConnect()
             .enableReconnection()
             .setExtraHeaders({'Authorization': token})
-            .setReconnectionAttempts(3)
-            .setReconnectionDelay(2000)
-            .setReconnectionDelayMax(5000)
-            .setTimeout(15000)
+            .setReconnectionAttempts(_reconnectionAttemptsMax)
+            .setReconnectionDelay(_reconnectionDelayMs)
+            .setReconnectionDelayMax(_reconnectionDelayMaxMs)
+            .setTimeout(_connectionTimeoutMs)
             .build(),
       );
 
@@ -102,12 +107,13 @@ class SocketService {
   }
 
   Future<void> _cleanupSocket() async {
-    if (socket != null) {
-      try {
-        socket!.clearListeners();
-        socket!.disconnect();
-        socket!.dispose();
-      } catch (__) {}
+    try {
+      socket?.clearListeners();
+      socket?.disconnect();
+      socket?.dispose();
+    } catch (e) {
+      // ignore
+    } finally {
       socket = null;
       _isConnected = false;
     }
@@ -183,6 +189,16 @@ class SocketService {
       _startConnectionCheck();
     });
 
+    socket!.on('Auth', (data) {
+      if (data != null && data is Map) {
+        final command = data['command'];
+        final loginInfoCubit = sl<LoginInfoCubit>();
+        if (command == 'Logout' && loginInfoCubit.isEmployee) {
+          _handleAuthFailure();
+        }
+      }
+    });
+
     socket!.on('disconnect', (reason) {
       final wasConnected = _isConnected;
       _isConnected = false;
@@ -211,23 +227,18 @@ class SocketService {
     });
 
     socket!.on('Error', (data) {
-      log('❌ Error event: $data');
       _handleErrorResponse(data);
     });
 
     socket!.on('RoomError', (data) {
-      log('❌ Room error: $data');
       _handleErrorResponse(data);
     });
 
     socket!.on('MessageError', (data) {
-      log('❌ Message error: $data');
       _handleErrorResponse(data);
     });
 
-    socket!.on('pong', (_) {
-      log('💓 Heartbeat received');
-    });
+    socket!.on('pong', (_) {});
 
     // Re-register external listeners
     _externalListeners.forEach((event, handlers) {
@@ -276,10 +287,8 @@ class SocketService {
     }
 
     if (isAuthError) {
-      log('🔑 Authentication error detected');
       _handleTokenExpiration();
     } else if (dataStr.contains("network") || dataStr.contains("timeout")) {
-      log('⚠️ Network error detected');
       _handleConnectionFailure();
     }
   }
@@ -322,21 +331,25 @@ class SocketService {
         return null;
       }
 
+      final loginInfoCubit = sl<LoginInfoCubit>();
+      final isEmployee = loginInfoCubit.isEmployee;
+
+      final endpoint = isEmployee ? 'auth/refresh' : 'client/refresh';
+      final tokenKey = isEmployee ? 'UserAccessToken' : 'CustomerAccessToken';
+
       final dio = Dio();
       dio.options.connectTimeout = const Duration(seconds: 15);
       dio.options.receiveTimeout = const Duration(seconds: 15);
       final response = await dio.patch(
-        '${FlavorConfig.instance.variables['baseUrl']}client/refresh',
+        '${FlavorConfig.instance.variables['baseUrl']}$endpoint',
         data: {'Token': refreshToken},
         options: Options(validateStatus: (_) => true),
       );
       if (response.statusCode == 200 && response.data?['data'] != null) {
-        return response.data['data']['CustomerAccessToken'];
+        return response.data['data'][tokenKey];
       }
-      log('❌ Refresh failed: ${response.statusCode}');
       return null;
     } catch (e) {
-      log('❌ Token refresh error: $e');
       return null;
     }
   }
@@ -352,7 +365,6 @@ class SocketService {
     }
 
     if (_reconnectionAttempts >= _maxReconnectionAttempts) {
-      log('❌ Max reconnection attempts reached');
       _authErrorController.add(
         "Connection lost. Please check your internet connection.",
       );
@@ -366,14 +378,8 @@ class SocketService {
         _baseReconnectionDelay.inSeconds *
         (1 << _reconnectionAttempts.clamp(0, 5));
     final delay = Duration(seconds: delaySeconds);
-
-    log(
-      '⏰ Reconnecting in ${delay.inSeconds}s (attempt ${_reconnectionAttempts + 1})',
-    );
-
     _reconnectionTimer = Timer(delay, () {
       _reconnectionAttempts++;
-      log('🔄 Reconnection attempt #$_reconnectionAttempts');
       connect(forceReconnect: true);
     });
   }
@@ -382,7 +388,6 @@ class SocketService {
     _heartbeatTimer?.cancel();
     _heartbeatTimer = Timer.periodic(_heartbeatInterval, (timer) {
       if (!_isConnected || socket?.connected != true) {
-        log('💔 Heartbeat failed - connection lost');
         timer.cancel();
         _handleConnectionFailure();
         return;
@@ -390,9 +395,7 @@ class SocketService {
 
       try {
         socket!.emit('ping');
-        log('💓 Heartbeat sent');
       } catch (e) {
-        log('❌ Heartbeat error: $e');
         timer.cancel();
         _handleConnectionFailure();
       }
@@ -403,7 +406,6 @@ class SocketService {
     _connectionCheckTimer?.cancel();
     _connectionCheckTimer = Timer.periodic(_connectionCheckInterval, (timer) {
       if (socket?.connected != true && _isConnected) {
-        log('⚠️ Connection check failed - state mismatch');
         _isConnected = false;
         _connectionStateController.add(false);
         timer.cancel();
@@ -425,14 +427,12 @@ class SocketService {
 
     if (isConnected) return;
 
-    log('⚠️ Ensuring connection...');
     await connect(forceReconnect: true);
 
     // Wait for connection with timeout
     final connected = await _waitForConnection(timeout: Duration(seconds: 10));
 
     if (!connected) {
-      log('❌ Failed to ensure connection');
       throw Exception('Failed to establish socket connection');
     }
   }
@@ -444,10 +444,8 @@ class SocketService {
   }) async {
     try {
       await ensureConnection();
-      log('📤 Sending Room command: $command');
       socket!.emit("Room", {"command": command, "query": query, "body": body});
     } catch (e) {
-      log('❌ Error sending room command: $e');
       rethrow;
     }
   }
@@ -465,24 +463,20 @@ class SocketService {
         if (body != null) "body": body,
       });
     } catch (e) {
-      log('❌ Error sending message command: $e');
       rethrow;
     }
   }
 
   void disconnect() {
-    log('🔌 Disconnecting socket...');
     _stopTimers();
     _reconnectionAttempts = 0;
 
-    if (socket != null) {
-      try {
-        socket!.clearListeners();
-        socket!.disconnect();
-        socket!.dispose();
-      } catch (e) {
-        log('⚠️ Error during disconnect: $e');
-      }
+    try {
+      socket?.clearListeners();
+      socket?.disconnect();
+      socket?.dispose();
+    } catch (_) {
+    } finally {
       socket = null;
     }
 
@@ -492,7 +486,6 @@ class SocketService {
   }
 
   void dispose() {
-    log('🗑️ Disposing socket service...');
     _isDisposed = true;
     disconnect();
     _authErrorController.close();

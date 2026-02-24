@@ -29,7 +29,7 @@ class AppLightTheme {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       padding: EdgeInsets.symmetric(
         horizontal: SizeConfig.hPadding,
-        vertical: 20.sp,
+        vertical: 16,
       ),
     ),
   );
@@ -49,7 +49,7 @@ class AppLightTheme {
       ),
       padding: EdgeInsets.symmetric(
         horizontal: SizeConfig.hPadding,
-        vertical: 20.sp,
+        vertical: 16,
       ),
     ),
   );
