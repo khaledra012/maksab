@@ -5,9 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maksab/core/constant/values/colors.dart';
 import 'package:maksab/core/constant/values/text_styles.dart';
-import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/features/home/presentation/cubit/bottom_nav_cubit.dart';
 import 'package:maksab/features/home/presentation/widgets/bottom_nav_bar.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -25,7 +25,7 @@ class _MainScreenState extends State<MainScreen> {
 
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (_, __) async {
+      onPopInvokedWithResult: (_, _) async {
         DateTime now = DateTime.now();
 
         if (currentBackPressTime == null ||
