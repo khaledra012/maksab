@@ -5,6 +5,7 @@
   "manual_reports_title": "التقارير اليدوية",
   "soon": "قريبا",
   "folder_status_info": "{} مجلدات، {} ملفات",
+  "press_again_to_exit":"اضغط مرة اخرى للخروج",
   "errorsMessage": {
     "no_internet": "لا يوجد اتصال بالإنترنت",
     "server_500": "خطأ في الخادم",

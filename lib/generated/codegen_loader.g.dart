@@ -535,6 +535,7 @@ static const Map<String,dynamic> _en = {
   "manual_reports_title": "Manual Reports",
   "soon": "Coming soon",
   "message_not_found": "Message not found",
+  "press_again_to_exit": "press again to exit",
   "errorsMessage": {
     "no_internet": "No internet connection",
     "server_500": "Server error",
