@@ -85,214 +85,154 @@ import 'features/reports/data/services/analysis_service.dart' as _i577;
 import 'features/reports/presentation/cubit/reports_cubit.dart' as _i226;
 
 extension GetItInjectableX on _i174.GetIt {
-  // initializes the registration of main-scope dependencies inside of GetIt
+// initializes the registration of main-scope dependencies inside of GetIt
   Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
-    final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    final registerModule = _$RegisterModule();
+    final gh = _i526.GetItHelper(
+      this,
+      environment,
+      environmentFilter,
+    );
     final networkModule = _$NetworkModule();
+    final registerModule = _$RegisterModule();
     gh.factory<_i53.ChunkedUploadService>(() => _i53.ChunkedUploadService());
+    gh.lazySingleton<_i109.AppNavigator>(() => _i109.AppNavigator());
+    gh.lazySingleton<_i361.Dio>(() => networkModule.dio());
     await gh.lazySingletonAsync<_i251.CacheService>(
       () => registerModule.cacheService,
       preResolve: true,
     );
-    gh.lazySingleton<_i109.AppNavigator>(() => _i109.AppNavigator());
-    gh.lazySingleton<_i361.Dio>(() => networkModule.dio());
     gh.lazySingleton<_i924.BottomNavCubit>(() => _i924.BottomNavCubit());
     gh.lazySingleton<_i577.AnalysisService>(() => _i577.AnalysisService());
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.wafeqDio(),
       instanceName: 'wafeqDio',
     );
+    gh.factory<_i791.AuthLocalDataSource>(() =>
+        _i791.AuthLocalDataSourceImpl(cacheService: gh<_i251.CacheService>()));
     gh.lazySingleton<_i755.ApiBaseHelper>(
-      () => networkModule.wafeqApiBaseHelper(
-        gh<_i361.Dio>(instanceName: 'wafeqDio'),
-      ),
+      () => networkModule
+          .wafeqApiBaseHelper(gh<_i361.Dio>(instanceName: 'wafeqDio')),
       instanceName: 'wafeqApi',
     );
-    gh.lazySingleton<_i755.ApiBaseHelper>(
-      () => networkModule.apiBaseHelper(gh<_i361.Dio>()),
-    );
-    gh.factory<_i791.AuthLocalDataSource>(
-      () =>
-          _i791.AuthLocalDataSourceImpl(cacheService: gh<_i251.CacheService>()),
-    );
-    gh.lazySingleton<_i359.HomeRemoteDataSource>(
-      () => _i359.HomeRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()),
-    );
-    gh.factory<_i190.LocalRepository>(
-      () => _i190.LocalRepositoryImpl(
-        dataSource: gh<_i791.AuthLocalDataSource>(),
-      ),
-    );
-    gh.lazySingleton<_i1023.BillingRemoteDataSource>(
-      () => _i1023.BillingRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()),
-    );
-    gh.lazySingleton<_i767.AuthRemoteDataSource>(
-      () => _i767.AuthRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()),
-    );
     gh.lazySingleton<_i38.ThemeCubit>(
-      () => _i38.ThemeCubit(cacheService: gh<_i251.CacheService>()),
-    );
-    gh.lazySingleton<_i1011.DocumentRemoteDataSource>(
-      () => _i1011.DocumentRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()),
-    );
-    gh.factory<_i407.GetCachedUserUseCase>(
-      () => _i407.GetCachedUserUseCase(gh<_i190.LocalRepository>()),
-    );
-    gh.factory<_i339.GetIsOnboardingFinishedUseCase>(
-      () => _i339.GetIsOnboardingFinishedUseCase(gh<_i190.LocalRepository>()),
-    );
-    gh.factory<_i285.GetUserRefreshTokenUsecase>(
-      () => _i285.GetUserRefreshTokenUsecase(gh<_i190.LocalRepository>()),
-    );
-    gh.factory<_i8.GetUserTokenUseCase>(
-      () => _i8.GetUserTokenUseCase(gh<_i190.LocalRepository>()),
-    );
-    gh.factory<_i697.SetCachedUserUseCase>(
-      () => _i697.SetCachedUserUseCase(gh<_i190.LocalRepository>()),
-    );
-    gh.factory<_i975.SetIsOnboardingFinishedUseCase>(
-      () => _i975.SetIsOnboardingFinishedUseCase(gh<_i190.LocalRepository>()),
-    );
-    gh.factory<_i337.SetUserRefreshTokenUsecase>(
-      () => _i337.SetUserRefreshTokenUsecase(gh<_i190.LocalRepository>()),
-    );
-    gh.factory<_i921.SetUserTokenUseCase>(
-      () => _i921.SetUserTokenUseCase(gh<_i190.LocalRepository>()),
-    );
-    gh.singleton<_i603.LoginInfoCubit>(
-      () => _i603.LoginInfoCubit(
-        gh<_i339.GetIsOnboardingFinishedUseCase>(),
-        gh<_i975.SetIsOnboardingFinishedUseCase>(),
-        gh<_i8.GetUserTokenUseCase>(),
-        gh<_i407.GetCachedUserUseCase>(),
-        gh<_i921.SetUserTokenUseCase>(),
-        gh<_i697.SetCachedUserUseCase>(),
-      ),
-    );
-    gh.lazySingleton<_i563.SocketService>(
-      () => _i563.SocketService(gh<_i8.GetUserTokenUseCase>()),
-    );
-    gh.lazySingleton<_i785.ReportsRemoteDatasource>(
-      () => _i785.ReportsRemoteDatasourceImpl(
-        gh<_i755.ApiBaseHelper>(),
-        wafeqApi: gh<_i755.ApiBaseHelper>(instanceName: 'wafeqApi'),
-      ),
-    );
+        () => _i38.ThemeCubit(cacheService: gh<_i251.CacheService>()));
+    gh.lazySingleton<_i755.ApiBaseHelper>(
+        () => networkModule.apiBaseHelper(gh<_i361.Dio>()));
+    gh.lazySingleton<_i767.AuthRemoteDataSource>(
+        () => _i767.AuthRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()));
     gh.lazySingleton<_i426.AuthRepository>(
-      () => _i426.AuthRepoImpl(gh<_i767.AuthRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i666.DocumentRepository>(
-      () => _i666.DocumentRepositoryImpl(
-        documentRemoteDataSource: gh<_i1011.DocumentRemoteDataSource>(),
-      ),
-    );
-    gh.lazySingleton<_i794.ChatCubit>(
-      () => _i794.ChatCubit(
-        socketService: gh<_i563.SocketService>(),
-        documentRepository: gh<_i666.DocumentRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i253.HomeRepository>(
-      () => _i253.HomeRepositoryImpl(gh<_i359.HomeRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i627.ReportsRepository>(
-      () => _i627.ReportsRepositoryImpl(
-        remoteDataSource: gh<_i785.ReportsRemoteDatasource>(),
-      ),
-    );
-    gh.factory<_i551.DocumentCubit>(
-      () => _i551.DocumentCubit(
-        repository: gh<_i666.DocumentRepository>(),
-        uploadService: gh<_i53.ChunkedUploadService>(),
-      ),
-    );
-    gh.factory<_i978.ChangePasswordCubit>(
-      () =>
-          _i978.ChangePasswordCubit(authRepository: gh<_i426.AuthRepository>()),
-    );
-    gh.factory<_i976.LogoutCubit>(
-      () => _i976.LogoutCubit(authRepository: gh<_i426.AuthRepository>()),
-    );
-    gh.factory<_i915.LoginCubit>(
-      () => _i915.LoginCubit(
-        authRepository: gh<_i426.AuthRepository>(),
-        setUserTokenUseCase: gh<_i921.SetUserTokenUseCase>(),
-        setCachedUserUseCase: gh<_i697.SetCachedUserUseCase>(),
-        setUserRefreshTokenUsecase: gh<_i337.SetUserRefreshTokenUsecase>(),
-        getUserRefreshTokenUsecase: gh<_i285.GetUserRefreshTokenUsecase>(),
-      ),
-    );
-    gh.lazySingleton<_i1002.ChatMembersRemoteDataSource>(
-      () => _i1002.ChatMembersRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()),
-    );
-    gh.factory<_i403.HomeCubit>(
-      () => _i403.HomeCubit(gh<_i253.HomeRepository>()),
-    );
-    gh.lazySingleton<_i648.BillingRepository>(
-      () => _i648.BillingRepositoryImpl(gh<_i1023.BillingRemoteDataSource>()),
-    );
+        () => _i426.AuthRepoImpl(gh<_i767.AuthRemoteDataSource>()));
+    gh.factory<_i190.LocalRepository>(() =>
+        _i190.LocalRepositoryImpl(dataSource: gh<_i791.AuthLocalDataSource>()));
     gh.lazySingleton<_i845.IncludedServiceDataSource>(
-      () => _i845.IncludedServiceDataSourceImpl(gh<_i755.ApiBaseHelper>()),
-    );
-    gh.factory<_i566.ReadFileCubit>(
-      () => _i566.ReadFileCubit(
-        billingRepository: gh<_i648.BillingRepository>(),
-        documentRepository: gh<_i666.DocumentRepository>(),
-      ),
-    );
-    gh.factory<_i226.ReportsCubit>(
-      () => _i226.ReportsCubit(
-        reportsRepository: gh<_i627.ReportsRepository>(),
-        analysisService: gh<_i577.AnalysisService>(),
-        loginInfoCubit: gh<_i603.LoginInfoCubit>(),
-      ),
-    );
-    gh.factory<_i892.BillingHistoryCubit>(
-      () => _i892.BillingHistoryCubit(
-        billingRepository: gh<_i648.BillingRepository>(),
-      ),
-    );
-    gh.factory<_i362.GetFilesCubit>(
-      () =>
-          _i362.GetFilesCubit(billingRepository: gh<_i648.BillingRepository>()),
-    );
-    gh.lazySingleton<_i793.IncludedServiceRepository>(
-      () => _i793.IncludedServiceRepositoryImpl(
-        gh<_i845.IncludedServiceDataSource>(),
-      ),
-    );
+        () => _i845.IncludedServiceDataSourceImpl(gh<_i755.ApiBaseHelper>()));
+    gh.lazySingleton<_i1011.DocumentRemoteDataSource>(
+        () => _i1011.DocumentRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()));
+    gh.lazySingleton<_i666.DocumentRepository>(() =>
+        _i666.DocumentRepositoryImpl(
+            documentRemoteDataSource: gh<_i1011.DocumentRemoteDataSource>()));
+    gh.lazySingleton<_i1002.ChatMembersRemoteDataSource>(() =>
+        _i1002.ChatMembersRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()));
+    gh.lazySingleton<_i359.HomeRemoteDataSource>(
+        () => _i359.HomeRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()));
+    gh.lazySingleton<_i785.ReportsRemoteDatasource>(
+        () => _i785.ReportsRemoteDatasourceImpl(
+              gh<_i755.ApiBaseHelper>(),
+              wafeqApi: gh<_i755.ApiBaseHelper>(instanceName: 'wafeqApi'),
+            ));
+    gh.factory<_i551.DocumentCubit>(() => _i551.DocumentCubit(
+          repository: gh<_i666.DocumentRepository>(),
+          uploadService: gh<_i53.ChunkedUploadService>(),
+        ));
+    gh.lazySingleton<_i1023.BillingRemoteDataSource>(
+        () => _i1023.BillingRemoteDataSourceImpl(gh<_i755.ApiBaseHelper>()));
+    gh.lazySingleton<_i793.IncludedServiceRepository>(() =>
+        _i793.IncludedServiceRepositoryImpl(
+            gh<_i845.IncludedServiceDataSource>()));
+    gh.lazySingleton<_i209.ChatMembersRepository>(() =>
+        _i209.ChatMembersRepositoryImpl(
+            gh<_i1002.ChatMembersRemoteDataSource>()));
+    gh.factory<_i337.SetUserRefreshTokenUsecase>(
+        () => _i337.SetUserRefreshTokenUsecase(gh<_i190.LocalRepository>()));
+    gh.factory<_i975.SetIsOnboardingFinishedUseCase>(() =>
+        _i975.SetIsOnboardingFinishedUseCase(gh<_i190.LocalRepository>()));
+    gh.factory<_i697.SetCachedUserUseCase>(
+        () => _i697.SetCachedUserUseCase(gh<_i190.LocalRepository>()));
+    gh.factory<_i921.SetUserTokenUseCase>(
+        () => _i921.SetUserTokenUseCase(gh<_i190.LocalRepository>()));
+    gh.factory<_i8.GetUserTokenUseCase>(
+        () => _i8.GetUserTokenUseCase(gh<_i190.LocalRepository>()));
+    gh.factory<_i339.GetIsOnboardingFinishedUseCase>(() =>
+        _i339.GetIsOnboardingFinishedUseCase(gh<_i190.LocalRepository>()));
+    gh.factory<_i407.GetCachedUserUseCase>(
+        () => _i407.GetCachedUserUseCase(gh<_i190.LocalRepository>()));
+    gh.factory<_i285.GetUserRefreshTokenUsecase>(
+        () => _i285.GetUserRefreshTokenUsecase(gh<_i190.LocalRepository>()));
+    gh.singleton<_i603.LoginInfoCubit>(() => _i603.LoginInfoCubit(
+          gh<_i339.GetIsOnboardingFinishedUseCase>(),
+          gh<_i975.SetIsOnboardingFinishedUseCase>(),
+          gh<_i8.GetUserTokenUseCase>(),
+          gh<_i407.GetCachedUserUseCase>(),
+          gh<_i921.SetUserTokenUseCase>(),
+          gh<_i697.SetCachedUserUseCase>(),
+        ));
+    gh.factory<_i976.LogoutCubit>(
+        () => _i976.LogoutCubit(authRepository: gh<_i426.AuthRepository>()));
+    gh.factory<_i978.ChangePasswordCubit>(() =>
+        _i978.ChangePasswordCubit(authRepository: gh<_i426.AuthRepository>()));
+    gh.lazySingleton<_i253.HomeRepository>(
+        () => _i253.HomeRepositoryImpl(gh<_i359.HomeRemoteDataSource>()));
+    gh.factory<_i48.RenewalRequestCubit>(() =>
+        _i48.RenewalRequestCubit(homeRepository: gh<_i253.HomeRepository>()));
     gh.factory<_i259.HomeCubit>(
-      () => _i259.HomeCubit(homeRepository: gh<_i253.HomeRepository>()),
-    );
-    gh.factory<_i48.RenewalRequestCubit>(
-      () =>
-          _i48.RenewalRequestCubit(homeRepository: gh<_i253.HomeRepository>()),
-    );
-    gh.lazySingleton<_i209.ChatMembersRepository>(
-      () => _i209.ChatMembersRepositoryImpl(
-        gh<_i1002.ChatMembersRemoteDataSource>(),
-      ),
-    );
-    gh.factory<_i872.GetCustomersUseCase>(
-      () => _i872.GetCustomersUseCase(gh<_i209.ChatMembersRepository>()),
-    );
+        () => _i259.HomeCubit(homeRepository: gh<_i253.HomeRepository>()));
+    gh.factory<_i915.LoginCubit>(() => _i915.LoginCubit(
+          authRepository: gh<_i426.AuthRepository>(),
+          setUserTokenUseCase: gh<_i921.SetUserTokenUseCase>(),
+          setCachedUserUseCase: gh<_i697.SetCachedUserUseCase>(),
+          setUserRefreshTokenUsecase: gh<_i337.SetUserRefreshTokenUsecase>(),
+          getUserRefreshTokenUsecase: gh<_i285.GetUserRefreshTokenUsecase>(),
+        ));
     gh.factory<_i932.GetEmployeesUseCase>(
-      () => _i932.GetEmployeesUseCase(gh<_i209.ChatMembersRepository>()),
-    );
-    gh.factory<_i94.ContractsCubit>(
-      () => _i94.ContractsCubit(
-        repository: gh<_i793.IncludedServiceRepository>(),
-        loginInfoCubit: gh<_i603.LoginInfoCubit>(),
-      ),
-    );
+        () => _i932.GetEmployeesUseCase(gh<_i209.ChatMembersRepository>()));
+    gh.factory<_i872.GetCustomersUseCase>(
+        () => _i872.GetCustomersUseCase(gh<_i209.ChatMembersRepository>()));
+    gh.lazySingleton<_i648.BillingRepository>(() =>
+        _i648.BillingRepositoryImpl(gh<_i1023.BillingRemoteDataSource>()));
+    gh.factory<_i94.ContractsCubit>(() => _i94.ContractsCubit(
+          repository: gh<_i793.IncludedServiceRepository>(),
+          loginInfoCubit: gh<_i603.LoginInfoCubit>(),
+        ));
+    gh.lazySingleton<_i627.ReportsRepository>(() => _i627.ReportsRepositoryImpl(
+        remoteDataSource: gh<_i785.ReportsRemoteDatasource>()));
+    gh.factory<_i403.HomeCubit>(
+        () => _i403.HomeCubit(gh<_i253.HomeRepository>()));
+    gh.lazySingleton<_i563.SocketService>(
+        () => _i563.SocketService(gh<_i8.GetUserTokenUseCase>()));
+    gh.factory<_i566.ReadFileCubit>(() => _i566.ReadFileCubit(
+          billingRepository: gh<_i648.BillingRepository>(),
+          documentRepository: gh<_i666.DocumentRepository>(),
+        ));
+    gh.factory<_i226.ReportsCubit>(() => _i226.ReportsCubit(
+          reportsRepository: gh<_i627.ReportsRepository>(),
+          analysisService: gh<_i577.AnalysisService>(),
+          loginInfoCubit: gh<_i603.LoginInfoCubit>(),
+        ));
+    gh.factory<_i362.GetFilesCubit>(() =>
+        _i362.GetFilesCubit(billingRepository: gh<_i648.BillingRepository>()));
+    gh.factory<_i892.BillingHistoryCubit>(() => _i892.BillingHistoryCubit(
+        billingRepository: gh<_i648.BillingRepository>()));
+    gh.lazySingleton<_i794.ChatCubit>(() => _i794.ChatCubit(
+          socketService: gh<_i563.SocketService>(),
+          documentRepository: gh<_i666.DocumentRepository>(),
+        ));
     return this;
   }
 }
 
-class _$RegisterModule extends _i251.RegisterModule {}
-
 class _$NetworkModule extends _i1063.NetworkModule {}
+
+class _$RegisterModule extends _i251.RegisterModule {}

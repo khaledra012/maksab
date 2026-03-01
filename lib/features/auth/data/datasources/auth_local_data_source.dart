@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 
 import 'package:injectable/injectable.dart';
 import 'package:maksab/core/service/cache_service.dart';
@@ -28,7 +27,6 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
 
   @override
   Future<void> clearCache() async {
-    log("clearing cache");
     await cacheService.clearAll();
   }
 
@@ -37,23 +35,23 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
     bool finished =
         await cacheService.getValue<bool>(AppKeys.isFinishedOnboarding) ??
         false;
-    log("getFinishedOnBoarding: $finished");
     return finished;
   }
 
   @override
   Future<void> setFinishedOnBoarding(bool finished) async {
-    log("setFinishedOnBoarding: $finished");
     await cacheService.setValue(AppKeys.isFinishedOnboarding, finished);
   }
 
   @override
   Future<User?> getCachedUser() async {
-    final raw = await cacheService.getValue<String>(AppKeys.cachedUser);
+    final raw = await cacheService.getValue<String>(
+      AppKeys.cachedUser,
+      secure: true,
+    );
     if (raw == null || raw.isEmpty) return null;
     try {
       final Map<String, dynamic> map = jsonDecode(raw) as Map<String, dynamic>;
-      log("getCachedUser $map");
       return User.fromJson(map);
     } catch (_) {
       return null;
@@ -66,23 +64,24 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
       AppKeys.accessToken,
       secure: true,
     );
-    log("getUserAccessToken $token");
     return token;
   }
 
   @override
   Future<void> setCachedUser(User? user) async {
-    log("setCachedUser ${user?.toRawJson()}");
     if (user == null) {
-      await cacheService.remove(AppKeys.cachedUser);
+      await cacheService.remove(AppKeys.cachedUser, secure: true);
       return;
     }
-    await cacheService.setValue<String>(AppKeys.cachedUser, user.toRawJson());
+    await cacheService.setValue<String>(
+      AppKeys.cachedUser,
+      user.toRawJson(),
+      secure: true,
+    );
   }
 
   @override
   Future<void> setUserAccessToken(String? token) async {
-    log("setUserAccessToken $token");
     await cacheService.setValue(AppKeys.accessToken, token, secure: true);
   }
 
@@ -92,13 +91,11 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
       AppKeys.refreshToken,
       secure: true,
     );
-    log("getUserRefreshToken $token");
     return token;
   }
 
   @override
   Future<void> setUserRefreshToken(String? refreshToken) async {
-    log("setUserRefreshToken $refreshToken");
     await cacheService.setValue(
       AppKeys.refreshToken,
       refreshToken,

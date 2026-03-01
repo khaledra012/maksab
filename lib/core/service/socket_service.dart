@@ -14,6 +14,7 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import 'package:dio/dio.dart';
 
+
 @LazySingleton()
 class SocketService {
   final GetUserTokenUseCase getUserTokenUseCase;
@@ -35,6 +36,11 @@ class SocketService {
   static const Duration _baseReconnectionDelay = Duration(seconds: 2);
   static const Duration _heartbeatInterval = Duration(seconds: 30);
   static const Duration _connectionCheckInterval = Duration(seconds: 5);
+  static const int _reconnectionAttemptsMax = 3;
+  static const int _reconnectionDelayMs = 2000;
+  static const int _reconnectionDelayMaxMs = 5000;
+  static const int _connectionTimeoutMs = 15000;
+
   DateTime? lastSuccessfulConnection;
   bool _tokenRefreshInProgress = false;
   final Map<String, List<Function(dynamic)>> _externalListeners = {};
@@ -80,10 +86,10 @@ class SocketService {
             .disableAutoConnect()
             .enableReconnection()
             .setExtraHeaders({'Authorization': token})
-            .setReconnectionAttempts(3)
-            .setReconnectionDelay(2000)
-            .setReconnectionDelayMax(5000)
-            .setTimeout(15000)
+            .setReconnectionAttempts(_reconnectionAttemptsMax)
+            .setReconnectionDelay(_reconnectionDelayMs)
+            .setReconnectionDelayMax(_reconnectionDelayMaxMs)
+            .setTimeout(_connectionTimeoutMs)
             .build(),
       );
 
@@ -101,12 +107,13 @@ class SocketService {
   }
 
   Future<void> _cleanupSocket() async {
-    if (socket != null) {
-      try {
-        socket!.clearListeners();
-        socket!.disconnect();
-        socket!.dispose();
-      } catch (__) {}
+    try {
+      socket?.clearListeners();
+      socket?.disconnect();
+      socket?.dispose();
+    } catch (e) {
+      // ignore
+    } finally {
       socket = null;
       _isConnected = false;
     }
@@ -464,12 +471,12 @@ class SocketService {
     _stopTimers();
     _reconnectionAttempts = 0;
 
-    if (socket != null) {
-      try {
-        socket!.clearListeners();
-        socket!.disconnect();
-        socket!.dispose();
-      } catch (_) {}
+    try {
+      socket?.clearListeners();
+      socket?.disconnect();
+      socket?.dispose();
+    } catch (_) {
+    } finally {
       socket = null;
     }
 

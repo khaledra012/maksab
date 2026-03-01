@@ -5,6 +5,7 @@
   "manual_reports_title": "التقارير اليدوية",
   "soon": "قريبا",
   "folder_status_info": "{} مجلدات، {} ملفات",
+  "press_again_to_exit":"اضغط مرة اخرى للخروج",
   "errorsMessage": {
     "no_internet": "لا يوجد اتصال بالإنترنت",
     "server_500": "خطأ في الخادم",
@@ -65,7 +66,9 @@
     "employee": "أنا موظف",
     "email_or_code": "البريد الإلكتروني أو الرمز",
     "email_or_phone": "البريد الإلكتروني أو الهاتف",
-    "login_success_message": "تم تسجيل الدخول بنجاح"
+    "login_success_message": "تم تسجيل الدخول بنجاح",
+    "logout_success_message": "تم تسجيل الخروج بنجاح"
+
   },
   "notifications": {
     "notifications": "الإشعارات",

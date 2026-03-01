@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
@@ -6,6 +7,7 @@ import 'package:maksab/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/chat/presentation/cubit/chat_cubit.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/injection_container.dart';
 
 part 'logout_state.dart';
@@ -24,9 +26,8 @@ class LogoutCubit extends Cubit<LogoutState> {
       },
       (r) async {
         sl<LoginInfoCubit>().clearCachedData();
-        // Clear chat state and disconnect socket
         sl<ChatCubit>().clearAllState();
-        showSucessToast("تم تسجيل الخروج بنجاح");
+        showSucessToast(LocaleKeys.auth_logout_success_message.tr());
         appNavigator.popUtill(screen: LoginScreen());
       },
     );

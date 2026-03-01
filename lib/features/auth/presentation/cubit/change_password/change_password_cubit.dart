@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:maksab/core/error/failures.dart';
 import 'package:maksab/core/widgets/toast.dart';
-import 'package:maksab/features/auth/data/models/cahnge_password_response.dart';
+import 'package:maksab/features/auth/data/models/change_password_response.dart';
 import 'package:maksab/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:maksab/features/auth/domain/params/change_password_params.dart';
 import 'package:maksab/injection_container.dart';

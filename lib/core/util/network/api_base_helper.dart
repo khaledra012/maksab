@@ -33,6 +33,9 @@ List<Duration> generateExponentialDelays() {
   return delays;
 }
 
+/// Helper class for making API requests using Dio.
+/// Handles common features like token refresh, smart retries,
+/// and centralized error handling for DioException.
 class ApiBaseHelper {
   final Dio dio;
   ApiBaseHelper({required this.dio}) {
@@ -41,10 +44,11 @@ class ApiBaseHelper {
       TokenInterceptor(),
       InterceptorsWrapper(
         onRequest: (options, handler) {
+          final context = appNavigator.navigatorKey.currentContext;
           final lang =
-              EasyLocalization.of(
-                appNavigator.navigatorKey.currentContext!,
-              )!.locale.languageCode;
+              context != null
+                  ? EasyLocalization.of(context)?.locale.languageCode ?? 'ar'
+                  : 'ar';
           options.headers['Local'] = lang;
           return handler.next(options);
         },
@@ -75,6 +79,9 @@ class ApiBaseHelper {
   }
 
   // -------------------- GET --------------------
+  /// Sends a GET request to the specified [url].
+  ///
+  /// Optionally accepts [queryParameters].
   Future<Response> get({
     required String url,
     Map<String, dynamic>? queryParameters,
@@ -255,9 +262,15 @@ String handleException(Exception error) {
               LocaleKeys.errorsMessage_there_was_an_error_responding.tr();
         }
         return LocaleKeys.errorsMessage_there_was_an_error_responding.tr();
-      case DioExceptionType.cancel:
-        return LocaleKeys.errorsMessage_the_order_has_been_cancelled.tr();
+      case DioExceptionType.connectionError:
+        return LocaleKeys.errorsMessage_no_internet.tr();
+      case DioExceptionType.badCertificate:
+        return LocaleKeys.errorsMessage_something_went_wrong.tr();
       case DioExceptionType.unknown:
+        if (dioError.error is SocketException) {
+          return LocaleKeys.errorsMessage_no_internet.tr();
+        }
+        return LocaleKeys.errorsMessage_something_went_wrong.tr();
       default:
         return LocaleKeys.errorsMessage_something_went_wrong.tr();
     }
