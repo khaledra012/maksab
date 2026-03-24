@@ -33,15 +33,33 @@ class BillingResponse {
 }
 
 class BillingData {
-  BillingData({required this.historyId, required this.historyDate});
+  BillingData({
+    required this.historyId,
+    required this.historyDate,
+    required this.historyEndDate,
+    required this.historyAmount,
+    required this.historyName,
+    required this.historyPacks,
+  });
 
   final num historyId;
   final DateTime historyDate;
+  final DateTime? historyEndDate;
+  final num historyAmount;
+  final String historyName;
+  // TODO: change this to the correct type
+  final List<dynamic> historyPacks;
 
   factory BillingData.fromJson(Map<String, dynamic> json) {
     return BillingData(
       historyId: json["HistoryId"],
       historyDate: DateTime.parse(json["HistoryDate"]),
+      historyEndDate: json["HistoryEndDate"] == null
+          ? null
+          : DateTime.parse(json["HistoryEndDate"]),
+      historyAmount: json["HistoryAmount"],
+      historyName: json["HistoryName"],
+      historyPacks: json["HistoryPacks"],
     );
   }
 }

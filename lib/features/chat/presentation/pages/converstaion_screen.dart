@@ -36,7 +36,7 @@ class ConversationScreen extends StatefulWidget {
   State<ConversationScreen> createState() => _ConversationScreenState();
 }
 
-class _ConversationScreenState extends State<ConversationScreen> {
+class _ConversationScreenState extends State<ConversationScreen> with WidgetsBindingObserver {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final List<String> _selectedFiles = [];
@@ -71,6 +71,18 @@ class _ConversationScreenState extends State<ConversationScreen> {
         });
       }
     });
+
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      context.read<ChatCubit>().loadRoomMessages(
+        roomId: widget.roomId,
+        refresh: true,
+      );
+    }
   }
 
   Timer? _typingTimer;
@@ -98,6 +110,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     _messageController.dispose();
     _scrollController.dispose();
     _focusNode.dispose();
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
@@ -154,7 +167,6 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   void _scrollToMessage(int messageId) {
     final state = context.read<ChatCubit>().state;
-
     if (state is ChatMessagesLoaded) {
       final index = state.messages.indexWhere((m) => m.messageId == messageId);
       if (index != -1) {
@@ -179,6 +191,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     MessageResult message,
   ) {
     final isPinned = message.isPinned ?? false;
+    final isDeleted = message.isDeleted == true;
     final currentUser = context.read<LoginInfoCubit>().user;
     final isMyMessage =
         (currentUser != null &&
@@ -195,44 +208,47 @@ class _ConversationScreenState extends State<ConversationScreen> {
         position.dy + 1,
       ),
       items: [
-        PopupMenuItem(
-          child: Row(
-            children: [
-              const Icon(Icons.reply, size: 18),
-              const SizedBox(width: 8),
-              Text(LocaleKeys.reply.tr()),
-            ],
+        if (!isDeleted)
+          PopupMenuItem(
+            child: Row(
+              children: [
+                const Icon(Icons.reply, size: 18),
+                const SizedBox(width: 8),
+                Text(LocaleKeys.reply.tr()),
+              ],
+            ),
+            onTap: () => _setReplyTo(message),
           ),
-          onTap: () => _setReplyTo(message),
-        ),
-        PopupMenuItem(
-          child: Row(
-            children: [
-              Icon(
-                isPinned ? Icons.push_pin_outlined : Icons.push_pin,
-                size: 18,
-              ),
-              const SizedBox(width: 8),
-              Text(isPinned ? LocaleKeys.unpin.tr() : LocaleKeys.pin.tr()),
-            ],
+        if (!isDeleted)
+          PopupMenuItem(
+            child: Row(
+              children: [
+                Icon(
+                  isPinned ? Icons.push_pin_outlined : Icons.push_pin,
+                  size: 18,
+                ),
+                const SizedBox(width: 8),
+                Text(isPinned ? LocaleKeys.unpin.tr() : LocaleKeys.pin.tr()),
+              ],
+            ),
+            onTap: () {
+              context.read<ChatCubit>().togglePinMessage(
+                messageId: message.messageId.toInt(),
+                roomId: widget.roomId,
+              );
+            },
           ),
-          onTap: () {
-            context.read<ChatCubit>().togglePinMessage(
-              messageId: message.messageId.toInt(),
-              roomId: widget.roomId,
-            );
-          },
-        ),
-        PopupMenuItem(
-          child: Row(
-            children: [
-              const Icon(Icons.copy, size: 18),
-              const SizedBox(width: 8),
-              Text(LocaleKeys.copy.tr()),
-            ],
+        if (!isDeleted)
+          PopupMenuItem(
+            child: Row(
+              children: [
+                const Icon(Icons.copy, size: 18),
+                const SizedBox(width: 8),
+                Text(LocaleKeys.copy.tr()),
+              ],
+            ),
+            onTap: () => _copyMessage(message.messageContent),
           ),
-          onTap: () => _copyMessage(message.messageContent),
-        ),
         if (isMyMessage)
           PopupMenuItem(
             child: Row(
@@ -276,7 +292,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
   void _scrollToBottom({bool animate = false}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
-        final position = _scrollController.position.maxScrollExtent;
+        final position = 0.0;
         if (animate) {
           _scrollController.animateTo(
             position,
@@ -487,10 +503,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
               children: [
                 Expanded(
                   child: BlocConsumer<ChatCubit, ChatState>(
+                    buildWhen:
+                        (previous, current) =>
+                            current is ChatMessagesLoading ||
+                            current is ChatMessagesLoaded ||
+                            current is ChatError,
                     listener: (context, state) {
                       if (state is ChatMessagesLoaded &&
                           state.roomId == widget.roomId) {
-                        _scrollToBottom(animate: true);
+                        // In a reversed list, the newest messages are at index 0 (bottom).
+                        // We don't always need to scroll, but marking as read is important.
                         _markAsRead();
                       }
                     },
@@ -528,6 +550,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                         }
                         return ListView.builder(
                           controller: _scrollController,
+                          reverse: true,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 12,
@@ -542,15 +565,17 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                 (currentUser != null &&
                                     senderName == currentUser.name);
                             final messageDate = message.messageCreatedAt;
-                            final previousMessage =
-                                index > 0 ? state.messages[index - 1] : null;
+                            final nextMessage =
+                                index + 1 < state.messages.length
+                                    ? state.messages[index + 1]
+                                    : null;
 
                             bool showDateDivider = false;
-                            if (index == 0) {
+                            if (index == state.messages.length - 1) {
                               showDateDivider = true;
-                            } else if (previousMessage != null) {
+                            } else if (nextMessage != null) {
                               showDateDivider = _shouldShowDateDivider(
-                                previousMessage.messageCreatedAt,
+                                nextMessage.messageCreatedAt,
                                 messageDate ?? DateTime.now(),
                               );
                             }
@@ -731,9 +756,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
                           itemCount: state.pinnedMessages.length,
                           itemBuilder: (context, index) {
                             final message = state.pinnedMessages[index];
+                            final isDeleted = message.isDeleted == true;
                             final content =
-                                (message.messageContent == null ||
-                                        message.messageContent!.isEmpty)
+                                isDeleted
+                                    ? LocaleKeys.message_deleted.tr()
+                                    : (message.messageContent == null ||
+                                            message.messageContent!.isEmpty)
                                     ? LocaleKeys.attachment.tr()
                                     : message.messageContent!;
                             return Container(
@@ -828,11 +856,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final today = DateTime(now.year, now.month, now.day);
     final messageDay = DateTime(date.year, date.month, date.day);
     if (messageDay == today) {
-      return 'TODAY';
+      return LocaleKeys.today.tr().toUpperCase();
     } else if (messageDay == today.subtract(const Duration(days: 1))) {
-      return 'YESTERDAY';
+      return LocaleKeys.yesterday.tr().toUpperCase();
     } else {
-      return DateFormat('EEEE, MMM d').format(date).toUpperCase();
+      return DateFormat('EEEE, MMM d', context.locale.toString())
+          .format(date)
+          .toUpperCase();
     }
   }
 }

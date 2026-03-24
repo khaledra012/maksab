@@ -11,6 +11,7 @@ import 'package:maksab/core/error/failures.dart';
 import 'package:maksab/core/util/network/data_source_result.dart';
 import 'package:maksab/features/billing/data/datasources/billing_remote_data_source.dart';
 import 'package:maksab/features/billing/data/models/billing_response.dart';
+import 'package:maksab/features/billing/data/models/sub_package_history_response.dart';
 import 'package:maksab/features/billing/data/models/file_response.dart';
 import 'package:maksab/features/billing/data/models/read_file_response.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -18,6 +19,9 @@ import 'package:maksab/generated/LocaleKeys.g.dart';
 
 abstract class BillingRepository {
   Future<Either<Failure, BillingResponse>> getBillingHistory(int contractId);
+  Future<Either<Failure, SubPackageHistoryResponse>> getSubPackageHistory(
+    int historyId,
+  );
   Future<Either<Failure, FilesResponse>> getClientFiles(
     ClientFileParams params,
   );
@@ -37,6 +41,15 @@ class BillingRepositoryImpl implements BillingRepository {
     return billingRemoteDataSource
         .getBillingHistory(contractId)
         .mapError((json) => BillingResponse.fromJson(json));
+  }
+
+  @override
+  Future<Either<Failure, SubPackageHistoryResponse>> getSubPackageHistory(
+    int historyId,
+  ) {
+    return billingRemoteDataSource
+        .getSubPackageHistory(historyId)
+        .mapError((json) => SubPackageHistoryResponse.fromJson(json));
   }
 
   @override
@@ -61,8 +74,7 @@ class BillingRepositoryImpl implements BillingRepository {
 
       // Create temp file
       final dir = await getTemporaryDirectory();
-      final timestamp = DateTime.now().millisecondsSinceEpoch;
-      final filePath = '${dir.path}/document_file_$timestamp';
+      final filePath = '${dir.path}/client_file_${params.id}';
       final file = File(filePath);
       final sink = file.openWrite();
 
@@ -105,14 +117,14 @@ class BillingRepositoryImpl implements BillingRepository {
           }
         }
       } else {
-        originalName = 'file_$timestamp';
+        originalName = 'file_${params.id}';
         if (extension != null) {
           originalName = '$originalName.$extension';
           if (fileType == FileType.other) {
             fileType = FileType.fromExtension(originalName);
           }
         } else if (fileType != FileType.other) {
-          originalName = 'file_$timestamp.${fileType.toServerString()}';
+          originalName = 'file_${params.id}.${fileType.toServerString()}';
         }
       }
 

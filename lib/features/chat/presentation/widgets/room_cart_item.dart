@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:maksab/features/chat/data/models/all_rooms_response.dart';
-import 'package:maksab/generated/lib/generated/LocaleKeys.g.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class RoomItemCard extends StatelessWidget {
   final Result room;
@@ -36,13 +36,15 @@ class RoomItemCard extends StatelessWidget {
         if (room.roomCustomers.isNotEmpty) {
           return room.roomCustomers.first.customerName;
         }
-        return 'Administrator';
+
+        // Fallback for missing other user (likely Admin)
+        return LocaleKeys.unknown.tr();
       }
     }
     return room.roomName;
   }
 
-  String _formatTimeAgo(DateTime? dateTime) {
+  String _formatTimeAgo(BuildContext context, DateTime? dateTime) {
     if (dateTime == null) return '';
 
     final now = DateTime.now();
@@ -53,15 +55,15 @@ class RoomItemCard extends StatelessWidget {
         if (difference.inMinutes == 0) {
           return LocaleKeys.just_now.tr();
         }
-        return LocaleKeys.m_ago.tr(args: [difference.inMinutes.toString()]);
+        return '${difference.inMinutes} ${LocaleKeys.m_ago.tr()}';
       }
-      return LocaleKeys.h_ago.tr(args: [difference.inHours.toString()]);
+      return '${difference.inHours} ${LocaleKeys.h_ago.tr()}';
     } else if (difference.inDays == 1) {
       return LocaleKeys.yesterday.tr();
     } else if (difference.inDays < 7) {
-      return LocaleKeys.d_ago.tr(args: [difference.inDays.toString()]);
+      return '${difference.inDays} ${LocaleKeys.d_ago.tr()}';
     } else {
-      return DateFormat('MMM d').format(dateTime);
+      return DateFormat('MMM d', context.locale.toString()).format(dateTime);
     }
   }
 
@@ -130,7 +132,7 @@ class RoomItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lastMessageTime = room.lastMessage?.messageCreatedAt;
-    final timeAgo = _formatTimeAgo(lastMessageTime);
+    final timeAgo = _formatTimeAgo(context, lastMessageTime);
     final lastMessageContent = _getLastMessageText();
     final members = _formatRoomMembers();
     final tagColor = _getRoomTypeColor();
@@ -405,9 +407,11 @@ class RoomItemCard extends StatelessWidget {
                                         size: 18,
                                       ),
                                       const SizedBox(width: 10),
-                                      const Text(
-                                        'Delete',
-                                        style: TextStyle(color: Colors.red),
+                                      Text(
+                                        LocaleKeys.delete.tr(),
+                                        style: const TextStyle(
+                                          color: Colors.red,
+                                        ),
                                       ),
                                     ],
                                   ),

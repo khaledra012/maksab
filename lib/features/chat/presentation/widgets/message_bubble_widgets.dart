@@ -30,9 +30,9 @@ class ReceivedMessageWidget extends StatelessWidget {
     this.onShowContextMenu,
   });
 
-  String formatTime(DateTime? dateTime) {
+  String formatTime(BuildContext context, DateTime? dateTime) {
     if (dateTime == null) return '';
-    return DateFormat('h:mm a').format(dateTime);
+    return DateFormat('h:mm a', context.locale.toString()).format(dateTime);
   }
 
   @override
@@ -147,7 +147,7 @@ class ReceivedMessageWidget extends StatelessWidget {
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: Text(
-                        messageText ?? "",
+                        LocaleKeys.message_deleted.tr(),
                         style: TextStyle(
                           fontSize: 15,
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -277,7 +277,7 @@ class ReceivedMessageWidget extends StatelessWidget {
                           ),
                         ),
                       Text(
-                        formatTime(message.messageCreatedAt),
+                        formatTime(context, message.messageCreatedAt),
                         style: TextStyle(fontSize: 11),
                       ),
                     ],
@@ -315,9 +315,9 @@ class SentMessageWidget extends StatelessWidget {
     this.onDelete,
   });
 
-  String formatTime(DateTime? dateTime) {
+  String formatTime(BuildContext context, DateTime? dateTime) {
     if (dateTime == null) return '';
-    return DateFormat('h:mm a').format(dateTime);
+    return DateFormat('h:mm a', context.locale.toString()).format(dateTime);
   }
 
   @override
@@ -374,7 +374,7 @@ class SentMessageWidget extends StatelessWidget {
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: Text(
-                        messageText ?? "",
+                        LocaleKeys.message_deleted.tr(),
                         textAlign: TextAlign.end,
                         style: const TextStyle(
                           fontSize: 15,
@@ -550,7 +550,7 @@ class SentMessageWidget extends StatelessWidget {
                           ),
                         ),
                       Text(
-                        formatTime(message.messageCreatedAt),
+                        formatTime(context, message.messageCreatedAt),
                         style: const TextStyle(fontSize: 11),
                       ),
                       const SizedBox(width: 4),
@@ -674,6 +674,7 @@ class SentMessageWidget extends StatelessWidget {
                                                                     ),
                                                                     TextSpan(
                                                                       text: formatTimeAgo(
+                                                                        context,
                                                                         seen.seenAt,
                                                                       ),
                                                                       style: TextStyle(

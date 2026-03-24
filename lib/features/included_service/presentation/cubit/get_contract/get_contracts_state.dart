@@ -9,6 +9,13 @@ class ContractsState extends Equatable {
   final int currentPage;
   final int lastPage;
   final int? previousContractsLength;
+  final String searchQuery;
+
+  // Summary stats from API (or computed client-side as fallback)
+  final int summaryContracts;
+  final int summaryMainPackages;
+  final int summaryActive;
+  final int summaryExpired;
 
   const ContractsState({
     this.allRequestStatus = RequestStatus.initial,
@@ -19,7 +26,22 @@ class ContractsState extends Equatable {
     this.currentPage = 1,
     this.lastPage = 1,
     this.previousContractsLength,
+    this.searchQuery = '',
+    this.summaryContracts = 0,
+    this.summaryMainPackages = 0,
+    this.summaryActive = 0,
+    this.summaryExpired = 0,
   });
+
+  /// Client-side filtered list based on search query
+  List<ContractResult> get filteredContracts {
+    if (searchQuery.isEmpty) return contracts;
+    final q = searchQuery.toLowerCase();
+    return contracts.where((c) {
+      return c.contractTaskName.toLowerCase().contains(q) ||
+          c.contractNumber.toString().contains(q);
+    }).toList();
+  }
 
   ContractsState copyWith({
     RequestStatus? allRequestStatus,
@@ -30,6 +52,11 @@ class ContractsState extends Equatable {
     int? currentPage,
     int? lastPage,
     int? previousContractsLength,
+    String? searchQuery,
+    int? summaryContracts,
+    int? summaryMainPackages,
+    int? summaryActive,
+    int? summaryExpired,
   }) {
     return ContractsState(
       allRequestStatus: allRequestStatus ?? this.allRequestStatus,
@@ -43,6 +70,11 @@ class ContractsState extends Equatable {
       lastPage: lastPage ?? this.lastPage,
       previousContractsLength:
           previousContractsLength ?? this.previousContractsLength,
+      searchQuery: searchQuery ?? this.searchQuery,
+      summaryContracts: summaryContracts ?? this.summaryContracts,
+      summaryMainPackages: summaryMainPackages ?? this.summaryMainPackages,
+      summaryActive: summaryActive ?? this.summaryActive,
+      summaryExpired: summaryExpired ?? this.summaryExpired,
     );
   }
 
@@ -56,5 +88,10 @@ class ContractsState extends Equatable {
     currentPage,
     lastPage,
     previousContractsLength,
+    searchQuery,
+    summaryContracts,
+    summaryMainPackages,
+    summaryActive,
+    summaryExpired,
   ];
 }
