@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:intl/intl.dart' as intl;
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:maksab/core/constant/values/colors.dart';
 import 'package:maksab/features/chat/data/models/room_messages_response.dart';
@@ -247,6 +249,12 @@ class ReceivedMessageWidget extends StatelessWidget {
                               if (messageText != null)
                                 LinkifyText(
                                   text: messageText,
+                                  textDirection:
+                                      intl.Bidi.detectRtlDirectionality(
+                                            messageText,
+                                          )
+                                          ? ui.TextDirection.rtl
+                                          : ui.TextDirection.ltr,
                                   style: TextStyle(
                                     fontSize: 15,
                                     color: messageTextColor,
@@ -516,6 +524,12 @@ class SentMessageWidget extends StatelessWidget {
                               if (messageText != null)
                                 LinkifyText(
                                   text: messageText,
+                                  textDirection:
+                                      intl.Bidi.detectRtlDirectionality(
+                                            messageText,
+                                          )
+                                          ? ui.TextDirection.rtl
+                                          : ui.TextDirection.ltr,
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w500,

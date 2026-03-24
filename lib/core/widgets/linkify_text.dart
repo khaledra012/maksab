@@ -7,6 +7,7 @@ class LinkifyText extends StatelessWidget {
   final TextStyle? style;
   final TextStyle? linkStyle;
   final TextAlign textAlign;
+  final TextDirection? textDirection;
 
   const LinkifyText({
     super.key,
@@ -14,6 +15,7 @@ class LinkifyText extends StatelessWidget {
     this.style,
     this.linkStyle,
     this.textAlign = TextAlign.start,
+    this.textDirection,
   });
 
   static const String _urlPattern =
@@ -73,6 +75,7 @@ class LinkifyText extends StatelessWidget {
   Widget build(BuildContext context) {
     return RichText(
       textAlign: textAlign,
+      textDirection: textDirection,
       text: TextSpan(
         style: style ?? DefaultTextStyle.of(context).style,
         children: _parseText(context),
