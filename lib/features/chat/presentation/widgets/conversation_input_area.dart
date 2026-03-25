@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:intl/intl.dart' as intl;
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'package:maksab/features/chat/presentation/widgets/attachment_preview_list.dart';
@@ -119,6 +121,12 @@ class _ConversationInputAreaState extends State<ConversationInputArea> {
                         minLines: 1,
                         keyboardType: TextInputType.multiline,
                         textCapitalization: TextCapitalization.sentences,
+                        textDirection:
+                            intl.Bidi.detectRtlDirectionality(
+                                  widget.messageController.text,
+                                )
+                                ? ui.TextDirection.rtl
+                                : ui.TextDirection.ltr,
                         style: TextStyle(
                           color: isDark ? Colors.white : Colors.black,
                         ),

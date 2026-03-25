@@ -32,7 +32,10 @@ class ContractSelectorWidget extends StatelessWidget {
                       ? state.contracts.first
                       : ContractResult(
                         contractId: -1,
+                        contractNumber: 0,
                         contractTaskName: 'Select Contract',
+                        totalRecords: 0,
+                        totalCompleted: 0,
                         package: null,
                         contractSubPackage: [],
                       ),

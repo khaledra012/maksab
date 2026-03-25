@@ -28,6 +28,7 @@ class AllRoomsScreen extends StatefulWidget {
 
 class _AllRoomsScreenState extends State<AllRoomsScreen> {
   final _scrollController = ScrollController();
+  final _searchController = TextEditingController();
   String _searchQuery = '';
   bool _sortAscending = false;
   RoomFilter _selectedFilter = RoomFilter.all;
@@ -158,6 +159,7 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
   @override
   void dispose() {
     _scrollController.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
@@ -201,7 +203,7 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
           listener: (context, state) {
             if (state is ChatAuthenticationError) {
               sl<BottomNavCubit>().changeIndex(0);
-            } 
+            }
             // Handle navigation after GetOrCreate room
             if (state is ChatRoomGetOrCreateSuccess) {
               // Protection against duplicate pushes
@@ -328,6 +330,7 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: TextField(
+                    controller: _searchController,
                     onTapOutside: (event) => FocusScope.of(context).unfocus(),
                     decoration: InputDecoration(
                       hintText: LocaleKeys.search_chats.tr(),
@@ -337,6 +340,7 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                               ? IconButton(
                                 icon: const Icon(Icons.clear),
                                 onPressed: () {
+                                  _searchController.clear();
                                   setState(() {
                                     _searchQuery = '';
                                   });

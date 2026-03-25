@@ -13,11 +13,15 @@ class BillingHistoryLoading extends BillingHistoryState {}
 
 class BillingHistorySuccess extends BillingHistoryState {
   final Map<int, List<BillingData>> billingMap;
+  final Map<int, List<SubPackageHistoryData>> subPackageHistoryMap;
 
-  const BillingHistorySuccess(this.billingMap);
+  const BillingHistorySuccess({
+    required this.billingMap,
+    this.subPackageHistoryMap = const {},
+  });
 
   @override
-  List<Object?> get props => [billingMap];
+  List<Object?> get props => [billingMap, subPackageHistoryMap];
 }
 
 class BillingHistoryError extends BillingHistoryState {

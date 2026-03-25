@@ -67,7 +67,6 @@
     "email_or_phone": "Email or Phone",
     "login_success_message": "Login successfully",
     "logout_success_message": "Logout successfully"
-
   },
   "notifications": {
     "notifications": "Notifications",
@@ -157,6 +156,20 @@
   "pending": "Pending",
   "services": "Services",
   "no_services": "No services available",
+  "records": "Records",
+  "statistics": "Statistics",
+  "contracts": "Contracts",
+  "main_packages": "Main Packages",
+  "active": "Active",
+  "expired": "Expired",
+  "includes_main_package": "Includes Main Package",
+  "sub_packages": "Sub Packages",
+  "end_date": "End Date",
+  "end_date_not_specified": "End date not yet specified",
+  "search_by_contract": "Search by contract name or number...",
+  "no_records": "No records available",
+  "the_main_package_of_the_contract": "The main package of the contract",
+  "included_services": "الخدمات المشمولة",
   "retry": "Retry",
   "upload_success": "Upload success",
   "uploading": "Uploading...",

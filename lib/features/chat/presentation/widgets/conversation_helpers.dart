@@ -258,22 +258,22 @@ class DateDivider extends StatelessWidget {
   }
 }
 
-String formatTimeAgo(DateTime? date) {
+String formatTimeAgo(BuildContext context, DateTime? date) {
   if (date == null) return '';
   final now = DateTime.now();
   final difference = now.difference(date);
 
   if (difference.inDays > 365) {
-    return '${(difference.inDays / 365).floor()} years ago';
+    return '${(difference.inDays / 365).floor()} ${LocaleKeys.durationUnits_year.tr()}';
   } else if (difference.inDays > 30) {
-    return '${(difference.inDays / 30).floor()} months ago';
+    return '${(difference.inDays / 30).floor()} ${LocaleKeys.durationUnits_month.tr()}';
   } else if (difference.inDays > 0) {
-    return '${difference.inDays} days ago';
+    return '${difference.inDays}${LocaleKeys.d_ago.tr()}';
   } else if (difference.inHours > 0) {
-    return '${difference.inHours} hours ago';
+    return '${difference.inHours}${LocaleKeys.h_ago.tr()}';
   } else if (difference.inMinutes > 0) {
-    return '${difference.inMinutes} minutes ago';
+    return '${difference.inMinutes}${LocaleKeys.m_ago.tr()}';
   } else {
-    return 'Just now';
+    return LocaleKeys.just_now.tr();
   }
 }

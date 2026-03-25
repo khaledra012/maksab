@@ -5,6 +5,7 @@ import 'package:maksab/features/billing/data/repositories/billing_repository.dar
 
 abstract class BillingRemoteDataSource {
   DatasourceResult getBillingHistory(int contractId);
+  DatasourceResult getSubPackageHistory(int historyId);
   DatasourceResult getClientFiles(ClientFileParams params);
   DatasourceResult readClientFile(ReadClientFileParams params);
 }
@@ -18,6 +19,11 @@ class BillingRemoteDataSourceImpl implements BillingRemoteDataSource {
   @override
   DatasourceResult getBillingHistory(int contractId) async {
     return await apiBaseHelper.get(url: 'client/history/$contractId');
+  }
+
+  @override
+  DatasourceResult getSubPackageHistory(int historyId) async {
+    return await apiBaseHelper.get(url: 'client/service/$historyId');
   }
 
   @override
