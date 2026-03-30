@@ -306,7 +306,9 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            _sortAscending ? 'Oldest' : 'Newest',
+                            _sortAscending
+                                ? LocaleKeys.oldest.tr()
+                                : LocaleKeys.newest.tr(),
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
