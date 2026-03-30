@@ -17,7 +17,7 @@ class DeleteFolderDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(LocaleKeys.delete_folder.tr(), style: TextStyles.bold18),
       content: Text(
-        '${LocaleKeys.are_you_sure_you_want_to_delete}"${folder.folderName}"?',
+        '${LocaleKeys.are_you_sure_you_want_to_delete.tr()}"${folder.folderName}"?',
         style: TextStyles.regular16,
       ),
       actions: [
