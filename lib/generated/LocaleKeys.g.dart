@@ -190,6 +190,9 @@ abstract class  LocaleKeys {
   static const file_name = 'file_name';
   static const delete_file = 'delete_file';
   static const delete = 'delete';
+  static const view = 'view';
+  static const newest = 'newest';
+  static const oldest = 'oldest';
   static const no_billing_history = 'no_billing_history';
   static const contract_number = 'contract_number';
   static const number_of_months = 'number_of_months';

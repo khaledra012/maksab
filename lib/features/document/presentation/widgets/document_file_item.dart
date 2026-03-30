@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:maksab/core/constant/values/text_styles.dart';
 import 'package:maksab/features/document/data/models/all_folders_response.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 
 class DocumentFileItem extends StatelessWidget {
   final FileData file;
@@ -192,7 +194,7 @@ class DocumentFileItem extends StatelessWidget {
                             ),
                             SizedBox(width: 8.w),
                             Text(
-                              'View',
+                              LocaleKeys.view.tr(),
                               style: TextStyles.regular14.copyWith(
                                 color: colorScheme.onSurface,
                               ),
@@ -212,7 +214,7 @@ class DocumentFileItem extends StatelessWidget {
                             ),
                             SizedBox(width: 8.w),
                             Text(
-                              'Rename',
+                              LocaleKeys.rename.tr(),
                               style: TextStyles.regular14.copyWith(
                                 color: colorScheme.onSurface,
                               ),
@@ -232,7 +234,7 @@ class DocumentFileItem extends StatelessWidget {
                             ),
                             SizedBox(width: 8.w),
                             Text(
-                              'Delete',
+                              LocaleKeys.delete.tr(),
                               style: TextStyles.regular14.copyWith(
                                 color: colorScheme.error,
                               ),
