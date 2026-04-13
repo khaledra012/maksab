@@ -36,7 +36,8 @@ class ConversationScreen extends StatefulWidget {
   State<ConversationScreen> createState() => _ConversationScreenState();
 }
 
-class _ConversationScreenState extends State<ConversationScreen> with WidgetsBindingObserver {
+class _ConversationScreenState extends State<ConversationScreen>
+    with WidgetsBindingObserver {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final List<String> _selectedFiles = [];
@@ -45,6 +46,7 @@ class _ConversationScreenState extends State<ConversationScreen> with WidgetsBin
   bool _isSelectionMode = false;
   final Set<int> _selectedMessageIds = {};
   MessageResult? _replyingTo;
+  int _initialUnreadCount = 0;
 
   bool _showEmoji = false;
   final FocusNode _focusNode = FocusNode();
@@ -54,6 +56,9 @@ class _ConversationScreenState extends State<ConversationScreen> with WidgetsBin
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final room = context.read<ChatCubit>().getRoom(widget.roomId);
+      _initialUnreadCount = room?.unreadCount ?? 0;
+
       context.read<ChatCubit>().loadRoomMessages(
         roomId: widget.roomId,
         refresh: true,
@@ -86,20 +91,35 @@ class _ConversationScreenState extends State<ConversationScreen> with WidgetsBin
   }
 
   Timer? _typingTimer;
+  bool _isCurrentlyTyping = false;
   void _onTextChanged() {
     final text = _messageController.text;
     if (text.isNotEmpty) {
-      if (_typingTimer?.isActive ?? false) _typingTimer!.cancel();
-      context.read<ChatCubit>().sendTyping(
-        roomId: widget.roomId,
-        isTyping: true,
-      );
-      _typingTimer = Timer(const Duration(milliseconds: 1000), () {
+      if (!_isCurrentlyTyping) {
+        _isCurrentlyTyping = true;
         context.read<ChatCubit>().sendTyping(
           roomId: widget.roomId,
-          isTyping: false,
+          isTyping: true,
         );
+      }
+
+      _typingTimer?.cancel();
+      _typingTimer = Timer(const Duration(seconds: 2), () {
+        if (mounted) {
+          _isCurrentlyTyping = false;
+          context.read<ChatCubit>().sendTyping(
+            roomId: widget.roomId,
+            isTyping: false,
+          );
+        }
       });
+    } else if (_isCurrentlyTyping) {
+      _typingTimer?.cancel();
+      _isCurrentlyTyping = false;
+      context.read<ChatCubit>().sendTyping(
+        roomId: widget.roomId,
+        isTyping: false,
+      );
     }
   }
 
@@ -491,6 +511,7 @@ class _ConversationScreenState extends State<ConversationScreen> with WidgetsBin
           child: Scaffold(
             resizeToAvoidBottomInset: !_showEmoji,
             appBar: ConversationAppBar(
+              roomId: widget.roomId,
               roomName: widget.roomName,
               isSelectionMode: _isSelectionMode,
               selectedCount: _selectedMessageIds.length,
@@ -511,9 +532,35 @@ class _ConversationScreenState extends State<ConversationScreen> with WidgetsBin
                     listener: (context, state) {
                       if (state is ChatMessagesLoaded &&
                           state.roomId == widget.roomId) {
-                        // In a reversed list, the newest messages are at index 0 (bottom).
-                        // We don't always need to scroll, but marking as read is important.
                         _markAsRead();
+
+                        // Scroll logic: If there are unread messages, scroll to the first unread (oldest unread).
+                        // In a reversed list, index 0 is the newest.
+                        // If unreadCount is 10, messages at index 0..9 are unread.
+                        // The "first unread" is at index 9.
+                        final unreadCount = _initialUnreadCount;
+
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (_scrollController.hasClients) {
+                            if (unreadCount > 0 &&
+                                unreadCount <= state.messages.length) {
+                              // Reset initial unread count after first scroll to avoid re-scrolling on updates
+                              _initialUnreadCount = 0;
+
+                              double offset =
+                                  (unreadCount - 1) *
+                                  80.0; // Rough estimate of message height
+                              if (offset >
+                                  _scrollController.position.maxScrollExtent) {
+                                offset =
+                                    _scrollController.position.maxScrollExtent;
+                              }
+                              _scrollController.jumpTo(offset);
+                            } else {
+                              _scrollToBottom();
+                            }
+                          }
+                        });
                       }
                     },
                     builder: (context, state) {
@@ -761,7 +808,7 @@ class _ConversationScreenState extends State<ConversationScreen> with WidgetsBin
                                 isDeleted
                                     ? LocaleKeys.message_deleted.tr()
                                     : (message.messageContent == null ||
-                                            message.messageContent!.isEmpty)
+                                        message.messageContent!.isEmpty)
                                     ? LocaleKeys.attachment.tr()
                                     : message.messageContent!;
                             return Container(
@@ -860,9 +907,10 @@ class _ConversationScreenState extends State<ConversationScreen> with WidgetsBin
     } else if (messageDay == today.subtract(const Duration(days: 1))) {
       return LocaleKeys.yesterday.tr().toUpperCase();
     } else {
-      return DateFormat('EEEE, MMM d', context.locale.toString())
-          .format(date)
-          .toUpperCase();
+      return DateFormat(
+        'EEEE, MMM d',
+        context.locale.toString(),
+      ).format(date).toUpperCase();
     }
   }
 }

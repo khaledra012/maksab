@@ -14,6 +14,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/features/chat/data/models/room_messages_response.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/core/enums/user_status.dart';
 import 'package:maksab/injection_container.dart';
 
 part 'chat_state.dart';
@@ -132,6 +133,35 @@ class ChatCubit extends Cubit<ChatState> {
     socketService.disconnect();
     // Reset to initial state
     emit(ChatInitial());
+  }
 
+  /// Determines if a room should be displayed as online.
+  /// Group: Online if at least one other member is online.
+  /// 1-to-1: Online if the other member is online.
+  bool isRoomOnline(int roomId) {
+    final room = getRoom(roomId);
+    if (room == null) return false;
+
+    // Check room users (employees/staff)
+    final otherUsersOnline = room.roomUsers.any((u) {
+      final isMe = u.userId == sl<LoginInfoCubit>().user?.id;
+      return !isMe && u.userOnlineStatus == UserStatusType.online;
+    });
+
+    // Check room customers
+    final otherCustomersOnline = room.roomCustomers.any((c) {
+      final isMe = c.customerId == sl<LoginInfoCubit>().user?.id;
+      return !isMe && c.customerOnlineStatus == UserStatusType.online;
+    });
+
+    return otherUsersOnline || otherCustomersOnline;
+  }
+
+  Result? getRoom(int roomId) {
+    try {
+      return _allRooms.firstWhere((r) => r.roomId == roomId);
+    } catch (_) {
+      return null;
+    }
   }
 }
