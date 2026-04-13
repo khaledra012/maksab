@@ -8,6 +8,7 @@ import 'package:maksab/generated/LocaleKeys.g.dart';
 /// App bar for conversation screen
 class ConversationAppBar extends StatelessWidget
     implements PreferredSizeWidget {
+  final int roomId;
   final String roomName;
   final bool isSelectionMode;
   final int selectedCount;
@@ -18,6 +19,7 @@ class ConversationAppBar extends StatelessWidget
 
   const ConversationAppBar({
     super.key,
+    required this.roomId,
     required this.roomName,
     required this.isSelectionMode,
     required this.selectedCount,
@@ -77,18 +79,18 @@ class ConversationAppBar extends StatelessWidget
                   ),
                   BlocBuilder<ChatCubit, ChatState>(
                     builder: (context, state) {
-                      final isConnected = state is! ChatSocketDisconnected;
+                      final cubit = context.read<ChatCubit>();
+                      final isOnline = cubit.isRoomOnline(roomId);
+
                       return Text(
-                        isConnected
+                        isOnline
                             ? LocaleKeys.online.tr()
                             : LocaleKeys.offline.tr(),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                           color:
-                              isConnected
-                                  ? const Color(0xFF4CAF50)
-                                  : Colors.grey,
+                              isOnline ? const Color(0xFF4CAF50) : Colors.grey,
                         ),
                         maxLines: 1,
                       );
