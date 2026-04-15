@@ -1,4 +1,4 @@
-package com.nova.maksab
+package com.maksab.app
 
 import io.flutter.embedding.android.FlutterActivity
 
