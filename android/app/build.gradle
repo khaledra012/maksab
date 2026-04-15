@@ -12,7 +12,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.example.base_code"
+    namespace = "com.maksab.app"
     compileSdkVersion 36
     ndkVersion = "28.0.12433566"
 
@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.nova.maksab"
+        applicationId "com.maksab.app"
         minSdkVersion flutter.minSdkVersion  
         targetSdkVersion 36  
         versionCode flutter.versionCode
