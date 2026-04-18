@@ -50,26 +50,13 @@ class IncludedServicesScreen extends StatelessWidget {
                 if (state.allRequestStatus == RequestStatus.success) {
                   return CustomScrollView(
                     slivers: [
-                      // Floating Header Section
-                      SliverAppBar(
-                        floating: true,
-                        snap: true,
-                        expandedHeight: 0,
-                        toolbarHeight: 0, // We use bottom or flexibleSpace
-                        collapsedHeight: 0,
-                        automaticallyImplyLeading: false,
-                        backgroundColor: Theme.of(context).colorScheme.surface,
-                        bottom: PreferredSize(
-                          preferredSize: Size.fromHeight(225.h),
-                          child: _IncludedServicesHeader(state: state),
-                        ),
+                      SliverToBoxAdapter(
+                        child: _IncludedServicesHeader(state: state),
                       ),
-                      // List Section
                       _IncludedServicesSliverList(
                         state: state,
                         cubit: contractsCubit,
                       ),
-                      // Bottom padding
                       SliverToBoxAdapter(child: SizedBox(height: 20.h)),
                     ],
                   );
@@ -83,8 +70,6 @@ class IncludedServicesScreen extends StatelessWidget {
     );
   }
 }
-
-// ─── Header Section ───────────────────────────────────────────────────────────
 
 class _IncludedServicesHeader extends StatelessWidget {
   final ContractsState state;
@@ -100,8 +85,8 @@ class _IncludedServicesHeader extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // Title row
           Row(
             children: [
               Container(
@@ -136,7 +121,6 @@ class _IncludedServicesHeader extends StatelessWidget {
             ],
           ),
           SizedBox(height: 14.h),
-          // Summary stats row
           Row(
             children: [
               _SummaryStatBox(
@@ -165,7 +149,6 @@ class _IncludedServicesHeader extends StatelessWidget {
             ],
           ),
           SizedBox(height: 12.h),
-          // Search field
           BlocSelector<ContractsCubit, ContractsState, String>(
             selector: (s) => s.searchQuery,
             builder: (context, searchQuery) {
@@ -195,7 +178,6 @@ class _IncludedServicesHeader extends StatelessWidget {
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.r),
-                    // borderSide: BorderSide.none,
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12.r),
@@ -259,8 +241,6 @@ class _SummaryStatBox extends StatelessWidget {
     );
   }
 }
-
-// ─── List Section ─────────────────────────────────────────────────────────────
 
 class _IncludedServicesSliverList extends StatelessWidget {
   final ContractsState state;
