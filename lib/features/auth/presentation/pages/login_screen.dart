@@ -40,7 +40,6 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     phoneController.dispose();
     passwordController.dispose();
-    _formKey.currentState?.dispose();
     super.dispose();
   }
 
@@ -80,15 +79,21 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Row(
                             spacing: 8.sp,
                             children: [
-                              RoleItem(
-                                title: LocaleKeys.auth_customer.tr(),
-                                selected: !isEmployee,
-                                onTap: () => setState(() => isEmployee = false),
+                              Expanded(
+                                child: RoleItem(
+                                  title: LocaleKeys.auth_customer.tr(),
+                                  selected: !isEmployee,
+                                  onTap:
+                                      () => setState(() => isEmployee = false),
+                                ),
                               ),
-                              RoleItem(
-                                title: LocaleKeys.auth_employee.tr(),
-                                selected: isEmployee,
-                                onTap: () => setState(() => isEmployee = true),
+                              Expanded(
+                                child: RoleItem(
+                                  title: LocaleKeys.auth_employee.tr(),
+                                  selected: isEmployee,
+                                  onTap:
+                                      () => setState(() => isEmployee = true),
+                                ),
                               ),
                             ],
                           ),
@@ -138,28 +143,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Builder(
                         builder: (context) {
                           return CubitLoadingButton<
-                                LoginCubit,
-                                LoginState,
-                                LoginLoadingState
-                              >(
-                                title: LocaleKeys.auth_login.tr(),
-                                onTap: () {
-                                  if (_formKey.currentState!.validate()) {
-                                    context.read<LoginCubit>().login(
-                                      phoneController.text,
-                                      passwordController.text,
-                                      isEmployee: isEmployee,
-                                    );
-                                  }
-                                },
-                              )
-                              .animate()
-                              .fadeIn(delay: 800.ms, duration: 600.ms)
-                              .scale(
-                                begin: const Offset(0.9, 0.9),
-                                end: const Offset(1, 1),
-                                curve: Curves.easeOutBack,
-                              );
+                            LoginCubit,
+                            LoginState,
+                            LoginLoadingState
+                          >(
+                            title: LocaleKeys.auth_login.tr(),
+                            onTap: () {
+                              if (_formKey.currentState!.validate()) {
+                                context.read<LoginCubit>().login(
+                                  phoneController.text,
+                                  passwordController.text,
+                                  isEmployee: isEmployee,
+                                );
+                              }
+                            },
+                          );
                         },
                       ),
                     ),
