@@ -6,7 +6,6 @@ import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cu
 import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
 import 'package:maksab/injection_container.dart';
 
-
 class TokenInterceptor extends Interceptor {
   final Dio refreshDio = Dio();
 
@@ -131,7 +130,7 @@ class TokenInterceptor extends Interceptor {
   Future<void> _logoutUser() async {
     await cacheService.clearAll();
     Future.microtask(() {
-      appNavigator.popUtill(screen: LoginScreen());
+      appNavigator.popUtill(screen: const LoginScreen());
     });
   }
 }

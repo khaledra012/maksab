@@ -28,7 +28,7 @@ class LogoutCubit extends Cubit<LogoutState> {
         sl<LoginInfoCubit>().clearCachedData();
         sl<ChatCubit>().clearAllState();
         showSucessToast(LocaleKeys.auth_logout_success_message.tr());
-        appNavigator.popUtill(screen: LoginScreen());
+        appNavigator.popUtill(screen: const LoginScreen());
       },
     );
   }

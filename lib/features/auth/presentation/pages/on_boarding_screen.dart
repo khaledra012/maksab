@@ -28,12 +28,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int currentPage = 0;
 
   final List<OnboardingEntity> onboardingData = [
-    OnboardingEntity(
+    const OnboardingEntity(
       image: AppAssets.imagesOnboarding1,
       title: LocaleKeys.auth_on_boarding_title1,
       description: LocaleKeys.auth_on_boarding_description1,
     ),
-    OnboardingEntity(
+    const OnboardingEntity(
       image: AppAssets.imagesOnboarding2,
       title: LocaleKeys.auth_on_boarding_title2,
       description: LocaleKeys.auth_on_boarding_description2,
@@ -120,7 +120,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: Column(
                 children: [
-                  AppSpacer(heightRatio: 0.8),
+                  const AppSpacer(heightRatio: 0.8),
                   _buildTopControls(context, isDark),
 
                   Expanded(
@@ -255,7 +255,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ),
 
-        AppSpacer(heightRatio: 1.2),
+        const AppSpacer(heightRatio: 1.2),
 
         // Description
         AnimatedSwitcher(
@@ -288,7 +288,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ),
 
-        AppSpacer(heightRatio: 2),
+        const AppSpacer(heightRatio: 2),
       ],
     );
   }
@@ -296,7 +296,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _buildBottomSection(BuildContext context, bool isDark) {
     return Column(
       children: [
-        AppSpacer(heightRatio: 2),
+        const AppSpacer(heightRatio: 2),
 
         // Page Indicator
         AnimatedSwitcher(
@@ -323,7 +323,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             .fadeIn(duration: 400.ms, delay: 600.ms)
             .scale(begin: const Offset(0.8, 0.8)),
 
-        AppSpacer(heightRatio: 3),
+        const AppSpacer(heightRatio: 3),
 
         // Primary Button
         _buildPrimaryButton(context, isDark),
@@ -331,7 +331,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         // Skip Button
         _buildSkipButton(context),
 
-        AppSpacer(heightRatio: 1.5),
+        const AppSpacer(heightRatio: 1.5),
       ],
     );
   }

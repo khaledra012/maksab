@@ -14,7 +14,6 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 
 import 'package:dio/dio.dart';
 
-
 @LazySingleton()
 class SocketService {
   final GetUserTokenUseCase getUserTokenUseCase;
@@ -172,7 +171,7 @@ class SocketService {
   }) async {
     final start = DateTime.now();
     while (_isConnecting && DateTime.now().difference(start) < timeout) {
-      await Future.delayed(Duration(milliseconds: 100));
+      await Future.delayed(const Duration(milliseconds: 100));
     }
   }
 
@@ -308,7 +307,7 @@ class SocketService {
         currentToken = newToken;
         _tokenRefreshInProgress = false;
         // Small delay before reconnecting
-        await Future.delayed(Duration(milliseconds: 500));
+        await Future.delayed(const Duration(milliseconds: 500));
         await connect(forceReconnect: true);
       } else {
         _handleAuthFailure();
@@ -430,7 +429,9 @@ class SocketService {
     await connect(forceReconnect: true);
 
     // Wait for connection with timeout
-    final connected = await _waitForConnection(timeout: Duration(seconds: 10));
+    final connected = await _waitForConnection(
+      timeout: const Duration(seconds: 10),
+    );
 
     if (!connected) {
       throw Exception('Failed to establish socket connection');

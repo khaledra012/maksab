@@ -5,6 +5,7 @@ import 'package:maksab/core/util/navigator.dart';
 import 'package:maksab/features/chat/presentation/pages/converstaion_screen.dart';
 import 'package:maksab/features/included_service/presentation/pages/included_service_screen.dart';
 import 'package:maksab/firebase_options.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/generated/codegen_loader.g.dart';
 import 'package:maksab/injection_container.dart';
 import 'package:maksab/app.dart';
@@ -23,7 +24,7 @@ void main() async {
   ]);
 
   SystemChrome.setSystemUIOverlayStyle(
-    SystemUiOverlayStyle(
+    const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarBrightness: Brightness.light,
       statusBarIconBrightness: Brightness.dark,
@@ -35,7 +36,7 @@ void main() async {
   await configureDependencies();
   runApp(
     EasyLocalization(
-      supportedLocales: [Locale('en'), Locale('ar')],
+      supportedLocales: [const Locale('en'), const Locale('ar')],
       path: 'assets/lang',
       fallbackLocale: const Locale('ar'),
       startLocale: const Locale('ar'),
@@ -47,7 +48,7 @@ void main() async {
             appIconGetter: (p0) => '@mipmap/launcher_icon',
           ),
         ),
-        child: App(),
+        child: const App(),
       ),
     ),
   );
@@ -62,7 +63,7 @@ void handleNotificationTap(Map<String, dynamic> data) {
 
   if (data.containsKey('RoomId')) {
     final roomId = int.tryParse(data['RoomId'].toString());
-    final roomName = data['RoomName']?.toString() ?? 'Chat';
+    final roomName = data['RoomName']?.toString() ?? LocaleKeys.chats.tr();
     if (roomId != null) {
       navigator.push(
         screen: ConversationScreen(roomId: roomId, roomName: roomName),

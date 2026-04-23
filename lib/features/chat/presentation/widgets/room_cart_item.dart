@@ -363,7 +363,7 @@ class RoomItemCard extends StatelessWidget {
                   children: [
                     if (onEdit != null || onDelete != null)
                       PopupMenuButton<String>(
-                        icon: Icon(Icons.more_horiz, size: 22),
+                        icon: const Icon(Icons.more_horiz, size: 22),
                         padding: EdgeInsets.zero,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

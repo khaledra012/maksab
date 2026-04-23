@@ -5,9 +5,10 @@
 abstract class  LocaleKeys {
   static const app_name = 'app_name';
   static const app_slogan = 'app_slogan';
+  static const message_not_found = 'message_not_found';
   static const manual_reports_title = 'manual_reports_title';
   static const soon = 'soon';
-  static const message_not_found = 'message_not_found';
+  static const folder_status_info = 'folder_status_info';
   static const press_again_to_exit = 'press_again_to_exit';
   static const errorsMessage_no_internet = 'errorsMessage.no_internet';
   static const errorsMessage_server_500 = 'errorsMessage.server_500';
@@ -167,8 +168,8 @@ abstract class  LocaleKeys {
   static const end_date_not_specified = 'end_date_not_specified';
   static const search_by_contract = 'search_by_contract';
   static const no_records = 'no_records';
-  static const the_main_package_of_the_contract = 'the_main_package_of_the_contract';
   static const included_services = 'included_services';
+  static const the_main_package_of_the_contract = 'the_main_package_of_the_contract';
   static const retry = 'retry';
   static const upload_success = 'upload_success';
   static const uploading = 'uploading';
@@ -249,6 +250,8 @@ abstract class  LocaleKeys {
   static const failed_to_save_file = 'failed_to_save_file';
   static const failed_to_load_image = 'failed_to_load_image';
   static const failed_to_load_video = 'failed_to_load_video';
+  static const downloading_file = 'downloading_file';
+  static const download_cancelled = 'download_cancelled';
   static const currency_AED = 'currency.AED';
   static const currency_SAR = 'currency.SAR';
   static const currency_USD = 'currency.USD';

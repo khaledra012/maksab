@@ -63,7 +63,7 @@ class LoginCubit extends Cubit<LoginState> {
         if (isEmployee) {
           appNavigator.popUtill(screen: const AllRoomsScreen());
         } else {
-          appNavigator.popUtill(screen: MainScreen());
+          appNavigator.popUtill(screen: const MainScreen());
         }
         emit(LoginSuccessState());
       },
@@ -79,7 +79,7 @@ class LoginCubit extends Cubit<LoginState> {
     if (tokenResult.isLeft() ||
         userResult.isLeft() ||
         refreshTokenResult.isLeft()) {
-      emit(LoginErrorState(message: 'حدث خطأ في التخزين'));
+      emit(const LoginErrorState(message: 'حدث خطأ في التخزين'));
     }
   }
 }

@@ -18,7 +18,12 @@ class BottomNavBar extends StatelessWidget {
       builder: (context, currentIndex) {
         return SafeArea(
           child: Container(
-            margin: EdgeInsets.only(bottom: 10, left: 8, right: 8, top: 4),
+            margin: const EdgeInsets.only(
+              bottom: 10,
+              left: 8,
+              right: 8,
+              top: 4,
+            ),
             decoration: BoxDecoration(
               color: theme.cardColor,
               borderRadius: BorderRadius.circular(20.r),

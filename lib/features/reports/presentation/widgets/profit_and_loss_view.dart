@@ -25,7 +25,7 @@ class ProfitAndLossView extends StatelessWidget {
     if (response.rows.isEmpty) {
       return Center(
         child: Padding(
-          padding: EdgeInsets.all(32.0),
+          padding: const EdgeInsets.all(32.0),
           child: Text(
             LocaleKeys.reports_general_no_data_available_for_this_period.tr(),
           ),
@@ -80,7 +80,7 @@ class ProfitAndLossView extends StatelessWidget {
             width: _accountWidth - 32, // Adjusting for padding
             child: Text(
               LocaleKeys.reports_account.tr(),
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
                 fontSize: 14,

@@ -4,7 +4,7 @@ import 'main.dart' as runner;
 
 void main() {
   FlavorConfig(
-    color: Color(0xFFF5F5F5),
+    color: const Color(0xFFF5F5F5),
     name: 'DEV',
     location: BannerLocation.topStart,
     variables: <String, dynamic>{

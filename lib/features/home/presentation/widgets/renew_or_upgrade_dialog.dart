@@ -84,7 +84,7 @@ class _RenewOrUpgradeDialogState extends State<RenewOrUpgradeDialog> {
                       ),
                     ),
                   ),
-                  AppSpacer(heightRatio: 1.5),
+                  const AppSpacer(heightRatio: 1.5),
                   Builder(
                     builder: (context) {
                       return _ContractSelectorField(
@@ -93,18 +93,18 @@ class _RenewOrUpgradeDialogState extends State<RenewOrUpgradeDialog> {
                       );
                     },
                   ),
-                  AppSpacer(heightRatio: 1.2),
+                  const AppSpacer(heightRatio: 1.2),
                   _MonthsField(
                     months: months,
                     onChanged:
                         (v) => setState(() => months = int.tryParse(v) ?? 1),
                   ),
-                  AppSpacer(heightRatio: 1.2),
+                  const AppSpacer(heightRatio: 1.2),
                   _ActionTypeSelector(
                     actionType: actionType,
                     onChanged: (v) => setState(() => actionType = v),
                   ),
-                  AppSpacer(heightRatio: 1.5),
+                  const AppSpacer(heightRatio: 1.5),
                   BlocConsumer<RenewalRequestCubit, RenewalRequestState>(
                     listener: (context, state) {
                       if (state is RenewalRequestSuccess) {
@@ -314,7 +314,7 @@ class _ContractSelectorField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(LocaleKeys.select_contract.tr(), style: TextStyles.regular16),
-        AppSpacer(heightRatio: 0.8),
+        const AppSpacer(heightRatio: 0.8),
         InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(12.r),
@@ -386,7 +386,7 @@ class _MonthsField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(LocaleKeys.select_month.tr(), style: TextStyles.regular16),
-        AppSpacer(heightRatio: 0.5),
+        const AppSpacer(heightRatio: 0.5),
         TextFormField(
           initialValue: months.toString(),
           keyboardType: TextInputType.number,
@@ -419,7 +419,7 @@ class _ActionTypeSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(LocaleKeys.select_type.tr(), style: TextStyles.regular16),
-        AppSpacer(heightRatio: 0.5),
+        const AppSpacer(heightRatio: 0.5),
         Row(
           children: [
             Expanded(

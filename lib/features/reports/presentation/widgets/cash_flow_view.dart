@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:flutter/material.dart';import 'package:easy_localization/easy_localization.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/features/reports/data/models/cash_flow_response.dart'
     as cf;
 
@@ -19,10 +19,10 @@ class CashFlowView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (response.rows.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(32.0),
-          child: Text("No data available for this period"),
+          padding: const EdgeInsets.all(32.0),
+          child: Text(LocaleKeys.reports_general_no_data.tr()),
         ),
       );
     }

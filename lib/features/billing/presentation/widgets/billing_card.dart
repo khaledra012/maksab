@@ -19,6 +19,7 @@ import 'package:maksab/features/billing/presentation/cubit/read_file/read_file_c
 import 'package:maksab/features/billing/presentation/pages/pdf_screen.dart';
 import 'package:maksab/features/billing/presentation/widgets/billing_file_tile.dart';
 import 'package:maksab/features/document/presentation/widgets/generic_file_viewer_dialog.dart';
+import 'package:maksab/generated/LocaleKeys.g.dart';
 import 'package:maksab/injection_container.dart';
 
 class BillingCard extends StatelessWidget {
@@ -44,7 +45,7 @@ class BillingCard extends StatelessWidget {
     try {
       final File tempFile = File(tempFilePath);
       if (!await tempFile.exists()) {
-        showErorrToast("File not found");
+        showErorrToast(LocaleKeys.file_not_found.tr());
         return;
       }
       final Uint8List bytes = await tempFile.readAsBytes();
@@ -88,12 +89,14 @@ class BillingCard extends StatelessWidget {
       );
 
       if (outputPath == null) {
-        showErorrToast("Download cancelled");
+        showErorrToast(LocaleKeys.download_cancelled.tr());
         return;
       }
-      showSucessToast("Saved: ${outputPath.split('/').last}");
+      showSucessToast(
+        "${LocaleKeys.file_saved_successfully.tr()}: ${outputPath.split('/').last}",
+      );
     } catch (e) {
-      showErorrToast("Failed to save file: $e");
+      showErorrToast("${LocaleKeys.failed_to_save_file.tr()}: $e");
     }
   }
 
@@ -118,7 +121,7 @@ class BillingCard extends StatelessWidget {
                         ),
                   );
                 } else if (state.action == FileAction.download) {
-                  showSucessToast("Downloading file...");
+                  showSucessToast(LocaleKeys.downloading_file.tr());
                 }
               } else if (state is ReadFileSuccess) {
                 if (state.action == FileAction.view) {
@@ -129,7 +132,9 @@ class BillingCard extends StatelessWidget {
                         builder:
                             (_) => PDFScreen(
                               localPath: state.data.filePath,
-                              title: state.data.fileName ?? 'PDF Document',
+                              title:
+                                  state.data.fileName ??
+                                  LocaleKeys.auth_document.tr(),
                             ),
                       ),
                     );
@@ -140,7 +145,9 @@ class BillingCard extends StatelessWidget {
                       builder:
                           (_) => GenericFileViewerDialog(
                             filePath: state.data.filePath,
-                            fileName: state.data.fileName ?? 'File',
+                            fileName:
+                                state.data.fileName ??
+                                LocaleKeys.file_name.tr(),
                             fileType: state.data.fileType,
                           ),
                     );
@@ -299,7 +306,7 @@ class BillingCard extends StatelessWidget {
                                         >(
                                           builder: (context, state) {
                                             if (state is GetFilesLoading) {
-                                              return Center(
+                                              return const Center(
                                                 child: Padding(
                                                   padding: EdgeInsets.all(8.0),
                                                   child:
@@ -310,7 +317,9 @@ class BillingCard extends StatelessWidget {
                                               );
                                             } else if (state is GetFilesError) {
                                               return Padding(
-                                                padding: EdgeInsets.all(8.0),
+                                                padding: const EdgeInsets.all(
+                                                  8.0,
+                                                ),
                                                 child: Text(
                                                   state.message,
                                                   style: TextStyle(
@@ -323,9 +332,13 @@ class BillingCard extends StatelessWidget {
                                                 is GetFilesSuccess) {
                                               if (state.files.isEmpty) {
                                                 return Padding(
-                                                  padding: EdgeInsets.all(8.0),
+                                                  padding: const EdgeInsets.all(
+                                                    8.0,
+                                                  ),
                                                   child: Text(
-                                                    "No files found",
+                                                    LocaleKeys
+                                                        .no_files_or_folders
+                                                        .tr(),
                                                     style: TextStyle(
                                                       color: colorScheme
                                                           .onSurface
