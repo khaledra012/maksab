@@ -250,6 +250,8 @@
   "failed_to_save_file": "Failed to save file",
   "failed_to_load_image": "Failed to load image",
   "failed_to_load_video": "Failed to load video",
+  "downloading_file": "Downloading file...",
+  "download_cancelled": "Download cancelled",
   "currency": {
     "AED": "U.A.E. Dirham",
     "SAR": "Saudi Riyal",

@@ -97,7 +97,7 @@ class MessageAttachmentWidget extends StatelessWidget {
                               file.originalName ??
                                   file.fileName ??
                                   LocaleKeys.attachment.tr(),
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -107,7 +107,7 @@ class MessageAttachmentWidget extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               isAudio ? "VOICE" : ext.toUpperCase(),
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
                               ),

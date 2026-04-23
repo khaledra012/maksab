@@ -108,7 +108,7 @@ class HomeScreenLoading extends StatelessWidget {
         children: [
           const ModernHeroSection(customerName: '...'),
           const AppSpacer(heightRatio: 1.5),
-          ModernStatsGrid(joinedChats: 0, isSubscriptionActive: false),
+          const ModernStatsGrid(joinedChats: 0, isSubscriptionActive: false),
           const AppSpacer(heightRatio: 1.5),
           const ModernSubscriptionCard(
             startedOn: '...',

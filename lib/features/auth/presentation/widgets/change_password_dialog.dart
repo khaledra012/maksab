@@ -94,19 +94,19 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog>
                           ),
                         ),
                       ),
-                      AppSpacer(heightRatio: 1.5),
+                      const AppSpacer(heightRatio: 1.5),
                       PasswordTextFormField(
                         controller: oldPasswordController,
                         lable: LocaleKeys.current_password.tr(),
                         validator: (value) => Validator.password(value),
                       ),
-                      AppSpacer(heightRatio: 1.5),
+                      const AppSpacer(heightRatio: 1.5),
                       PasswordTextFormField(
                         controller: newPasswordController,
                         lable: LocaleKeys.new_password.tr(),
                         validator: (value) => Validator.password(value),
                       ),
-                      AppSpacer(heightRatio: 1.5),
+                      const AppSpacer(heightRatio: 1.5),
 
                       PasswordTextFormField(
                         controller: confirmPasswordController,
@@ -117,7 +117,7 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog>
                               newPasswordController.text,
                             ),
                       ),
-                      AppSpacer(heightRatio: 2),
+                      const AppSpacer(heightRatio: 2),
                       CubitLoadingButton<
                         ChangePasswordCubit,
                         ChangePasswordState,
@@ -136,7 +136,7 @@ class _ChangePasswordDialogState extends State<ChangePasswordDialog>
                         },
                       ),
 
-                      AppSpacer(heightRatio: 1),
+                      const AppSpacer(heightRatio: 1),
                     ],
                   ),
                 ),

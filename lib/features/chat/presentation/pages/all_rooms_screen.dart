@@ -414,10 +414,10 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                       final filteredRooms = _getFilteredAndSortedRooms(rooms);
 
                       if (filteredRooms.isEmpty) {
-                        return Center(
+                        return const Center(
                           child: Text(
                             'No rooms found',
-                            style: const TextStyle(fontSize: 16),
+                            style: TextStyle(fontSize: 16),
                           ),
                         );
                       }

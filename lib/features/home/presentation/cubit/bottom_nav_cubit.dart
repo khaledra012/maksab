@@ -18,11 +18,11 @@ class BottomNavCubit extends Cubit<int> {
 
   final List<Widget> screens = [
     HomeScreen(),
-    AllRoomsScreen(),
-    BillingAndInvoiceScreen(),
-    DocumentsScreen(),
-    IncludedServicesScreen(),
-    ReportsScreen(),
-    ManualReportsScreen(),
+    const AllRoomsScreen(),
+    const BillingAndInvoiceScreen(),
+    const DocumentsScreen(),
+    const IncludedServicesScreen(),
+    const ReportsScreen(),
+    const ManualReportsScreen(),
   ];
 }

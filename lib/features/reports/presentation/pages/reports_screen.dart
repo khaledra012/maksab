@@ -170,7 +170,10 @@ class _ReportsScreenState extends State<ReportsScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Center(
-            child: Text(LocaleKeys.soon.tr(), style: TextStyle(fontSize: 30)),
+            child: Text(
+              LocaleKeys.soon.tr(),
+              style: const TextStyle(fontSize: 30),
+            ),
           ),
         ],
       ),

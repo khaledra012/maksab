@@ -11,9 +11,9 @@ class AppLightTheme {
     backgroundColor: AppColors.white,
     centerTitle: true,
     toolbarHeight: 70.h,
-    iconTheme: IconThemeData(color: AppColors.primary),
+    iconTheme: const IconThemeData(color: AppColors.primary),
     foregroundColor: AppColors.black,
-    actionsIconTheme: IconThemeData(color: AppColors.primary),
+    actionsIconTheme: const IconThemeData(color: AppColors.primary),
     titleTextStyle: TextStyles.bold24.copyWith(
       fontFamily: AppFonts.almarai,
       color: AppColors.primary,
@@ -91,7 +91,7 @@ class AppLightTheme {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
-        borderSide: BorderSide(color: AppColors.primary),
+        borderSide: const BorderSide(color: AppColors.primary),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
@@ -111,7 +111,7 @@ class AppLightTheme {
           margin: EdgeInsetsDirectional.only(start: 4.sp),
           height: 50.sp,
           width: 50.sp,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             color: AppColors.textFieldBackground,
             shape: BoxShape.circle,
           ),

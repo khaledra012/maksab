@@ -251,6 +251,8 @@
   "failed_to_save_file": "فشل حفظ الملف",
   "failed_to_load_image": "فشل تحميل الصورة",
   "failed_to_load_video": "فشل تحميل الفيديو",
+  "downloading_file": "جاري تحميل الملف...",
+  "download_cancelled": "تم إلغاء التحميل",
   "currency": {
     "AED": "درهم إماراتي",
     "SAR": "ريال سعودي",

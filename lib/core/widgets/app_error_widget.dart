@@ -27,10 +27,10 @@ class AppErrorWidget extends StatelessWidget {
             style: TextStyles.bold16,
             textAlign: TextAlign.center,
           ),
-          AppSpacer(),
+          const AppSpacer(),
           OutlinedButton.icon(
             onPressed: onRetry,
-            icon: Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh),
             label: Text(LocaleKeys.retry.tr()),
             style: OutlinedButton.styleFrom(
               padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),

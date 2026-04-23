@@ -31,7 +31,7 @@ class CacheNetworkImage extends StatelessWidget {
             ),
         fit: fit,
         errorWidget:
-            (context, url, error) => Icon(Icons.error, color: Colors.red),
+            (context, url, error) => const Icon(Icons.error, color: Colors.red),
         imageUrl: imageUrl,
       ),
     );

@@ -246,7 +246,7 @@ class DocumentRepositoryImpl implements DocumentRepository {
     } on DioException catch (e) {
       // Handle 404 specifically with a user-friendly message
       if (e.response?.statusCode == 404) {
-        return Left(
+        return const Left(
           ServerFailure(
             message: 'File not found. It may have been deleted or moved.',
           ),
@@ -257,7 +257,7 @@ class DocumentRepositoryImpl implements DocumentRepository {
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
-      return Left(
+      return const Left(
         ServerFailure(
           message: 'An unexpected error occurred while loading the file',
         ),
