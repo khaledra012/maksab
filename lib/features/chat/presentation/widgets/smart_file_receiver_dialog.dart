@@ -123,14 +123,14 @@ class _SmartFileReceiverDialogState extends State<SmartFileReceiverDialog> {
               color: Theme.of(context).scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Column(
+            child: const Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const CircularProgressIndicator.adaptive(),
-                const SizedBox(height: 16),
+                CircularProgressIndicator.adaptive(),
+                SizedBox(height: 16),
                 Text(
                   "Loading...",
-                  style: const TextStyle(fontWeight: FontWeight.w500),
+                  style: TextStyle(fontWeight: FontWeight.w500),
                 ),
               ],
             ),

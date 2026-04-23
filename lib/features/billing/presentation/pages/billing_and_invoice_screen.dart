@@ -81,7 +81,7 @@ class BillingAndInvoiceScreen extends StatelessWidget {
                       return Column(
                         children: [
                           const BillsFilterBar(),
-                          AppSpacer(heightRatio: 0.5),
+                          const AppSpacer(heightRatio: 0.5),
                           Expanded(
                             child: ListView.builder(
                               controller: contractsCubit.scrollController,

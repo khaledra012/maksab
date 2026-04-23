@@ -46,6 +46,7 @@ class ConfirmActionDialog<TCubit extends Cubit<TState>, TState>
                 style: TextStyles.semiBold18.copyWith(
                   color: Theme.of(context).primaryColor,
                 ),
+                textAlign: TextAlign.center,
               ),
               const AppSpacer(heightRatio: 1),
               Text(
@@ -53,7 +54,7 @@ class ConfirmActionDialog<TCubit extends Cubit<TState>, TState>
                 style: TextStyles.regular20,
                 textAlign: TextAlign.center,
               ),
-              const AppSpacer(heightRatio: 1.2),
+              const AppSpacer(heightRatio: 1.5),
               Row(
                 children: [
                   Expanded(
@@ -62,13 +63,21 @@ class ConfirmActionDialog<TCubit extends Cubit<TState>, TState>
                         final loading = isLoading(state);
                         return Visibility(
                           visible: !loading,
-                          replacement: const SpinnerLoading(),
+                          replacement: const Center(child: SpinnerLoading()),
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: confirmColor,
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
                             onPressed: () => onConfirm(context, cubit),
-                            child: Text(confirmText),
+                            child: Text(
+                              confirmText,
+                              style: TextStyles.bold16.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         );
                       },
@@ -77,10 +86,13 @@ class ConfirmActionDialog<TCubit extends Cubit<TState>, TState>
                   const AppSpacer(widthRatio: 1),
                   Expanded(
                     child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
                       onPressed: () => appNavigator.pop(),
                       child: Text(
                         cancelText ?? LocaleKeys.cancel.tr(),
-                        style: TextStyles.bold16.copyWith(),
+                        style: TextStyles.bold16,
                       ),
                     ),
                   ),

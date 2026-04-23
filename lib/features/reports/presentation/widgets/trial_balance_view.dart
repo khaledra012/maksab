@@ -358,9 +358,9 @@ class _TrialBalanceViewState extends State<TrialBalanceView> {
     if (totals == null) {
       return List.generate(
         4,
-        (_) => SizedBox(
+        (_) => const SizedBox(
           width: _valueWidth,
-          child: const Text(
+          child: Text(
             "-",
             textAlign: TextAlign.right,
             style: TextStyle(color: Colors.grey),

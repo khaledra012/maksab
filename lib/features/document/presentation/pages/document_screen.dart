@@ -512,7 +512,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
       builder: (context) => const UploadSourceBottomSheet(),
     );
 
-    if (source == null || !mounted) return;
+    if (source == null || !context.mounted) return;
 
     final cubit = context.read<DocumentCubit>();
     final state = cubit.state;

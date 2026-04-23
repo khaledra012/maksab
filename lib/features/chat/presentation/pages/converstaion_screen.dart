@@ -366,7 +366,7 @@ class _ConversationScreenState extends State<ConversationScreen>
   void _showAttachmentOptions() {
     showModalBottomSheet(
       context: context,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder:
@@ -783,7 +783,10 @@ class _ConversationScreenState extends State<ConversationScreen>
               children: [
                 Text(
                   LocaleKeys.pinned_messages.tr(),
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Expanded(
@@ -836,7 +839,7 @@ class _ConversationScreenState extends State<ConversationScreen>
                                 subtitle: Row(
                                   spacing: 2,
                                   children: [
-                                    Icon(Icons.timer_outlined, size: 14),
+                                    const Icon(Icons.timer_outlined, size: 14),
                                     Text(
                                       _formatDate(
                                         message.messageCreatedAt ??
@@ -855,7 +858,7 @@ class _ConversationScreenState extends State<ConversationScreen>
                                   },
                                   child: Container(
                                     padding: const EdgeInsets.all(4),
-                                    decoration: BoxDecoration(
+                                    decoration: const BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: AppColors.red,
                                     ),

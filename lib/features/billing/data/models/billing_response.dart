@@ -47,7 +47,6 @@ class BillingData {
   final DateTime? historyEndDate;
   final num historyAmount;
   final String historyName;
-  // TODO: change this to the correct type
   final List<dynamic> historyPacks;
 
   factory BillingData.fromJson(Map<String, dynamic> json) {

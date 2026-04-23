@@ -1,1 +1,13 @@
 include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    - avoid_print
+    - prefer_const_constructors
+    - file_names
+    - library_names
+    - package_names
+    - camel_case_types
+    - camel_case_extensions
+    - non_constant_identifier_names
+    - constant_identifier_names

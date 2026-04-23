@@ -20,9 +20,9 @@ class IncludedServiceFilter extends StatelessWidget {
         Text(
           "${LocaleKeys.filters.tr()}:",
 
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        Spacer(),
+        const Spacer(),
         _buildDot(AppColors.success, LocaleKeys.completed.tr(), onContractTap),
         const SizedBox(width: 12),
         _buildDot(AppColors.orange, LocaleKeys.pending.tr(), onInvoiceTap),
