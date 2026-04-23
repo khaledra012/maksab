@@ -14,7 +14,7 @@ class AllFolderParams extends PaginationParams {
   @override
   Map<String, dynamic> toQuery() => {
     "ContractId": contractId,
-    if (name != null) 'Name': name!,
+    'Name': ?name,
     'Limit': limit,
     'Page': page,
   };

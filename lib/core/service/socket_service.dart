@@ -460,8 +460,8 @@ class SocketService {
       await ensureConnection();
       socket!.emit("Message", {
         "command": command,
-        if (query != null) "query": query,
-        if (body != null) "body": body,
+        "query": ?query,
+        "body": ?body,
       });
     } catch (e) {
       rethrow;
@@ -527,7 +527,7 @@ class SocketService {
       "Page": page,
       "Sort": sort,
       "OrderBy": orderBy ?? "RoomId",
-      if (search != null) "Search": search,
+      "Search": ?search,
       "SearchBy": "UserName",
       "Op": "like",
     });

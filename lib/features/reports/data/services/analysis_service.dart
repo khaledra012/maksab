@@ -28,7 +28,7 @@ class AnalysisService {
         ),
         data: {
           "model": "gpt-4o-mini",
-          if (assistantId != null) "assistant_id": assistantId,
+          "assistant_id": ?assistantId,
           "temperature": temperature ?? 1,
           "response_format": {"type": "json_object"},
           "messages": [
@@ -50,10 +50,9 @@ The value for 'summary' and all other text fields MUST be in $responseLanguage."
             },
             {
               "role": "user",
-              "content":
-                  isArabic
-                      ? "\nحلل البيانات المالية التالية لاستخراج التقرير:\n\nالنوع: $reportType\n$financialData"
-                      : "\nAnalyze the following financial data to extract the report:\n\nType: $reportType\n$financialData",
+              "content": isArabic
+                  ? "\nحلل البيانات المالية التالية لاستخراج التقرير:\n\nالنوع: $reportType\n$financialData"
+                  : "\nAnalyze the following financial data to extract the report:\n\nType: $reportType\n$financialData",
             },
           ],
         },
