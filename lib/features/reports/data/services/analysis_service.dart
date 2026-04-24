@@ -28,7 +28,7 @@ class AnalysisService {
         ),
         data: {
           "model": "gpt-4o-mini",
-          "assistant_id": ?assistantId,
+          "assistant_id": assistantId,
           "temperature": temperature ?? 1,
           "response_format": {"type": "json_object"},
           "messages": [
