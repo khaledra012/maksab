@@ -43,16 +43,14 @@ class BottomNavBar extends StatelessWidget {
                 backgroundColor: Colors.transparent,
                 elevation: 0,
                 selectedItemColor: Theme.of(context).primaryColor,
-                unselectedItemColor:
-                    theme.brightness == Brightness.dark
-                        ? Colors.grey[400]
-                        : Colors.grey[600],
+                unselectedItemColor: theme.brightness == Brightness.dark
+                    ? Colors.grey[400]
+                    : Colors.grey[600],
                 showUnselectedLabels: true,
                 selectedFontSize: 7.sp,
                 unselectedFontSize: 7.sp,
-                onTap:
-                    (index) =>
-                        context.read<BottomNavCubit>().changeIndex(index),
+                onTap: (index) =>
+                    context.read<BottomNavCubit>().changeIndex(index),
                 items: [
                   _buildItem(
                     icon: FontAwesomeIcons.houseChimney,
@@ -84,12 +82,12 @@ class BottomNavBar extends StatelessWidget {
                     isActive: currentIndex == 4,
                     colorScheme: colorScheme,
                   ),
-                  _buildItem(
-                    icon: FontAwesomeIcons.chartSimple,
-                    label: LocaleKeys.reports_nav.tr(),
-                    isActive: currentIndex == 5,
-                    colorScheme: colorScheme,
-                  ),
+                  // _buildItem(
+                  //   icon: FontAwesomeIcons.chartSimple,
+                  //   label: LocaleKeys.reports_nav.tr(),
+                  //   isActive: currentIndex == 5,
+                  //   colorScheme: colorScheme,
+                  // ),
                   _buildItem(
                     icon: FontAwesomeIcons.fileContract,
                     label: LocaleKeys.manual_reports_title.tr(),
@@ -117,19 +115,17 @@ class BottomNavBar extends StatelessWidget {
         duration: const Duration(milliseconds: 250),
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
-          color:
-              isActive
-                  ? colorScheme.primary.withValues(alpha: 0.12)
-                  : Colors.transparent,
+          color: isActive
+              ? colorScheme.primary.withValues(alpha: 0.12)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(
           icon,
           size: isActive ? 22 : 18,
-          color:
-              isActive
-                  ? colorScheme.primary
-                  : colorScheme.onSurface.withValues(alpha: 0.6),
+          color: isActive
+              ? colorScheme.primary
+              : colorScheme.onSurface.withValues(alpha: 0.6),
         ),
       ),
       tooltip: label,
