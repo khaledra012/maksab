@@ -10,9 +10,9 @@ class AppDarkTheme {
     backgroundColor: AppColors.darkBackground,
     centerTitle: true,
     toolbarHeight: 70.h,
-    iconTheme: IconThemeData(color: AppColors.iconsDark),
+    iconTheme: const IconThemeData(color: AppColors.iconsDark),
     foregroundColor: AppColors.white,
-    actionsIconTheme: IconThemeData(color: AppColors.white),
+    actionsIconTheme: const IconThemeData(color: AppColors.white),
     titleTextStyle: TextStyles.bold24.copyWith(
       fontFamily: AppFonts.almarai,
       color: AppColors.white,
@@ -100,7 +100,7 @@ class AppDarkTheme {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
-        borderSide: BorderSide(color: AppColors.skyBlue),
+        borderSide: const BorderSide(color: AppColors.skyBlue),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
@@ -117,7 +117,7 @@ class AppDarkTheme {
           margin: EdgeInsetsDirectional.only(start: 4.sp),
           height: 50.sp,
           width: 50.sp,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             color: AppColors.darkCard,
             shape: BoxShape.circle,
           ),

@@ -32,12 +32,12 @@ class RoomItemSkeleton extends StatelessWidget {
         ),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-      child: Row(
+      child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Avatar
           ShimmerBox(height: 70, width: 65, borderRadius: 12),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           // Content
           Expanded(
             child: Column(
@@ -53,19 +53,19 @@ class RoomItemSkeleton extends StatelessWidget {
                         borderRadius: 4,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     ShimmerBox(height: 12, width: 40, borderRadius: 4), // Time
                   ],
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 // Message line
                 ShimmerBox(height: 14, width: 200, borderRadius: 4),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 // Footer line
                 Row(
                   children: [
                     ShimmerBox(height: 12, width: 100, borderRadius: 4),
-                    const Spacer(),
+                    Spacer(),
                     ShimmerBox(height: 14, width: 40, borderRadius: 4), // Tag
                   ],
                 ),

@@ -310,17 +310,17 @@ class _SplashScreenState extends State<SplashScreen> {
     final isLoggedIn = loginInfoCubit.hasUser;
 
     if (!isOnboardingDone) {
-      appNavigator.popUtill(screen: OnboardingScreen());
+      appNavigator.popUtill(screen: const OnboardingScreen());
     } else if (isLoggedIn &&
         loginInfoCubit.hasUser &&
         loginInfoCubit.user != null) {
       if (loginInfoCubit.user!.isEmployee) {
-        appNavigator.popUtill(screen: AllRoomsScreen());
+        appNavigator.popUtill(screen: const AllRoomsScreen());
       } else {
-        appNavigator.popUtill(screen: MainScreen());
+        appNavigator.popUtill(screen: const MainScreen());
       }
     } else {
-      appNavigator.popUtill(screen: LoginScreen());
+      appNavigator.popUtill(screen: const LoginScreen());
     }
 
     // Set as initialized and handle pending notification
@@ -345,25 +345,17 @@ class ThemedBackground extends StatelessWidget {
 
     final gradient =
         isDark
-            ? LinearGradient(
+            ? const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                const Color(0xFF1A1A1A),
-                const Color(0xFF141414),
-                const Color(0xFF0F0F0F),
-              ],
-              stops: const [0.0, 0.5, 1.0],
+              colors: [Color(0xFF1A1A1A), Color(0xFF141414), Color(0xFF0F0F0F)],
+              stops: [0.0, 0.5, 1.0],
             )
-            : LinearGradient(
+            : const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                const Color(0xFFFAFBFD),
-                const Color(0xFFF5F7FA),
-                const Color(0xFFEFF2F7),
-              ],
-              stops: const [0.0, 0.5, 1.0],
+              colors: [Color(0xFFFAFBFD), Color(0xFFF5F7FA), Color(0xFFEFF2F7)],
+              stops: [0.0, 0.5, 1.0],
             );
 
     return Container(

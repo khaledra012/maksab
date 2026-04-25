@@ -197,7 +197,7 @@ class ReportsCubit extends Cubit<ReportsState> {
 
         if (limitReached) {
           emit(
-            ReportsUsageLimitReached(
+            const ReportsUsageLimitReached(
               message: "You have reached your usage limit.",
             ),
           );

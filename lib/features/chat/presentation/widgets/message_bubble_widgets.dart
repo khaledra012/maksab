@@ -188,7 +188,7 @@ class ReceivedMessageWidget extends StatelessWidget {
                                 Text(
                                   reply.replySenderName ??
                                       LocaleKeys.unknown.tr(),
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontWeight: FontWeight.w600,
                                     fontSize: 12,
                                   ),
@@ -286,7 +286,7 @@ class ReceivedMessageWidget extends StatelessWidget {
                         ),
                       Text(
                         formatTime(context, message.messageCreatedAt),
-                        style: TextStyle(fontSize: 11),
+                        style: const TextStyle(fontSize: 11),
                       ),
                     ],
                   ),
@@ -555,8 +555,8 @@ class SentMessageWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       if (message.isPinned == true)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 4),
+                        const Padding(
+                          padding: EdgeInsets.only(right: 4),
                           child: Icon(
                             Icons.push_pin,
                             size: 14,
@@ -653,7 +653,7 @@ class SentMessageWidget extends StatelessWidget {
                                                           mainAxisSize:
                                                               MainAxisSize.min,
                                                           children: [
-                                                            Icon(
+                                                            const Icon(
                                                               Icons
                                                                   .diamond, // Or a bullet
                                                               size: 10,

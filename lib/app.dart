@@ -48,7 +48,7 @@ class _AppState extends State<App> {
                 supportedLocales: context.supportedLocales,
                 localizationsDelegates: context.localizationDelegates,
                 navigatorKey: sl<AppNavigator>().navigatorKey,
-                home: SplashScreen(),
+                home: const SplashScreen(),
               );
             },
           ),

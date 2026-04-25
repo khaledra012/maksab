@@ -57,7 +57,7 @@ class AppDrawer extends StatelessWidget {
                 SizedBox(height: 14.h),
                 Text(
                   user!.name,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 19,
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -148,7 +148,7 @@ class AppDrawer extends StatelessWidget {
               );
             },
           ),
-          AppSpacer(heightRatio: 2),
+          const AppSpacer(heightRatio: 2),
         ],
       ),
     );

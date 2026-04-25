@@ -62,7 +62,7 @@ class ConversationAppBar extends StatelessWidget
         borderRadius: BorderRadius.circular(16),
         child: Row(
           children: [
-            CircleAvatar(radius: 18, child: const Icon(Icons.person, size: 18)),
+            const CircleAvatar(radius: 18, child: Icon(Icons.person, size: 18)),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

@@ -39,7 +39,7 @@ class MessageItemSkeleton extends StatelessWidget {
             children: [
               ShimmerBox(height: 14, width: width, borderRadius: 4),
               const SizedBox(height: 4),
-              ShimmerBox(height: 10, width: 40, borderRadius: 4),
+              const ShimmerBox(height: 10, width: 40, borderRadius: 4),
             ],
           ),
         ),

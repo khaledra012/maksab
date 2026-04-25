@@ -20,7 +20,7 @@ class RenewalRequestCubit extends Cubit<RenewalRequestState> {
       RenewalRequestParams(contractId: contractId, months: months, type: type),
     );
     result.fold((l) => emit(RenewalRequestFailure(message: l.message)), (r) {
-      emit(RenewalRequestSuccess());
+      emit(const RenewalRequestSuccess());
     });
   }
 }
