@@ -6,7 +6,6 @@ import 'package:maksab/features/chat/presentation/pages/all_rooms_screen.dart';
 import 'package:maksab/features/document/presentation/pages/document_screen.dart';
 import 'package:maksab/features/home/presentation/pages/home_screen.dart';
 import 'package:maksab/features/included_service/presentation/pages/included_service_screen.dart';
-import 'package:maksab/features/reports/presentation/pages/reports_screen.dart';
 import 'package:maksab/features/manual_reports/presentation/pages/manual_reports_screen.dart';
 
 @LazySingleton()
@@ -22,7 +21,7 @@ class BottomNavCubit extends Cubit<int> {
     const BillingAndInvoiceScreen(),
     const DocumentsScreen(),
     const IncludedServicesScreen(),
-    const ReportsScreen(),
+    //  const ReportsScreen(),
     const ManualReportsScreen(),
   ];
 }
