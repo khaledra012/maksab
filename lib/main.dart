@@ -45,7 +45,7 @@ void main() async {
         onTap: (details) => handleNotificationTap(details.firebaseMessage.data),
         localNotificationsConfiguration: LocalNotificationsConfiguration(
           androidConfig: AndroidNotificationsConfig(
-            appIconGetter: (p0) => '@mipmap/launcher_icon',
+            appIconGetter: (p0) => '@mipmap/ic_launcher',
           ),
         ),
         child: const App(),
