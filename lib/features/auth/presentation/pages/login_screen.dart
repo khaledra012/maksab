@@ -96,20 +96,16 @@ class _LoginScreenState extends State<LoginScreen> {
                                       child: RoleItem(
                                         title: LocaleKeys.auth_customer.tr(),
                                         selected: !isEmployee,
-                                        onTap:
-                                            () => setState(
-                                              () => isEmployee = false,
-                                            ),
+                                        onTap: () =>
+                                            setState(() => isEmployee = false),
                                       ),
                                     ),
                                     Expanded(
                                       child: RoleItem(
                                         title: LocaleKeys.auth_employee.tr(),
                                         selected: isEmployee,
-                                        onTap:
-                                            () => setState(
-                                              () => isEmployee = true,
-                                            ),
+                                        onTap: () =>
+                                            setState(() => isEmployee = true),
                                       ),
                                     ),
                                   ],
@@ -128,17 +124,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                 controller: phoneController,
                                 autovalidateMode:
                                     AutovalidateMode.onUserInteraction,
-                                validator:
-                                    (String? value) =>
-                                        Validator.defaultValidator(value),
-                                onTapUpOutside:
-                                    (_) => FocusScope.of(context).unfocus(),
+                                validator: (String? value) =>
+                                    Validator.defaultValidator(value),
+                                onTapUpOutside: (_) =>
+                                    FocusScope.of(context).unfocus(),
                                 decoration: InputDecoration(
                                   prefixIcon: const Icon(Icons.phone, size: 16),
-                                  labelText:
-                                      isEmployee
-                                          ? LocaleKeys.auth_email_or_code.tr()
-                                          : LocaleKeys.auth_email_or_phone.tr(),
+                                  labelText: isEmployee
+                                      ? LocaleKeys.auth_email_or_code.tr()
+                                      : LocaleKeys.auth_email_or_phone.tr(),
                                 ),
                               )
                               .animate()
@@ -152,9 +146,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           PasswordTextFormField(
                                 lable: LocaleKeys.auth_password.tr(),
                                 controller: passwordController,
-                                validator:
-                                    (String? value) =>
-                                        Validator.password(value),
+                                validator: (String? value) =>
+                                    Validator.password(value),
                               )
                               .animate()
                               .fadeIn(delay: 500.ms, duration: 600.ms)
