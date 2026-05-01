@@ -10,8 +10,8 @@ flutter run --release -t lib/prod_main.dart
 dart run easy_localization:generate --source-dir assets/lang
 dart run easy_localization:generate -S assets/lang -f keys -o LocaleKeys.g.dart
 //=============================================================================================
-rename getBundleId --targets android,ios
-rename setBundleId --targets android,ios --value "com.maksab.app"
+rename getBundleId --targets android,ios,web,linux,macos,windows
+rename setBundleId --targets android,ios,web --value "com.maksab.app"
 //
 flutter pub run build_runner build --delete-conflicting-outputs
 //=============================================================================================
