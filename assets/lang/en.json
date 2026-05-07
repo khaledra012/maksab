@@ -123,6 +123,8 @@
   "customers": "Customers",
   "search_employees": "Search employees",
   "select_employees": "Select employees",
+  "select_employee": "Select Employee",
+  "select_employee_for_dm": "Select Employee for DM",
   "select_customers": "Select customers",
   "invoices": "Invoices",
   "documents": "Documents",

@@ -5,6 +5,7 @@ extension MessageOperations on ChatCubit {
     required int roomId,
     bool refresh = false,
   }) async {
+    _activeRoomId = roomId;
     if (!socketService.isConnected) {
       await socketService.connect();
     }
