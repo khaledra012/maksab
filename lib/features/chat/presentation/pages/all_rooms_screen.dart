@@ -596,7 +596,7 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Select Employee for DM',
+                        LocaleKeys.select_employee_for_dm.tr(),
                         style: TextStyle(
                           color: Theme.of(context).hintColor,
                           fontSize: 14,

@@ -44,6 +44,8 @@ class ChatCubit extends Cubit<ChatState> {
   final Map<int, int> _roomMessagesPage = {};
   final Map<int, bool> _roomHasMoreMessages = {};
   int? _currentLoadingRoomId;
+  int? _activeRoomId;
+  bool _reloadActiveRoomOnReconnect = false;
 
   // Typing indicator state
   final Map<int, List<String>> _typingUsers =
@@ -113,6 +115,13 @@ class ChatCubit extends Cubit<ChatState> {
     socketService.off('connect_error', _handleOnConnectError);
 
     return super.close();
+  }
+
+  void _requestActiveRoomReload() {
+    final roomId = _activeRoomId ?? _currentLoadingRoomId;
+    if (roomId != null) {
+      _reloadActiveRoomOnReconnect = true;
+    }
   }
 
   void clearAllState() {

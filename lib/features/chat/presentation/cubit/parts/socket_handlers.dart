@@ -7,6 +7,16 @@ extension SocketHandlers on ChatCubit {
       emitState(ChatSocketConnected());
       loadAllRooms(refresh: true);
       socketService.getUnreadSummary();
+
+      // If we were in a conversation when the token expired / socket reconnected,
+      // retry loading that room automatically for better UX.
+      if (_reloadActiveRoomOnReconnect) {
+        final roomId = _activeRoomId ?? _currentLoadingRoomId;
+        _reloadActiveRoomOnReconnect = false;
+        if (roomId != null) {
+          loadRoomMessages(roomId: roomId, refresh: true);
+        }
+      }
     }
   }
 

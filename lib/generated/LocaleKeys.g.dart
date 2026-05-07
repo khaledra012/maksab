@@ -123,6 +123,8 @@ abstract class  LocaleKeys {
   static const customers = 'customers';
   static const search_employees = 'search_employees';
   static const select_employees = 'select_employees';
+  static const select_employee = 'select_employee';
+  static const select_employee_for_dm = 'select_employee_for_dm';
   static const select_customers = 'select_customers';
   static const invoices = 'invoices';
   static const documents = 'documents';

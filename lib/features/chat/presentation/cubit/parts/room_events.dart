@@ -292,6 +292,29 @@ extension RoomEvents on ChatCubit {
 
         if (error == true && message != null && message.isNotEmpty) {
           log('❌ Error occurred - Command: $command, Message: $message');
+
+          // If the UI is currently blocked by a loading state (shimmer),
+          // we must emit an error so the screen can recover (retry / relogin).
+          final currentState = state;
+          final lower = message.toLowerCase();
+          final isAuthExpired =
+              lower.contains('credentials expired') ||
+              lower.contains('re login') ||
+              lower.contains('re-login') ||
+              lower.contains('login');
+
+          if (isAuthExpired) {
+            // SocketService already tries to refresh token + reconnect silently.
+            // Best UX: don't interrupt the conversation screen with a blocking error.
+            // Instead, remember to reload the active room after reconnect.
+            _requestActiveRoomReload();
+            return;
+          }
+
+          if (currentState is ChatMessagesLoading ||
+              currentState is ChatRoomsLoading) {
+            emitState(ChatError(message));
+          }
         }
       }
     } catch (e) {
