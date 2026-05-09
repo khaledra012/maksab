@@ -38,7 +38,7 @@ class RoomItemCard extends StatelessWidget {
         }
 
         // Fallback for missing other user (likely Admin)
-        return LocaleKeys.unknown.tr();
+        return 'Administrator';
       }
     }
     return room.roomName;
@@ -221,10 +221,9 @@ class RoomItemCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color:
-                                    Theme.of(
-                                      context,
-                                    ).textTheme.bodyLarge?.color,
+                                color: Theme.of(
+                                  context,
+                                ).textTheme.bodyLarge?.color,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -376,8 +375,8 @@ class RoomItemCard extends StatelessWidget {
                             onDelete!();
                           }
                         },
-                        itemBuilder:
-                            (BuildContext context) => <PopupMenuEntry<String>>[
+                        itemBuilder: (BuildContext context) =>
+                            <PopupMenuEntry<String>>[
                               if (onEdit != null)
                                 PopupMenuItem<String>(
                                   value: 'edit',
@@ -387,8 +386,9 @@ class RoomItemCard extends StatelessWidget {
                                       Icon(
                                         Icons.edit_outlined,
                                         size: 18,
-                                        color:
-                                            Theme.of(context).iconTheme.color,
+                                        color: Theme.of(
+                                          context,
+                                        ).iconTheme.color,
                                       ),
                                       const SizedBox(width: 10),
                                       Text(LocaleKeys.edit.tr()),
@@ -423,12 +423,11 @@ class RoomItemCard extends StatelessWidget {
                         onPressed: onPinToggle,
                         icon: Icon(
                           isPinned ? Icons.star : Icons.star_border,
-                          color:
-                              isPinned
-                                  ? Colors.amber
-                                  : Theme.of(
-                                    context,
-                                  ).iconTheme.color?.withValues(alpha: 0.4),
+                          color: isPinned
+                              ? Colors.amber
+                              : Theme.of(
+                                  context,
+                                ).iconTheme.color?.withValues(alpha: 0.4),
                           size: 22,
                         ),
                         padding: EdgeInsets.zero,
