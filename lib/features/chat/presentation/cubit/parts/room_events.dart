@@ -326,9 +326,15 @@ extension RoomEvents on ChatCubit {
     try {
       final messageData = data['data'];
       int? roomId;
+      num? senderId;
 
       if (messageData is Map<String, dynamic>) {
         roomId = (messageData['RoomId'] as num?)?.toInt();
+        // Extract sender ID to avoid playing sound for our own messages
+        final sender = messageData['MessageSender'] ?? messageData['Sender'];
+        if (sender is Map<String, dynamic>) {
+          senderId = sender['UserId'] ?? sender['Id'];
+        }
       }
 
       if (roomId != null) {
@@ -368,18 +374,24 @@ extension RoomEvents on ChatCubit {
         }
       }
 
-      try {
-        await _audioPlayer.setAsset('assets/sounds/notification.mp3');
-        await _audioPlayer.play();
-      } catch (e) {
-        log('⚠️ Could not play asset sound, trying fallback url: $e');
+      // ONLY play sound if it's NOT our own message
+      final currentUserId = sl<LoginInfoCubit>().user?.id;
+      if (senderId != null && senderId == currentUserId) {
+        log('🔇 Notification received for own message, skipping sound.');
+      } else {
         try {
-          await _audioPlayer.setUrl(
-            'https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3',
-          );
+          await _audioPlayer.setAsset('assets/sounds/notification.mp3');
           await _audioPlayer.play();
-        } catch (e2) {
-          log('❌ Could not play notification sound: $e2');
+        } catch (e) {
+          log('⚠️ Could not play asset sound, trying fallback url: $e');
+          try {
+            await _audioPlayer.setUrl(
+              'https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3',
+            );
+            await _audioPlayer.play();
+          } catch (e2) {
+            log('❌ Could not play notification sound: $e2');
+          }
         }
       }
 
