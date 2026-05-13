@@ -23,13 +23,24 @@ class LinkifyText extends StatelessWidget {
   static final RegExp _urlRegex = RegExp(_urlPattern);
 
   Future<void> _launchUrl(String url) async {
-    String formattedUrl = url;
-    if (!url.startsWith('http://') && !url.startsWith('https://')) {
-      formattedUrl = 'https://$url';
-    }
-    final uri = Uri.parse(formattedUrl);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    try {
+      String formattedUrl = url.trim();
+      if (!formattedUrl.startsWith('http://') &&
+          !formattedUrl.startsWith('https://')) {
+        formattedUrl = 'https://$formattedUrl';
+      }
+      final uri = Uri.parse(formattedUrl);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } else {
+        // Fallback: Just try to launch it anyway with default mode
+        debugPrint(
+          'canLaunchUrl returned false for $formattedUrl, trying fallback...',
+        );
+        await launchUrl(uri, mode: LaunchMode.platformDefault);
+      }
+    } catch (e) {
+      debugPrint('Error launching URL: $e');
     }
   }
 

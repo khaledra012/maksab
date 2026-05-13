@@ -38,7 +38,7 @@ extension MessageEvents on ChatCubit {
       final response = RoomMessagesResponse.fromJson(data);
       if (!response.error) {
         final query = data['query'] as Map<String, dynamic>?;
-        final roomIdFromQuery = query?['RoomId'] as int?;
+        final roomIdFromQuery = (query?['RoomId'] as num?)?.toInt();
 
         int? roomIdFromResults;
         if (response.data.results.isNotEmpty) {
@@ -213,7 +213,7 @@ extension MessageEvents on ChatCubit {
         roomId = pinnedMessages.first.roomId?.toInt();
       } else {
         final query = data['query'] as Map<String, dynamic>?;
-        roomId = query?['RoomId'] as int?;
+        roomId = (query?['RoomId'] as num?)?.toInt();
       }
 
       if (roomId == null) {

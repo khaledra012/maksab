@@ -665,11 +665,13 @@ class _ConversationScreenState extends State<ConversationScreen>
                                                       message.messageId.toInt(),
                                                     ),
                                                 onTap:
-                                                    () =>
-                                                        _toggleMessageSelection(
-                                                          message.messageId
-                                                              .toInt(),
-                                                        ),
+                                                    _isSelectionMode
+                                                        ? () =>
+                                                            _toggleMessageSelection(
+                                                              message.messageId
+                                                                  .toInt(),
+                                                            )
+                                                        : null,
                                                 onShowContextMenu:
                                                     (pos) => _showContextMenu(
                                                       context,
@@ -689,11 +691,13 @@ class _ConversationScreenState extends State<ConversationScreen>
                                                       message.messageId.toInt(),
                                                     ),
                                                 onTap:
-                                                    () =>
-                                                        _toggleMessageSelection(
-                                                          message.messageId
-                                                              .toInt(),
-                                                        ),
+                                                    _isSelectionMode
+                                                        ? () =>
+                                                            _toggleMessageSelection(
+                                                              message.messageId
+                                                                  .toInt(),
+                                                            )
+                                                        : null,
                                                 onShowContextMenu:
                                                     (pos) => _showContextMenu(
                                                       context,

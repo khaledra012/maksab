@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_notifications_handler/firebase_notifications_handler.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:maksab/core/util/navigator.dart';
 import 'package:maksab/features/chat/presentation/pages/converstaion_screen.dart';
@@ -30,7 +31,7 @@ void main() async {
       statusBarIconBrightness: Brightness.dark,
     ),
   );
-  Bloc.observer = AppBlocObserver();
+  if (kDebugMode) Bloc.observer = AppBlocObserver();
   await EasyLocalization.ensureInitialized();
   await ScreenUtil.ensureScreenSize();
   await configureDependencies();

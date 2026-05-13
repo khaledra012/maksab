@@ -1,15 +1,18 @@
 // ignore_for_file: unnecessary_null_comparison
 
+import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:audio_session/audio_session.dart';
 import 'package:maksab/core/constant/values/colors.dart';
 import 'package:maksab/core/enums/file_action.dart';
 import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/billing/presentation/cubit/read_file/read_file_cubit.dart';
 import 'package:maksab/features/billing/data/repositories/billing_repository.dart';
 import 'package:maksab/injection_container.dart';
+import 'package:path_provider/path_provider.dart';
 
 class VoiceMessagePlayer extends StatefulWidget {
   final String? audioUrl;
@@ -44,10 +47,72 @@ class _VoiceMessagePlayerState extends State<VoiceMessagePlayer> {
   void initState() {
     super.initState();
     _generateWaveform();
-    _localFilePath = widget.audioUrl;
+    _initAudioSession();
 
-    if (_localFilePath != null && _localFilePath!.isNotEmpty) {
-      _initAudio(_localFilePath!);
+    if (widget.audioUrl != null && widget.audioUrl!.startsWith('http')) {
+      _localFilePath = null;
+      _checkLocalFile();
+    } else {
+      _localFilePath = widget.audioUrl;
+      if (_localFilePath != null && _localFilePath!.isNotEmpty) {
+        _prepareAndPlayLocalFile(_localFilePath!);
+      } else {
+        _checkLocalFile();
+      }
+    }
+  }
+
+  Future<void> _initAudioSession() async {
+    try {
+      final session = await AudioSession.instance;
+      await session.configure(const AudioSessionConfiguration.speech());
+    } catch (e) {
+      debugPrint("Error configuring audio session: $e");
+    }
+  }
+
+  Future<void> _checkLocalFile() async {
+    if (widget.fileId == null) return;
+    try {
+      final dir = await getTemporaryDirectory();
+      final path = '${dir.path}/client_file_${widget.fileId}';
+      final file = File(path);
+      if (await file.exists()) {
+        if (mounted) {
+          setState(() {
+            _localFilePath = path;
+          });
+          _prepareAndPlayLocalFile(path);
+        }
+      } else if (widget.audioUrl != null &&
+          widget.audioUrl!.startsWith('http')) {
+        if (mounted) {
+          _startDownload();
+        }
+      }
+    } catch (e) {
+      debugPrint("Error checking local file: $e");
+    }
+  }
+
+  Future<void> _prepareAndPlayLocalFile(String path) async {
+    try {
+      if (!path.startsWith('http') && !path.split('/').last.contains('.')) {
+        final file = File(path);
+        if (await file.exists()) {
+          final newPath = '$path.m4a';
+          final newFile = File(newPath);
+          if (!await newFile.exists()) {
+            await file.copy(newPath);
+          }
+          _initAudio(newPath);
+          return;
+        }
+      }
+      _initAudio(path);
+    } catch (e) {
+      debugPrint("Error preparing local file: $e");
+      _initAudio(path);
     }
   }
 
@@ -58,6 +123,7 @@ class _VoiceMessagePlayerState extends State<VoiceMessagePlayer> {
 
   Future<void> _initAudio(String path) async {
     try {
+      await _player.setVolume(1.0);
       if (path.startsWith('http')) {
         await _player.setUrl(path);
       } else {
@@ -141,7 +207,7 @@ class _VoiceMessagePlayerState extends State<VoiceMessagePlayer> {
               _isDownloading = false;
               _localFilePath = state.data.filePath;
             });
-            _initAudio(_localFilePath!);
+            _prepareAndPlayLocalFile(_localFilePath!);
           }
         } else if (state is ReadFileError) {
           setState(() => _isDownloading = false);
@@ -194,32 +260,30 @@ class _VoiceMessagePlayerState extends State<VoiceMessagePlayer> {
               height: 48,
               width: 48,
               decoration: BoxDecoration(
-                color:
-                    widget.isMe
-                        ? Colors.black.withValues(alpha: 0.1)
-                        : Colors.grey.withValues(alpha: 0.1),
+                color: widget.isMe
+                    ? Colors.black.withValues(alpha: 0.1)
+                    : Colors.grey.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child:
-                  _isDownloading
-                      ? SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: foregroundColor,
-                        ),
-                      )
-                      : Icon(
-                        showDownload
-                            ? Icons.download_rounded
-                            : (_isPlaying
-                                ? Icons.pause_rounded
-                                : Icons.play_arrow_rounded),
-                        size: 32,
+              child: _isDownloading
+                  ? SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
                         color: foregroundColor,
                       ),
+                    )
+                  : Icon(
+                      showDownload
+                          ? Icons.download_rounded
+                          : (_isPlaying
+                                ? Icons.pause_rounded
+                                : Icons.play_arrow_rounded),
+                      size: 32,
+                      color: foregroundColor,
+                    ),
             ),
           ),
 
@@ -259,21 +323,21 @@ class _VoiceMessagePlayerState extends State<VoiceMessagePlayer> {
                                   ) {
                                     final progress =
                                         _duration.inMilliseconds > 0
-                                            ? _position.inMilliseconds /
-                                                _duration.inMilliseconds
-                                            : 0.0;
+                                        ? _position.inMilliseconds /
+                                              _duration.inMilliseconds
+                                        : 0.0;
                                     final percent = index / _waveform.length;
-                                    final isActive =
-                                        canPlay ? percent <= progress : false;
+                                    final isActive = canPlay
+                                        ? percent <= progress
+                                        : false;
 
                                     return Container(
                                       width: 3,
                                       height: 24 * _waveform[index],
                                       decoration: BoxDecoration(
-                                        color:
-                                            isActive
-                                                ? activeWaveColor
-                                                : inactiveWaveColor,
+                                        color: isActive
+                                            ? activeWaveColor
+                                            : inactiveWaveColor,
                                         borderRadius: BorderRadius.circular(2),
                                       ),
                                     );
@@ -311,10 +375,9 @@ class _VoiceMessagePlayerState extends State<VoiceMessagePlayer> {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color:
-                                widget.isMe
-                                    ? Colors.black.withValues(alpha: 0.1)
-                                    : Colors.grey.withValues(alpha: 0.2),
+                            color: widget.isMe
+                                ? Colors.black.withValues(alpha: 0.1)
+                                : Colors.grey.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:maksab/core/flavors/flavors_config.dart';
 import 'package:maksab/core/service/cache_service.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
 import 'package:maksab/features/auth/presentation/pages/login_screen.dart';
 import 'package:maksab/injection_container.dart';
 
@@ -97,8 +98,14 @@ class TokenInterceptor extends Interceptor {
 
       if (refresh == null) return null;
 
+      final loginInfoCubit = sl<LoginInfoCubit>();
+      final isEmployee = loginInfoCubit.isEmployee;
+
+      final endpoint = isEmployee ? 'auth/refresh' : 'client/refresh';
+      final tokenKey = isEmployee ? 'UserAccessToken' : 'CustomerAccessToken';
+
       final response = await refreshDio.patch(
-        '${FlavorConfig.instance.variables['baseUrl']}client/refresh',
+        '${FlavorConfig.instance.variables['baseUrl']}$endpoint',
         data: {'Token': refresh},
         options: Options(validateStatus: (_) => true),
       );
@@ -106,7 +113,7 @@ class TokenInterceptor extends Interceptor {
         return null;
       }
       if (response.statusCode == 200) {
-        final newToken = response.data['data']['CustomerAccessToken'];
+        final newToken = response.data['data'][tokenKey];
         await cacheService.setValue(
           AppKeys.accessToken,
           newToken,

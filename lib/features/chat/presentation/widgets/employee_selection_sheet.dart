@@ -131,7 +131,7 @@ class _EmployeeSelectionSheetState extends State<EmployeeSelectionSheet> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Select Employee',
+                        LocaleKeys.select_employee.tr(),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -224,15 +224,53 @@ class _EmployeeSelectionSheetState extends State<EmployeeSelectionSheet> {
                         );
                       }
                       final employee = _employees[index];
-                      return ListTile(
-                        title: Text(
-                          employee.userName,
-                          style: TextStyle(color: textColor),
-                        ),
-                        // You could add subtitles or avatars here if available
-                        onTap: () {
-                          widget.onSelect(employee);
-                        },
+                      return Column(
+                        children: [
+                          ListTile(
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 4,
+                            ),
+                            leading: CircleAvatar(
+                              backgroundColor:
+                                  Theme.of(context).primaryColor.withValues(
+                                    alpha: 0.1,
+                                  ),
+                              child: Text(
+                                employee.userName.isNotEmpty
+                                    ? employee.userName[0].toUpperCase()
+                                    : '?',
+                                style: TextStyle(
+                                  color: Theme.of(context).primaryColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            title: Text(
+                              employee.userName,
+                              style: TextStyle(
+                                color: textColor,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                              ),
+                            ),
+                            trailing: Icon(
+                              Icons.arrow_forward_ios,
+                              size: 14,
+                              color: textColor.withValues(alpha: 0.3),
+                            ),
+                            onTap: () {
+                              widget.onSelect(employee);
+                            },
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Divider(
+                              height: 1,
+                              color: textColor.withValues(alpha: 0.05),
+                            ),
+                          ),
+                        ],
                       );
                     },
                   ),
