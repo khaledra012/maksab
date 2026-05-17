@@ -40,12 +40,14 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
     // Apply tab filter
     switch (_selectedFilter) {
       case RoomFilter.favorites:
-        filtered =
-            filtered.where((room) => room.roomIsFavorite == true).toList();
+        filtered = filtered
+            .where((room) => room.roomIsFavorite == true)
+            .toList();
         break;
       case RoomFilter.private:
-        filtered =
-            filtered.where((room) => room.roomType == 'Private').toList();
+        filtered = filtered
+            .where((room) => room.roomType == 'Private')
+            .toList();
         break;
       case RoomFilter.groups:
         filtered = filtered.where((room) => room.roomType == 'Group').toList();
@@ -57,14 +59,13 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
 
     // Apply search filter
     if (_searchQuery.isNotEmpty) {
-      filtered =
-          filtered
-              .where(
-                (room) => room.roomName.toLowerCase().contains(
-                  _searchQuery.toLowerCase(),
-                ),
-              )
-              .toList();
+      filtered = filtered
+          .where(
+            (room) => room.roomName.toLowerCase().contains(
+              _searchQuery.toLowerCase(),
+            ),
+          )
+          .toList();
     }
 
     final now = DateTime.now();
@@ -170,27 +171,26 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
   void deleteRoom(int roomId) {
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: Text(LocaleKeys.delete.tr()),
-            content: Text(LocaleKeys.are_you_sure_you_want_to_delete.tr()),
-            actions: [
-              TextButton(
-                onPressed: () => appNavigator.pop(),
-                child: Text(LocaleKeys.cancel.tr()),
-              ),
-              TextButton(
-                onPressed: () {
-                  context.read<ChatCubit>().deleteRoom(roomId);
-                  appNavigator.pop();
-                },
-                child: Text(
-                  LocaleKeys.delete.tr(),
-                  style: const TextStyle(color: Colors.red),
-                ),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        title: Text(LocaleKeys.delete.tr()),
+        content: Text(LocaleKeys.are_you_sure_you_want_to_delete.tr()),
+        actions: [
+          TextButton(
+            onPressed: () => appNavigator.pop(),
+            child: Text(LocaleKeys.cancel.tr()),
           ),
+          TextButton(
+            onPressed: () {
+              context.read<ChatCubit>().deleteRoom(roomId);
+              appNavigator.pop();
+            },
+            child: Text(
+              LocaleKeys.delete.tr(),
+              style: const TextStyle(color: Colors.red),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -282,10 +282,9 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color:
-                            Theme.of(
-                              context,
-                            ).colorScheme.surfaceContainerHighest,
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                           color: Theme.of(
@@ -301,8 +300,9 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                                 ? Icons.arrow_upward_rounded
                                 : Icons.arrow_downward_rounded,
                             size: 16,
-                            color:
-                                Theme.of(context).colorScheme.onSurfaceVariant,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -312,10 +312,9 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
-                              color:
-                                  Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -337,18 +336,17 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                     decoration: InputDecoration(
                       hintText: LocaleKeys.search_chats.tr(),
                       prefixIcon: const Icon(Icons.search),
-                      suffixIcon:
-                          _searchQuery.isNotEmpty
-                              ? IconButton(
-                                icon: const Icon(Icons.clear),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  setState(() {
-                                    _searchQuery = '';
-                                  });
-                                },
-                              )
-                              : null,
+                      suffixIcon: _searchQuery.isNotEmpty
+                          ? IconButton(
+                              icon: const Icon(Icons.clear),
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() {
+                                  _searchQuery = '';
+                                });
+                              },
+                            )
+                          : null,
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 12,
@@ -477,17 +475,15 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
                                     .socketService
                                     .roomFavorite(room.roomId.toInt());
                               },
-                              onEdit:
-                                  canEditDelete
-                                      ? () => _showRoomActionDialog(
-                                        context,
-                                        room: room,
-                                      )
-                                      : null,
-                              onDelete:
-                                  canEditDelete
-                                      ? () => deleteRoom(room.roomId.toInt())
-                                      : null,
+                              onEdit: canEditDelete
+                                  ? () => _showRoomActionDialog(
+                                      context,
+                                      room: room,
+                                    )
+                                  : null,
+                              onDelete: canEditDelete
+                                  ? () => deleteRoom(room.roomId.toInt())
+                                  : null,
                             );
                           },
                         ),
@@ -647,13 +643,12 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder:
-          (context) => EmployeeSelectionSheet(
-            onSelect: (employee) {
-              Navigator.pop(context);
-              _selectEmployee(employee);
-            },
-          ),
+      builder: (context) => EmployeeSelectionSheet(
+        onSelect: (employee) {
+          Navigator.pop(context);
+          _selectEmployee(employee);
+        },
+      ),
     );
   }
 
@@ -685,16 +680,14 @@ class _AllRoomsScreenState extends State<AllRoomsScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color:
-              isSelected
-                  ? Theme.of(context).primaryColor
-                  : Theme.of(context).cardColor,
+          color: isSelected
+              ? Theme.of(context).primaryColor
+              : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color:
-                isSelected
-                    ? Theme.of(context).primaryColor
-                    : Theme.of(context).dividerColor,
+            color: isSelected
+                ? Theme.of(context).primaryColor
+                : Theme.of(context).dividerColor,
           ),
         ),
         child: Text(
