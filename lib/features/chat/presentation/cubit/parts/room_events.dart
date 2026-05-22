@@ -327,14 +327,37 @@ extension RoomEvents on ChatCubit {
       final messageData = data['data'];
       int? roomId;
       num? senderId;
+      dynamic rawSenderId;
+      String? senderName;
 
       if (messageData is Map<String, dynamic>) {
         roomId = (messageData['RoomId'] as num?)?.toInt();
-        // Extract sender ID to avoid playing sound for our own messages
+        
+        // Extract sender object or name/id directly
         final sender = messageData['MessageSender'] ?? messageData['Sender'];
         if (sender is Map<String, dynamic>) {
-          senderId = sender['UserId'] ?? sender['Id'];
+          rawSenderId = sender['UserId'] ?? sender['CustomerId'] ?? sender['Id'];
+          senderName = sender['UserName'] ?? sender['CustomerName'] ?? sender['Name'];
+        } else if (sender is String) {
+          senderName = sender;
+        } else if (sender is num) {
+          rawSenderId = sender;
         }
+        
+        rawSenderId ??= messageData['SenderId'] ??
+            messageData['CreatedBy'] ??
+            messageData['SenderUserId'] ??
+            messageData['SenderCustomerId'];
+            
+        senderName ??= messageData['SenderName'] ??
+            messageData['MessageSenderName'] ??
+            messageData['CreatedByName'] ??
+            messageData['UserName'] ??
+            messageData['CustomerName'];
+      }
+
+      if (rawSenderId != null) {
+        senderId = num.tryParse(rawSenderId.toString());
       }
 
       if (roomId != null) {
@@ -375,8 +398,55 @@ extension RoomEvents on ChatCubit {
       }
 
       // ONLY play sound if it's NOT our own message
-      final currentUserId = sl<LoginInfoCubit>().user?.id;
-      if (senderId != null && senderId == currentUserId) {
+      final currentUser = sl<LoginInfoCubit>().user;
+      final currentUserId = currentUser?.id;
+      final currentUserName = currentUser?.name;
+
+      bool isOwnMessage = false;
+
+      // 1. Check using parsed MessageResult
+      try {
+        if (messageData is Map<String, dynamic>) {
+          final message = MessageResult.fromJson(messageData);
+          final senderUserId = message.messageSender?.userId;
+          if (senderUserId != null && currentUserId != null) {
+            if (senderUserId.toInt() == currentUserId) {
+              isOwnMessage = true;
+            }
+          }
+          final parsedSenderName = message.messageSender?.userName;
+          if (!isOwnMessage && parsedSenderName != null && currentUserName != null) {
+            if (parsedSenderName.trim().toLowerCase() == currentUserName.trim().toLowerCase()) {
+              isOwnMessage = true;
+            }
+          }
+        }
+      } catch (e) {
+        log('Error parsing MessageResult in _handleNotifyMessage: $e');
+      }
+
+      // 2. Check using numeric ID comparison
+      if (!isOwnMessage && senderId != null && currentUserId != null) {
+        if (senderId.toInt() == currentUserId) {
+          isOwnMessage = true;
+        }
+      }
+
+      // 3. Check using raw string ID comparison
+      if (!isOwnMessage && rawSenderId != null && currentUserId != null) {
+        if (rawSenderId.toString().trim() == currentUserId.toString().trim()) {
+          isOwnMessage = true;
+        }
+      }
+
+      // 4. Check using name comparison
+      if (!isOwnMessage && senderName != null && currentUserName != null && currentUserName.isNotEmpty) {
+        if (senderName.trim().toLowerCase() == currentUserName.trim().toLowerCase()) {
+          isOwnMessage = true;
+        }
+      }
+
+      if (isOwnMessage) {
         log('🔇 Notification received for own message, skipping sound.');
       } else {
         try {
