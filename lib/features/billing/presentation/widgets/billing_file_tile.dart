@@ -44,13 +44,12 @@ class BillingFileTile extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(8.w),
             decoration: BoxDecoration(
-              color:
-                  fileType == FileType.pdf
-                      ? Colors.red.withValues(alpha: 0.1)
-                      : Colors.blue.withValues(alpha: 0.1),
+              color: fileType == FileType.pdf
+                  ? Colors.red.withValues(alpha: 0.1)
+                  : Colors.blue.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8.r),
             ),
-            child: Icon(
+            child: FaIcon(
               fileType == FileType.pdf
                   ? FontAwesomeIcons.filePdf
                   : FontAwesomeIcons.image,

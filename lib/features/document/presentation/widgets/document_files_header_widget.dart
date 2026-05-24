@@ -105,7 +105,7 @@ class DocumentFilesHeaderWidget extends StatelessWidget {
           ),
           SizedBox(width: 4.w),
           IconButton(
-            icon: Icon(FontAwesomeIcons.fileArrowUp, size: 18.sp),
+            icon: FaIcon(FontAwesomeIcons.fileArrowUp, size: 18.sp),
             padding: EdgeInsets.all(6.w),
             constraints: const BoxConstraints(),
             onPressed: onUpload,

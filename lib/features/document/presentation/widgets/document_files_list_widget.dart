@@ -67,7 +67,7 @@ class DocumentFilesListWidget extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
+                    FaIcon(
                       FontAwesomeIcons.folderOpen,
                       size: 64.sp,
                       color:

@@ -13,7 +13,7 @@ class UserInfoSection extends StatelessWidget {
   const UserInfoSection({super.key, required this.user});
 
   Widget _buildItem(
-    IconData icon,
+    FaIconData icon,
     String title,
     String value,
     BuildContext context,
@@ -36,7 +36,7 @@ class UserInfoSection extends StatelessWidget {
               color: colorScheme.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: colorScheme.primary, size: 18.sp),
+            child: FaIcon(icon, color: colorScheme.primary, size: 18.sp),
           ),
           SizedBox(width: 10.w),
           Expanded(

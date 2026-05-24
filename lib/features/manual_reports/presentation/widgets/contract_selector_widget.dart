@@ -76,7 +76,7 @@ class ContractSelectorWidget extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(
+                  FaIcon(
                     FontAwesomeIcons.fileContract,
                     size: 16.sp,
                     color: Theme.of(context).colorScheme.primary,

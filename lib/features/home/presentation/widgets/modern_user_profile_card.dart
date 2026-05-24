@@ -12,7 +12,7 @@ class ModernUserProfileCard extends StatelessWidget {
 
   Widget _buildInfoRow(
     BuildContext context,
-    IconData icon,
+    FaIconData icon,
     String label,
     String value,
   ) {
@@ -28,7 +28,7 @@ class ModernUserProfileCard extends StatelessWidget {
               color: colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10.r),
             ),
-            child: Icon(icon, color: colorScheme.primary, size: 16.sp),
+            child: FaIcon(icon, color: colorScheme.primary, size: 16.sp),
           ),
           SizedBox(width: 12.w),
           Expanded(

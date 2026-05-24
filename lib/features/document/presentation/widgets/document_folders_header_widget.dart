@@ -47,7 +47,7 @@ class DocumentFoldersHeaderWidget extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: Icon(FontAwesomeIcons.fileArrowUp, size: 18.sp),
+            icon: FaIcon(FontAwesomeIcons.fileArrowUp, size: 18.sp),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
             onPressed: onUpload,

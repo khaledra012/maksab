@@ -74,8 +74,9 @@ class ContractsBottomSheet extends StatelessWidget {
                       return false;
                     },
                     child: ListView.separated(
-                      controller:
-                          parentContext.read<ContractsCubit>().scrollController,
+                      controller: parentContext
+                          .read<ContractsCubit>()
+                          .scrollController,
                       padding: EdgeInsets.all(16.w),
                       itemCount:
                           state.contracts.length +
@@ -103,22 +104,20 @@ class ContractsBottomSheet extends StatelessWidget {
                           child: Container(
                             padding: EdgeInsets.all(12.w),
                             decoration: BoxDecoration(
-                              color:
-                                  isSelected
-                                      ? Theme.of(context)
-                                          .colorScheme
-                                          .primaryContainer
-                                          .withValues(alpha: 0.3)
-                                      : Theme.of(context)
-                                          .colorScheme
-                                          .surfaceContainerHighest
-                                          .withValues(alpha: 0.3),
+                              color: isSelected
+                                  ? Theme.of(context)
+                                        .colorScheme
+                                        .primaryContainer
+                                        .withValues(alpha: 0.3)
+                                  : Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerHighest
+                                        .withValues(alpha: 0.3),
                               borderRadius: BorderRadius.circular(12.r),
                               border: Border.all(
-                                color:
-                                    isSelected
-                                        ? Theme.of(context).colorScheme.primary
-                                        : Colors.transparent,
+                                color: isSelected
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Colors.transparent,
                                 width: 1,
                               ),
                             ),
@@ -127,43 +126,40 @@ class ContractsBottomSheet extends StatelessWidget {
                                 Container(
                                   padding: EdgeInsets.all(8.w),
                                   decoration: BoxDecoration(
-                                    color:
-                                        Theme.of(context).colorScheme.surface,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.surface,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: Icon(
+                                  child: FaIcon(
                                     FontAwesomeIcons.fileContract,
                                     size: 16.sp,
-                                    color:
-                                        isSelected
-                                            ? Theme.of(
-                                              context,
-                                            ).colorScheme.primary
-                                            : Theme.of(
-                                              context,
-                                            ).colorScheme.onSurfaceVariant,
+                                    color: isSelected
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(
+                                            context,
+                                          ).colorScheme.onSurfaceVariant,
                                   ),
                                 ),
                                 SizedBox(width: 12.w),
                                 Expanded(
                                   child: Text(
                                     contract.contractTaskName,
-                                    style:
-                                        isSelected
-                                            ? TextStyles.bold14.copyWith(
-                                              color:
-                                                  Theme.of(
-                                                    context,
-                                                  ).colorScheme.primary,
-                                            )
-                                            : TextStyles.regular14,
+                                    style: isSelected
+                                        ? TextStyles.bold14.copyWith(
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.primary,
+                                          )
+                                        : TextStyles.regular14,
                                   ),
                                 ),
                                 if (isSelected)
                                   Icon(
                                     Icons.check_circle,
-                                    color:
-                                        Theme.of(context).colorScheme.primary,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
                                     size: 20.sp,
                                   ),
                               ],
