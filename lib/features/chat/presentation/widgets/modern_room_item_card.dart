@@ -248,7 +248,7 @@ class ModernRoomItemCard extends StatelessWidget {
             ],
           ),
           child: Center(
-            child: Icon(
+            child: FaIcon(
               isPrivate ? FontAwesomeIcons.user : FontAwesomeIcons.users,
               color: Colors.white,
               size: 24.sp,

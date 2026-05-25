@@ -104,7 +104,7 @@ class BottomNavBar extends StatelessWidget {
   }
 
   BottomNavigationBarItem _buildItem({
-    required IconData icon,
+    required dynamic icon,
     required String label,
     required bool isActive,
     required ColorScheme colorScheme,
@@ -120,13 +120,21 @@ class BottomNavBar extends StatelessWidget {
               : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Icon(
-          icon,
-          size: isActive ? 22 : 18,
-          color: isActive
-              ? colorScheme.primary
-              : colorScheme.onSurface.withValues(alpha: 0.6),
-        ),
+        child: icon is FaIconData
+            ? FaIcon(
+                icon,
+                size: isActive ? 22 : 18,
+                color: isActive
+                    ? colorScheme.primary
+                    : colorScheme.onSurface.withValues(alpha: 0.6),
+              )
+            : Icon(
+                icon as IconData,
+                size: isActive ? 22 : 18,
+                color: isActive
+                    ? colorScheme.primary
+                    : colorScheme.onSurface.withValues(alpha: 0.6),
+              ),
       ),
       tooltip: label,
       label: label,

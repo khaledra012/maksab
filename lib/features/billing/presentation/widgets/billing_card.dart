@@ -204,7 +204,7 @@ class BillingCard extends StatelessWidget {
                       color: AppColors.orange.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
-                    child: Icon(
+                    child: FaIcon(
                       FontAwesomeIcons.fileInvoiceDollar,
                       color: AppColors.orange,
                       size: 20.sp,
@@ -276,7 +276,7 @@ class BillingCard extends StatelessWidget {
                                           ),
                                           shape: BoxShape.circle,
                                         ),
-                                        child: Icon(
+                                        child: FaIcon(
                                           FontAwesomeIcons.calendarDay,
                                           color: colorScheme.primary,
                                           size: 14.sp,
