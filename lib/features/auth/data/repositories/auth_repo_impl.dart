@@ -114,6 +114,14 @@ class AuthRepoImpl implements AuthRepository {
       ownerType: ownerType,
       ownerId: ownerId,
     );
-    return authRemoteDataSource.getFcmToken(params).mapError((json) => unit);
+    
+    // Add debug logging to track token registration
+    final result = await authRemoteDataSource.getFcmToken(params);
+    result.fold(
+      (failure) => print("❌ FCM Token registration failed: ${failure.message}"),
+      (response) => print("✅ FCM Token registered successfully on backend: ${params.deviceToken}"),
+    );
+    
+    return result.mapError((json) => unit);
   }
 }

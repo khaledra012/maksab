@@ -15,6 +15,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:maksab/features/auth/presentation/cubit/login_info/login_info_cubit.dart';
+import 'package:maksab/features/auth/data/repositories/auth_repo_impl.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,6 +46,8 @@ void main() async {
       assetLoader: const CodegenLoader(),
       child: FirebaseNotificationsHandler(
         onTap: (details) => handleNotificationTap(details.firebaseMessage.data),
+        onFcmTokenInitialize: (token) => _registerTokenIfUserLoggedIn(token),
+        onFcmTokenUpdate: (token) => _registerTokenIfUserLoggedIn(token),
         localNotificationsConfiguration: LocalNotificationsConfiguration(
           androidConfig: AndroidNotificationsConfig(
             appIconGetter: (p0) => '@mipmap/ic_launcher',
@@ -72,5 +76,20 @@ void handleNotificationTap(Map<String, dynamic> data) {
     }
   } else if (data.containsKey('ContractId')) {
     navigator.push(screen: const IncludedServicesScreen());
+  }
+}
+
+void _registerTokenIfUserLoggedIn(String? token) {
+  if (token == null || token.isEmpty) return;
+  try {
+    final loginInfo = sl<LoginInfoCubit>();
+    if (loginInfo.hasUser && loginInfo.user != null) {
+      sl<AuthRepository>().registerDeviceToken(
+        ownerId: loginInfo.user!.id.toString(),
+        ownerType: loginInfo.user!.isEmployee ? "User" : "Customer",
+      );
+    }
+  } catch (e) {
+    debugPrint("Failed to register token: $e");
   }
 }

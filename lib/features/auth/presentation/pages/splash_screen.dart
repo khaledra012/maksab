@@ -12,6 +12,8 @@ import 'package:maksab/features/chat/presentation/pages/all_rooms_screen.dart';
 import 'package:maksab/features/home/presentation/pages/main_screen.dart';
 import 'package:maksab/injection_container.dart';
 import 'package:maksab/main.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:maksab/features/auth/data/repositories/auth_repo_impl.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -26,7 +28,16 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     final loginInfoCubit = sl<LoginInfoCubit>();
     loginInfoCubit.init();
+    _requestNotificationPermission();
     _navigateNext();
+  }
+
+  Future<void> _requestNotificationPermission() async {
+    try {
+      await Permission.notification.request();
+    } catch (e) {
+      debugPrint("Error requesting notification permission: $e");
+    }
   }
 
   Future<void> _navigateNext() async {
@@ -314,6 +325,12 @@ class _SplashScreenState extends State<SplashScreen> {
     } else if (isLoggedIn &&
         loginInfoCubit.hasUser &&
         loginInfoCubit.user != null) {
+      // Register Device Token on app launch if already logged in
+      sl<AuthRepository>().registerDeviceToken(
+        ownerId: loginInfoCubit.user!.id.toString(),
+        ownerType: loginInfoCubit.user!.isEmployee ? "User" : "Customer",
+      );
+
       if (loginInfoCubit.user!.isEmployee) {
         appNavigator.popUtill(screen: const AllRoomsScreen());
       } else {
