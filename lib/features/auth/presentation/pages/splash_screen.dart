@@ -13,6 +13,8 @@ import 'package:maksab/features/home/presentation/pages/main_screen.dart';
 import 'package:maksab/injection_container.dart';
 import 'package:maksab/main.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'dart:io';
+import 'package:firebase_notifications_handler/firebase_notifications_handler.dart';
 import 'package:maksab/features/auth/data/repositories/auth_repo_impl.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -35,6 +37,19 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _requestNotificationPermission() async {
     try {
       await Permission.notification.request();
+      await FirebaseMessaging.instance.requestPermission(
+        alert: true,
+        badge: true,
+        sound: true,
+        provisional: false,
+      );
+      if (Platform.isIOS) {
+        await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+      }
     } catch (e) {
       debugPrint("Error requesting notification permission: $e");
     }

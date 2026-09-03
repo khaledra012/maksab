@@ -87,6 +87,7 @@ void _registerTokenIfUserLoggedIn(String? token) {
       sl<AuthRepository>().registerDeviceToken(
         ownerId: loginInfo.user!.id.toString(),
         ownerType: loginInfo.user!.isEmployee ? "User" : "Customer",
+        token: token,
       );
     }
   } catch (e) {

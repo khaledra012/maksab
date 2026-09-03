@@ -20,6 +20,7 @@ abstract class AuthRepository {
   Future<Either<Failure, Unit>> registerDeviceToken({
     required String ownerId,
     required String ownerType,
+    String? token,
   });
   Future<Either<Failure, ChangePasswordResponse>> changePassword(
     ChangePasswordParams params,
@@ -62,20 +63,38 @@ class AuthRepoImpl implements AuthRepository {
     return authRemoteDataSource.logout(refreshToken).mapError((_) => unit);
   }
 
-  Future<void> _waitForFcmToken({int maxRetries = 20}) async {
-    int retries = 0;
-    while ((FirebaseNotificationsHandler.fcmToken?.isEmpty ?? true) &&
-        retries < maxRetries) {
-      await Future.delayed(const Duration(milliseconds: 200));
-      retries++;
+  Future<String> _resolveFcmToken() async {
+    if (Platform.isIOS) {
+      // On iOS, wait for APNs token before requesting FCM token
+      for (int i = 0; i < 20; i++) {
+        try {
+          final apns = await FirebaseMessaging.instance.getAPNSToken();
+          if (apns != null) break;
+        } catch (_) {}
+        await Future.delayed(const Duration(milliseconds: 300));
+      }
     }
+
+    String? token = FirebaseNotificationsHandler.fcmToken;
+    if (token == null || token.isEmpty) {
+      try {
+        token = await FirebaseMessaging.instance.getToken();
+      } catch (e) {
+        // ignore
+      }
+    }
+    return token ?? "";
   }
 
   Future<DeviceTokenParams> _getDeviceTokenData({
     required String ownerType,
     required String? ownerId,
+    String? explicitToken,
   }) async {
-    await _waitForFcmToken();
+    final token = (explicitToken != null && explicitToken.isNotEmpty)
+        ? explicitToken
+        : await _resolveFcmToken();
+
     final deviceInfo = DeviceInfoPlugin();
     final packageInfo = await PackageInfo.fromPlatform();
     String? deviceModel;
@@ -93,7 +112,7 @@ class AuthRepoImpl implements AuthRepository {
       deviceOsVersion = iosInfo.systemVersion;
     }
     return DeviceTokenParams(
-      deviceToken: FirebaseNotificationsHandler.fcmToken ?? "",
+      deviceToken: token,
       devicePlatform: Platform.isAndroid ? "android" : "ios",
       deviceOwnerType: ownerType,
       deviceOwnerId: ownerId,
@@ -109,19 +128,19 @@ class AuthRepoImpl implements AuthRepository {
   Future<Either<Failure, Unit>> registerDeviceToken({
     required String ownerId,
     required String ownerType,
+    String? token,
   }) async {
     final params = await _getDeviceTokenData(
       ownerType: ownerType,
       ownerId: ownerId,
+      explicitToken: token,
     );
-    
-    // Add debug logging to track token registration
+
+    if (params.deviceToken == null || params.deviceToken!.isEmpty) {
+      return right(unit);
+    }
+
     final result = await authRemoteDataSource.getFcmToken(params).mapError((json) => unit);
-    result.fold(
-      (failure) => print("❌ FCM Token registration failed: ${failure.message}"),
-      (response) => print("✅ FCM Token registered successfully on backend: ${params.deviceToken}"),
-    );
-    
     return result;
   }
 }
